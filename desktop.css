@@ -202,3 +202,35 @@
   body.tr-home .prob-sec .preis-hinweis { margin: 40px 0 56px !important; }
   body.tr-home .prob-sec .sh { margin-bottom: 40px !important; }
 }
+
+/* ---------- 9. Neue Reihenfolge: Flaechen im Wechsel ---------- */
+@media (min-width: 900px) {
+  body.tr-home .about-sec, body.tr-home .faq-sec { background: #fff !important; }
+  body.tr-home .prob-sec, body.tr-home .usp-sec, body.tr-home .proc-sec,
+  body.tr-home .freebie-sec, body.tr-home .pstrip-sec { background: var(--d-sand) !important; }
+  body.tr-home .freebie-sec { padding-bottom: 40px !important; }
+  body.tr-home .pstrip-sec { padding: 40px 0 88px !important; }
+
+  /* vier Problempunkte in einer Reihe */
+  body.tr-home .prob-list { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 36px !important; }
+
+  /* "Die gute Nachricht": eine Zeile Ueberleitung statt eigenes Band */
+  body.tr-home .prob-sec .prob-good {
+    background: transparent !important; width: auto; max-width: none;
+    margin: 56px 0 0 !important; padding: 32px 0 0 !important;
+    border: 0 !important; border-top: 1px solid #d8d2c6 !important;
+    display: flex !important; align-items: center; justify-content: space-between; gap: 40px; text-align: left !important;
+  }
+  body.tr-home .prob-sec .prob-good h3 { color: var(--d-ink) !important; font-size: 24px !important; margin: 4px 0 6px !important; text-align: left !important; }
+  body.tr-home .prob-sec .prob-good p, body.tr-home .prob-sec .prob-good .pg-tag { color: #56617a !important; text-align: left !important; margin-left: 0 !important; }
+  body.tr-home .prob-sec .prob-good .btn { flex: none; width: auto; margin: 0 !important; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  body.tr-home .prob-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 900px) {
+  body.tr-home .prob-sec .prob-good { flex-direction: row !important; overflow: visible !important; }
+  body.tr-home .prob-sec .prob-good > div { margin: 0 !important; max-width: 44rem; }
+  body.tr-home .prob-sec .prob-good > div * { margin-left: 0 !important; margin-right: 0 !important; }
+  body.tr-home .prob-sec .prob-good .btn { box-shadow: none !important; border-radius: 6px !important; min-width: 15rem !important; }
+}
