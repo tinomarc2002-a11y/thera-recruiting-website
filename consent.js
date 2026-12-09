@@ -499,3 +499,11 @@
     document.addEventListener('DOMContentLoaded', start);
   } else { start(); }
 })();
+
+/* Winterschmuck (saisonal, siehe winter.js) */
+(function () {
+  var s = document.createElement('script');
+  s.src = '/winter.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();

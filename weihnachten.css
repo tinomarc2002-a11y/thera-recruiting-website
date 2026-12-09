@@ -1,0 +1,19 @@
+/* ============================================================
+   weihnachten.css — Saisonschicht, Ergaenzung zu winter.js
+   ------------------------------------------------------------
+   Schneefall, Lichterkette und Winterlandschaft kommen aus
+   winter.js und laufen vom 20.11. bis 6.1. von selbst. Hier
+   steht nur, was dort fehlt: der Gruss im Fussbereich.
+   Entfernen: diese Zeile im HTML loeschen.
+   ============================================================ */
+
+/* Heller Goldton auf Navy, Kontrast gemessen. */
+body.tr-home .tr-gruss {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffd9a0 !important;
+  letter-spacing: .01em;
+}
+@media (min-width: 620px) { body.tr-home .tr-gruss { font-size: 16px; } }
