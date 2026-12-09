@@ -234,3 +234,95 @@
   body.tr-home .prob-sec .prob-good > div * { margin-left: 0 !important; margin-right: 0 !important; }
   body.tr-home .prob-sec .prob-good .btn { box-shadow: none !important; border-radius: 6px !important; min-width: 15rem !important; }
 }
+
+/* ============================================================
+   10. Derselbe Stil auf dem Handy (bis 899 px)
+   Keine Kaesten: Baender im Wechsel, Haarlinien, linksbuendig.
+   ============================================================ */
+@media (max-width: 899px) {
+  html:has(body.tr-home), html body.tr-home { background: #fff !important; }
+  body.tr-home { --d-sand: #f5f2ec; --d-tief: #08182e; }
+  body.tr-home main, body.tr-home #kontakt,
+  body.tr-home .hero, body.tr-home .wie-sec, body.tr-home .about-sec, body.tr-home .faq-sec { background: #fff !important; }
+  html body.tr-home .prob-sec, html body.tr-home .usp-sec, html body.tr-home .proc-sec,
+  html body.tr-home .freebie-sec, html body.tr-home .pstrip-sec { background: var(--d-sand) !important; }
+  html body.tr-home section.stats-sec { background: var(--d-tief) !important; }
+  html body.tr-home section.sec, html body.tr-home section.sec-sm { padding-top: 56px !important; padding-bottom: 56px !important; margin: 0 !important; border-radius: 0 !important; }
+
+  /* Koepfe links wie am Rechner */
+  body.tr-home .sh { text-align: left !important; margin: 0 0 32px !important; }
+  body.tr-home .sh .sub { margin-left: 0 !important; margin-right: 0 !important; color: #56617a !important; }
+  body.tr-home .stats-sec .sh { text-align: center !important; }
+  body.tr-home .about-h { text-align: left !important; font-weight: 800 !important; }
+  body.tr-home #freebie-h, body.tr-home #cta-h { font-weight: 800 !important; }
+
+  /* Preis-Hinweis: nur eine Akzentlinie */
+  html body.tr-home .prob-sec .preis-hinweis {
+    background: transparent !important; border: 0 !important; border-left: 2px solid var(--d-gold) !important;
+    border-radius: 0 !important; box-shadow: none !important; padding: 2px 0 2px 18px !important;
+    margin: 0 0 36px !important; text-align: left !important;
+  }
+  html body.tr-home .prob-sec .preis-hinweis * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+  /* Alle Aufzaehlungen: offene Eintraege mit Haarlinie */
+  html body.tr-home .prob-list, html body.tr-home .usp-grid,
+  html body.tr-home .proc-steps, html body.tr-home .wie-grid { gap: 0 !important; }
+  html body.tr-home .prob-list .prob-item:nth-child(n),
+  html body.tr-home .usp-grid .usp-card:nth-child(n),
+  html body.tr-home .proc-steps .proc-step:nth-child(n),
+  html body.tr-home .wie-grid .wie-schritt:nth-child(n) {
+    background: transparent !important; border: 0 !important; border-top: 1px solid #ddd8cd !important;
+    border-radius: 0 !important; box-shadow: none !important; transform: none !important;
+    padding: 22px 0 !important; margin: 0 !important; text-align: left !important;
+  }
+  html body.tr-home .wie-grid .wie-schritt:nth-child(n) { border-top-color: var(--d-frame) !important; }
+  html body.tr-home .prob-list .prob-item h3 { color: var(--d-ink) !important; padding-left: 0 !important; }
+  html body.tr-home .prob-list .prob-item p { color: #56617a !important; }
+  html body.tr-home .prob-list .prob-item .prob-n span { color: var(--d-brand) !important; }
+  html body.tr-home .prob-list .prob-item h3::before,
+  html body.tr-home .usp-grid .usp-card h3::before { content: none !important; }
+  html body.tr-home .usp-grid .usp-card h3 { padding-left: 0 !important; }
+  /* Schrittnummer steht auf der Linie nicht mehr ueber, sondern darunter */
+  html body.tr-home .wie-grid .wie-n { position: static !important; margin: 0 0 8px !important; }
+  html body.tr-home .proc-steps .proc-step { display: grid !important; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: start; }
+
+  /* Gute Nachricht: Ueberleitung statt blauem Kasten */
+  html body.tr-home .prob-sec .prob-good {
+    background: transparent !important; border: 0 !important; border-top: 1px solid #ddd8cd !important;
+    border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 28px 0 0 !important;
+    text-align: left !important; overflow: visible !important;
+  }
+  html body.tr-home .prob-sec .prob-good h3 { color: var(--d-ink) !important; text-align: left !important; margin-left: 0 !important; }
+  html body.tr-home .prob-sec .prob-good p, html body.tr-home .prob-sec .prob-good .pg-tag { color: #56617a !important; text-align: left !important; margin-left: 0 !important; }
+  html body.tr-home .prob-sec .prob-good .btn { box-shadow: none !important; margin-top: 18px !important; }
+
+  /* Leitfaden und Terminbereich ohne Rahmen */
+  html body.tr-home .freebie-sec .freebie-g, html body.tr-home .termin-box {
+    background: transparent !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important;
+  }
+  html body.tr-home .termin-box { margin-top: 40px !important; }
+  html body.tr-home .kal-ph { background: transparent !important; border-radius: 0 !important; border-top: 1px solid var(--d-frame); padding: 22px 0 8px !important; }
+
+  /* Abschluss und Fuss randlos */
+  html body.tr-home .cta-band { border-radius: 0 !important; box-shadow: none !important; margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; width: 100vw; max-width: 100vw; padding: 48px 20px !important; }
+  html body.tr-home footer { margin: 0 !important; border-radius: 0 !important; }
+  html body.tr-home .hero-visual-m { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  html:has(body.tr-home), html body.tr-home { overflow-x: clip !important; }
+}
+@media (max-width: 899px) {
+  html body.tr-home .prob-sec .preis-hinweis { margin-top: 28px !important; }
+  html body.tr-home .prob-sec .preis-hinweis .preis-zahl { display: block !important; text-align: left !important; width: 100%; }
+  /* Berufsgruppen als schmale Liste mit Vorschaubild */
+  html body.tr-home .pstrip-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; }
+  html body.tr-home .pstrip-grid .ps-item { display: grid !important; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; padding: 14px 0 !important; border-top: 1px solid #ddd8cd !important; }
+  html body.tr-home .pstrip-grid .ps-item img { width: 96px !important; height: 72px !important; aspect-ratio: 4/3; border-radius: 4px !important; }
+  html body.tr-home .pstrip-grid .ps-label { padding: 0 !important; text-align: left !important; }
+  html body.tr-home .pstrip-sec { padding: 0 0 48px !important; }
+}
+@media (max-width: 899px) {
+  html body.tr-home .pstrip-grid .ps-item { border-radius: 0 !important; }
+}
+@media (max-width: 899px) {
+  html body.tr-home .about-sec .tag { display: table !important; margin: 0 0 10px !important; }
+}
