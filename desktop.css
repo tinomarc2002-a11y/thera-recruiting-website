@@ -1,0 +1,204 @@
+/* ============================================================
+   desktop.css — Bänder statt Kapseln (ab 900 px)
+   ------------------------------------------------------------
+   Laedt nach design.css und premium.css und greift nur auf
+   grossen Schirmen. Die Handy-Ansicht bleibt unberuehrt.
+
+   Grundidee: Abschnitte sind Baender ueber die volle Breite,
+   ohne Rundung, ohne Schatten, ohne Einrueckung. Der Wechsel
+   Weiss - Sand - Dunkel traegt die Gliederung, nicht der Rahmen.
+   Karten werden zu offenen Spalten mit Haarlinie.
+
+   Entfernen: diese Zeile im HTML loeschen.
+   ============================================================ */
+
+@media (min-width: 900px) {
+
+  /* ---------- 1. Grundflaechen ---------- */
+  html:has(body.tr-home) { background: #fff !important; }
+  body.tr-home { background: #fff !important; --d-sand: #f5f2ec; --d-tief: #08182e; }
+
+  body.tr-home .hero,
+  body.tr-home .wie-sec,
+  body.tr-home .pstrip-sec,
+  body.tr-home .proc-sec,
+  body.tr-home .faq-sec,
+  body.tr-home .freebie-sec { background: #fff !important; }
+
+  body.tr-home .prob-sec,
+  body.tr-home .usp-sec,
+  body.tr-home .about-sec { background: var(--d-sand) !important; }
+
+  body.tr-home section.saeul-sec { background: var(--d-navy) !important; }
+  body.tr-home section.stats-sec { background: var(--d-tief) !important; }
+
+  /* Baender laufen randlos, keine Tafeln mehr */
+  body.tr-home section.saeul-sec,
+  body.tr-home section.stats-sec,
+  body.tr-home footer {
+    margin: 0 !important; border-radius: 0 !important;
+  }
+  body.tr-home .sec { padding: 104px 0 !important; }
+  body.tr-home .sec-sm { padding: 76px 0 !important; }
+  body.tr-home .pstrip-sec { padding: 76px 0 !important; }
+
+  /* ---------- 2. Abschnittskopf steht links ---------- */
+  body.tr-home .sh {
+    text-align: left; margin: 0 0 56px !important; max-width: 46rem;
+  }
+  body.tr-home .sh .sub { margin-left: 0 !important; margin-right: 0 !important; }
+  body.tr-home .stats-sec .sh,
+  body.tr-home .freebie-sec .sh { text-align: center; margin-left: auto !important; margin-right: auto !important; }
+
+  /* ---------- 3. Schriftgroessen ---------- */
+  body.tr { font-size: 17px; }
+  body.tr-home .sh .title,
+  body.tr-home .about-h, body.tr-home #freebie-h, body.tr-home #cta-h { font-size: 44px !important; }
+  body.tr-home .sh .sub { font-size: 18.5px !important; }
+  body.tr-home .prob-item h3, body.tr-home .usp-card h3,
+  body.tr-home .saeul-card h3, body.tr-home .wie-schritt h3,
+  body.tr-home .proc-body h3 { font-size: 19px !important; }
+  body.tr-home .prob-item p, body.tr-home .usp-card p,
+  body.tr-home .saeul-card > p, body.tr-home .wie-schritt p,
+  body.tr-home .proc-body p { font-size: 15.8px !important; line-height: 1.65 !important; }
+
+  /* ---------- 4. Einstieg ohne Rahmen ---------- */
+  body.tr-home .hero-visual-m {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    border-radius: 0 !important; padding: 0 !important; overflow: visible;
+  }
+  body.tr-home .hero-hl { font-size: 56px !important; }
+
+  /* ---------- 5. Karten werden offene Spalten ---------- */
+  body.tr-home .prob-item, body.tr-home .prob-item:first-child,
+  body.tr-home .usp-card, body.tr-home .usp-card:nth-child(3n+2),
+  body.tr-home .proc-step, body.tr-home .saeul-card,
+  body.tr-home .stat-card, body.tr-home .faq-item,
+  body.tr-home .about-g, body.tr-home .ps-item, body.tr-home .wie-schritt {
+    background: transparent !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; transform: none !important;
+  }
+
+  /* Haarlinie oben, Inhalt darunter */
+  body.tr-home .prob-item, body.tr-home .usp-card,
+  body.tr-home .proc-step, body.tr-home .wie-schritt {
+    border-top: 1px solid var(--d-frame) !important;
+    padding: 24px 0 0 !important; text-align: left !important;
+  }
+  body.tr-home .prob-item:first-child { grid-column: auto !important; }
+  body.tr-home .prob-list { grid-template-columns: repeat(4, 1fr) !important; gap: 0 36px !important; }
+  body.tr-home .usp-grid { gap: 8px 44px !important; }
+  body.tr-home .proc-steps { gap: 0 44px !important; }
+  body.tr-home .wie-grid { gap: 0 40px !important; }
+
+  /* erste Spalte bekommt die Akzentlinie */
+  body.tr-home .prob-item:first-child,
+  body.tr-home .usp-card:first-child,
+  body.tr-home .proc-step:first-child,
+  body.tr-home .wie-schritt:first-child { border-top-color: var(--d-brand) !important; border-top-width: 2px !important; }
+
+  body.tr-home .proc-step { display: block !important; }
+  body.tr-home .proc-num { margin: 0 0 12px !important; }
+  body.tr-home .proc-body, body.tr-home .proc-body h3 { text-align: left !important; }
+
+  /* Saeulen auf Navy */
+  body.tr-home .saeul-grid { gap: 0 56px !important; }
+  body.tr-home .saeul-card {
+    border-top: 1px solid rgba(255,255,255,.2) !important; padding: 26px 0 0 !important; text-align: left !important;
+  }
+  body.tr-home .saeul-card h3 { color: #fff !important; }
+  body.tr-home .saeul-card > p { color: #9db3cc !important; }
+  body.tr-home .feat-list { border-top-color: rgba(255,255,255,.16) !important; }
+  body.tr-home .feat-li { color: rgba(255,255,255,.9) !important; text-align: left !important; }
+  body.tr-home .feat-li::before { color: var(--d-gold) !important; }
+
+  /* Kennzahlen */
+  body.tr-home .stats-grid { gap: 0 !important; }
+  body.tr-home .stat-card { padding: 8px 20px !important; }
+  body.tr-home .stat-card + .stat-card { border-left: 1px solid rgba(255,255,255,.18) !important; }
+  body.tr-home .stats-sec .stat-n { font-size: 46px !important; color: #fff !important; }
+
+  /* Leistungsstreifen */
+  body.tr-home .ps-item img { border-radius: 4px !important; }
+  body.tr-home .ps-label { padding: 14px 0 0 !important; }
+
+  /* Fragen */
+  body.tr-home .faq-list { gap: 0 !important; max-width: 58rem; margin: 0 !important; }
+  body.tr-home .faq-item { border-bottom: 1px solid var(--d-frame) !important; }
+  body.tr-home .faq-item:first-child { border-top: 1px solid var(--d-frame) !important; }
+  body.tr-home .faq-q { padding: 24px 0 !important; }
+  body.tr-home .faq-q:hover { padding-left: 0 !important; }
+  body.tr-home .faq-a { padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* Ueber uns */
+  body.tr-home .about-g { padding: 0 !important; grid-template-columns: 340px 1fr !important; gap: 64px !important; }
+
+  /* ---------- 6. Farbige Kaesten werden Baender ---------- */
+  body.tr-home .prob-good, body.tr-home .cta-band {
+    border-radius: 0 !important; box-shadow: none !important;
+    margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
+    padding: 72px 40px !important; width: 100vw; max-width: 100vw;
+  }
+  body.tr-home .prob-good { margin-top: 80px !important; margin-bottom: -104px !important; }
+  body.tr-home .freebie-g { border-radius: 0 !important; box-shadow: none !important; }
+
+  /* ---------- 7. Preis-Hinweis ohne Kasten ---------- */
+  body.tr-home .preis-hinweis {
+    background: transparent !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; border-left: 2px solid var(--d-gold) !important;
+    padding: 6px 0 6px 28px !important; margin: 0 0 48px !important; text-align: left !important; max-width: 46rem;
+  }
+  body.tr-home .preis-zahl { font-size: 48px !important; }
+
+  /* Terminkasten bleibt ruhig */
+  body.tr-home .termin-box { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--d-frame) !important; }
+
+  /* ---------- 8. Nachbesserungen aus der Sichtpruefung ---------- */
+  html body.tr.tr-home, body.tr-home main, body.tr-home #kontakt { background: #fff !important; }
+  body.tr-home .prob-list { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 0 28px !important; }
+  body.tr-home .prob-list .prob-item { background: transparent !important; grid-column: auto !important; padding: 22px 0 0 !important; margin: 0 !important; }
+  body.tr-home .prob-list .prob-item h3 { color: var(--d-ink) !important; padding-left: 0 !important; }
+  body.tr-home .prob-list .prob-item p { color: #56617a !important; }
+  body.tr-home .prob-list .prob-item .prob-n span { color: var(--d-brand) !important; }
+  body.tr-home .prob-list .prob-item h3::before, body.tr-home .usp-card h3::before { content: none !important; }
+  body.tr-home .prob-n { justify-content: flex-start !important; }
+  body.tr-home .preis-hinweis * { text-align: left !important; margin-left: 0 !important; }
+
+  body.tr-home .usp-grid .usp-card:nth-child(n) { border-top: 1px solid #d8d2c6 !important; padding: 24px 0 28px !important; }
+  body.tr-home .usp-grid .usp-card:first-child { border-top: 2px solid var(--d-brand) !important; }
+
+  body.tr-home .proc-steps .proc-step h3 { padding: 0 !important; margin: 0 0 8px !important; text-align: left !important; }
+  body.tr-home .proc-steps .proc-step p { text-align: left !important; }
+
+  body.tr-home .about-h, body.tr-home #freebie-h, body.tr-home #cta-h {
+    font-weight: 800 !important; letter-spacing: -.022em !important; line-height: 1.14 !important;
+  }
+  body.tr-home .prob-good { background: var(--d-navy) !important; }
+
+  /* Fliesstext auf den Baendern nicht zu blass */
+  body.tr-home .sh .sub { color: #56617a !important; }
+  body.tr-home .saeul-sec .sh .sub, body.tr-home .stats-sec .sh .sub { color: #b6c8dd !important; }
+
+  /* Zahl und Erklaerung nebeneinander, beide linksbuendig */
+  body.tr-home .preis-hinweis {
+    display: grid !important; grid-template-columns: auto minmax(0, 30rem);
+    gap: 36px; align-items: center; justify-content: start; max-width: none !important;
+  }
+  body.tr-home .preis-hinweis > * { margin: 0 !important; max-width: none !important; }
+
+  /* Ablaufschritte: Nummer, Titel, Text untereinander an einer Kante */
+  body.tr-home .proc-steps .proc-body { display: block !important; }
+  body.tr-home .proc-steps .proc-num { justify-content: center; }
+
+  body.tr-home .preis-zahl { white-space: nowrap; }
+  /* 100vw zaehlt die Bildlaufleiste mit: nichts seitlich schieben */
+  html:has(body.tr-home), body.tr-home { overflow-x: clip !important; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  body.tr-home .prob-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 32px !important; }
+  body.tr-home .preis-zahl { font-size: 38px !important; }
+}
+@media (min-width: 900px) {
+  body.tr-home .prob-sec .preis-hinweis { margin: 40px 0 56px !important; }
+  body.tr-home .prob-sec .sh { margin-bottom: 40px !important; }
+}
