@@ -75,3 +75,4 @@ Stellen: Jobbörse der Bundesagentur für Arbeit, Umkreis 10 km, Hauptberuf Phys
 - [Ergotherapeuten finden](https://www.thera-recruiting.de/ergotherapeuten-finden): Engpasswert, Lohnorientierungswerte und laengere Behandlungszeiten als Argument
 - [Logopaeden finden](https://www.thera-recruiting.de/logopaeden-finden): Teilzeitquote, Stundenloehne aus der Verbandsumfrage 2026 und Versorgungsdichte
 - [Was Recruiting kostet](https://www.thera-recruiting.de/recruiting-kosten): Stellenanzeigen, Personalvermittlung, Zeitarbeit und Social Recruiting im Kostenvergleich
+- [Social Recruiting und Employer Branding: warum beides zusammengehört](https://www.thera-recruiting.de/social-recruiting-employer-branding): Eine Anzeige erreicht nur aktiv Suchende. Wie Social Recruiting die Praxis als Arbeitgeber bekannt macht und warum das fürs Wachstum zählt.
