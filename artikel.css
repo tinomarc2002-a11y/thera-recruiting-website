@@ -130,18 +130,84 @@ body.tr-art .site-foot { margin: 0 !important; border-radius: 0 !important; }
 
 @media (min-width: 760px) {
   .art h1 { font-size: 38px; }
-  .art-mehr ul { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .art-mehr li { border-bottom: 0; border-top: 2px solid #131b2a; }
   body.tr-art .art-band h2 { font-size: 30px !important; }
+  /* Noch mehr zum Thema: Zeilen über die volle Breite statt Spalten */
+  .art-mehr a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 130px; gap: 32px; align-items: baseline; padding: 20px 0; }
+  .art-mehr b { margin: 0; font-size: 19px; }
+  .art-mehr small { margin: 0; text-align: right; }
 }
 
 @media (min-width: 1000px) {
-  .art-wrap { padding: 0 32px; }
-  .art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 72px; align-items: start; padding-top: 26px; }
-  .art { max-width: 780px; }
-  .art h1 { font-size: 42px; }
+  .art-wrap { max-width: 1360px; padding: 0 48px; }
+  /* Inhaltsverzeichnis links, Text nutzt den Rest der Breite */
+  .art-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 72px; align-items: start; padding-top: 30px; }
+  .art-seite { display: block; position: sticky; top: 96px; padding-top: 8px; grid-column: 1; grid-row: 1; }
+  .art-seite .art-toc { border-bottom: 0; margin: 0; }
+  .art { grid-column: 2; grid-row: 1; max-width: 920px; }
+  .art h1 { font-size: 46px; line-height: 1.15; }
+  body.tr-art .art p, body.tr-art .art li { font-size: 18.5px !important; }
+  body.tr-art .art p.art-intro { font-size: 21px !important; }
   .art-toc-mobil { display: none; }
-  .art-seite { display: block; position: sticky; top: 96px; padding-top: 6px; }
-  .art-seite .art-toc { border-bottom: 0; }
-  body.tr-art .art h2 { font-size: 28px !important; margin-top: 52px !important; }
+  body.tr-art .art h2 { font-size: 30px !important; margin-top: 56px !important; }
+  .art-tabelle table { font-size: 16px; }
+  .art-grafik svg { max-width: 640px; }
+  .art-mehr h2 { font-size: 26px !important; }
+  body.tr-art .art-band h2 { font-size: 34px !important; }
+  .art-band .art-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .art-band ul, .art-band h2 { margin-bottom: 0 !important; }
 }
+
+/* Ratgeber-Übersicht: helle Liste über die volle Breite */
+.rg-kopf { padding: 26px 0 30px; border-bottom: 1px solid #e3e8ee; }
+.rg-kopf h1 { font: 700 34px/1.15 Inter, sans-serif !important; color: #131b2a !important; margin: 14px 0 12px !important; text-align: left !important; letter-spacing: -.01em; }
+.rg-kopf h1::before { display: none !important; }
+body.tr-art .rg-kopf p { font-size: 18px !important; line-height: 1.6 !important; color: #2a3343 !important; margin: 0; max-width: 760px; }
+.rg-liste { list-style: none; margin: 0; padding: 0 0 40px; }
+.rg-liste li { border-bottom: 1px solid #e3e8ee; }
+.rg-liste a { display: block; padding: 24px 0; text-decoration: none !important; }
+.rg-liste .rg-l-tag { display: block; font: 600 13px/1.3 Inter, sans-serif; color: #0f7bc8; margin-bottom: 8px; }
+.rg-liste b { display: block; font: 700 21px/1.3 Inter, sans-serif; color: #131b2a; margin-bottom: 8px; }
+.rg-liste .rg-l-text { display: block; font-size: 16px; line-height: 1.6; color: #4a5263; }
+.rg-liste small { display: block; font-size: 13.5px; color: #6b7384; margin-top: 10px; }
+.rg-liste a:hover b { color: #0f7bc8; }
+.rg-liste li.rg-neu b { font-size: 26px; }
+
+@media (min-width: 760px) {
+  .rg-kopf h1 { font-size: 46px !important; }
+  .rg-liste a { display: grid; grid-template-columns: 170px minmax(0, 5fr) minmax(0, 6fr) 120px; gap: 36px; align-items: baseline; padding: 30px 0; }
+  .rg-liste .rg-l-tag, .rg-liste b, .rg-liste small { margin: 0; }
+  .rg-liste small { text-align: right; }
+  .rg-liste li.rg-neu b { font-size: 30px; }
+}
+@media (min-width: 1000px) {
+  .rg-kopf { padding: 34px 0 44px; }
+  .rg-kopf h1 { font-size: 56px !important; }
+  body.tr-art .rg-kopf p { font-size: 20px !important; }
+}
+
+/* Tabellen schlicht: kein farbiger Kopf, keine Rundung */
+body.tr-art .art-tabelle table, body.tr-art .art-tabelle thead, body.tr-art .art-tabelle tr, body.tr-art .art-tabelle th, body.tr-art .art-tabelle td { border-radius: 0 !important; box-shadow: none !important; }
+body.tr-art .art-tabelle table { background: none !important; overflow: visible !important; }
+body.tr-art .art-tabelle thead th, body.tr-art .art-tabelle th {
+  background: none !important; color: #131b2a !important; font-weight: 650 !important; font-size: 14px !important;
+  border-bottom: 2px solid #131b2a !important; padding: 10px 14px 10px 0 !important;
+}
+body.tr-art .art-tabelle td { background: none !important; padding: 12px 14px 12px 0 !important; }
+body.tr-art .art-tabelle tr:nth-child(even) td { background: none !important; }
+
+/* Navigation bündig mit dem Inhalt */
+@media (min-width: 1000px) {
+  body.tr-art .site-nav .wrap, body.tr-art .nav-i { max-width: 1360px !important; padding: 0 48px !important; }
+}
+.art-mehr small, .rg-liste small { white-space: nowrap; }
+@media (min-width: 760px) {
+  .rg-liste a { grid-template-columns: 170px minmax(0, 5fr) minmax(0, 6fr) 140px; }
+  .art-mehr a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 140px; }
+}
+body.tr-art .art-tabelle table { border: 0 !important; }
+@media (min-width: 1000px) {
+  body.tr-art .nav-i { justify-content: space-between !important; }
+  body.tr-art .nav-scroll { flex: 1 1 auto; display: flex; justify-content: center; }
+  body.tr-art .nav-cta { margin-left: 0 !important; flex: none; }
+}
+body.tr-art .art-mehr h2 { font-weight: 700 !important; }
