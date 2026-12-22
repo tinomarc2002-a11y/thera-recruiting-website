@@ -214,3 +214,21 @@
     if(cur > 1){ cur--; show(cur); }
   });
 })();
+
+// Handy-Leiste zum Kennenlernen: erscheint nach dem Hero, verschwindet am Kontaktbereich
+(function(){
+  var bar = document.getElementById('k-bar');
+  var hero = document.querySelector('.hero');
+  var kontakt = document.getElementById('kontakt');
+  if(!bar || !hero || !('IntersectionObserver' in window)) return;
+  var heroSichtbar = true, kontaktSichtbar = false;
+  function setzen(){
+    var an = !heroSichtbar && !kontaktSichtbar;
+    bar.classList.toggle('an', an);
+    bar.setAttribute('aria-hidden', an ? 'false' : 'true');
+    bar.firstElementChild.tabIndex = an ? 0 : -1;
+    document.body.classList.toggle('k-bar-an', an);
+  }
+  new IntersectionObserver(function(e){ heroSichtbar = e[0].isIntersecting; setzen(); }).observe(hero);
+  if(kontakt) new IntersectionObserver(function(e){ kontaktSichtbar = e[0].isIntersecting; setzen(); }).observe(kontakt);
+})();

@@ -1,0 +1,240 @@
+/* Feinschliff Startseite: Sektion "Das kennen viele Praxisinhaber"
+   Wird nach design.css, premium.css und desktop.css geladen und
+   ordnet nur Abstände, Umbrüche und Ausrichtung neu. */
+
+body.tr-home .nw { white-space: nowrap; }
+
+/* Kennzahl: Zahl oben, Erklärung direkt darunter, eine goldene Linie */
+html body.tr-home .prob-sec .preis-hinweis {
+  display: block !important; max-width: 40rem !important;
+  margin: 0 0 36px !important; padding: 2px 0 2px 18px !important;
+  border: 0 !important; border-left: 2px solid var(--d-gold) !important;
+  background: none !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html body.tr-home .prob-sec .preis-hinweis .preis-zahl {
+  display: block !important; width: auto !important;
+  font-size: 36px !important; line-height: 1.05 !important; letter-spacing: -.03em !important;
+  color: var(--d-navy) !important; white-space: nowrap;
+}
+html body.tr-home .prob-sec .preis-hinweis .preis-text {
+  display: block !important; margin: 10px 0 0 !important; max-width: 36rem !important;
+  font-size: 15px !important; line-height: 1.55 !important; text-wrap: pretty;
+}
+
+/* Problemfelder: Titel tragen die Aussage, keine Zusatzzeile darüber */
+html body.tr-home .prob-sec .prob-list .prob-item h3 { margin: 0 0 8px !important; text-wrap: balance; }
+html body.tr-home .prob-sec .prob-list .prob-item p { text-wrap: pretty; }
+
+@media (max-width: 899px) {
+  html body.tr-home .prob-sec .sh { margin-bottom: 24px !important; }
+}
+
+/* Ab Tablet zwei Spalten, damit die Zeilen nicht zu lang werden */
+@media (min-width: 640px) and (max-width: 899px) {
+  html body.tr-home .prob-sec .prob-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 40px !important; }
+  html body.tr-home .prob-sec .prob-list .prob-item:nth-child(n) { border-bottom: 0 !important; }
+}
+
+@media (min-width: 900px) {
+  html body.tr-home .prob-sec .sh { margin-bottom: 32px !important; }
+
+  /* Zahl und Erklärung nebeneinander, auf einer Mittelachse */
+  html body.tr-home .prob-sec .preis-hinweis {
+    display: grid !important; grid-template-columns: auto minmax(0, 34rem);
+    align-items: center; column-gap: 32px; max-width: none !important;
+    margin: 0 0 64px !important; padding: 4px 0 4px 26px !important;
+  }
+  html body.tr-home .prob-sec .preis-hinweis .preis-zahl { font-size: 52px !important; }
+  html body.tr-home .prob-sec .preis-hinweis .preis-text { margin: 0 !important; max-width: none !important; font-size: 15.5px !important; }
+
+  /* Eine durchgehende Haarlinie über der Reihe statt einzelner Striche */
+  html body.tr-home .prob-sec .prob-list {
+    margin-top: 0 !important; border-top: 1px solid #ddd8cd !important; row-gap: 36px !important;
+  }
+  html body.tr-home .prob-sec .prob-list .prob-item:nth-child(n) {
+    border: 0 !important; padding: 26px 0 0 !important;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  html body.tr-home .prob-sec .preis-hinweis .preis-zahl { font-size: 44px !important; }
+  /* zweite Zeile bekommt ihre eigene Linie */
+  html body.tr-home .prob-sec .prob-list .prob-item:nth-child(n+3) { border-top: 1px solid #ddd8cd !important; }
+}
+@media (min-width: 1200px) {
+  /* Titel in der Viererreihe zweizeilig reservieren, damit die Texte auf einer Linie beginnen */
+  html body.tr-home .prob-sec .prob-list .prob-item h3 { min-height: 2.6em; }
+}
+
+/* Problemfelder mit eigener Zeichnung: Linien in Navy, Fläche Himmelblau, Akzent Gold */
+body.tr-home .prob-sec .prob-ic {
+  display: block; width: 64px; height: 64px; padding: 9px; box-sizing: border-box; flex: none;
+  background: #e3effa; border-radius: 50%;
+}
+@media (max-width: 899px) {
+  html body.tr-home .prob-sec .prob-list .prob-item:nth-child(n) {
+    display: grid !important; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-items: start; align-content: start;
+  }
+  body.tr-home .prob-sec .prob-ic { grid-row: 1 / span 2; width: 52px; height: 52px; padding: 7px; margin-top: -4px; }
+  html body.tr-home .prob-sec .prob-list .prob-item h3, html body.tr-home .prob-sec .prob-list .prob-item p { grid-column: 2; }
+}
+@media (min-width: 900px) {
+  body.tr-home .prob-sec .prob-ic { margin: 0 0 18px; }
+}
+
+/* Startseite nutzt die volle Desktop-Breite, mit festem Seitenrand */
+@media (min-width: 1100px) {
+  body.tr-home { --d-wide: 110rem; }
+  html body.tr-home .wrap, html body.tr-home nav#nav .wrap, html body.tr-home .nav-i {
+    max-width: var(--d-wide) !important; padding-left: clamp(40px, 4.5vw, 88px) !important; padding-right: clamp(40px, 4.5vw, 88px) !important;
+  }
+}
+
+/* ---------- "Was Sie von uns bekommen": Siegel links, sechs Zusagen mit Zeichnung ---------- */
+html body.tr-home .usp-sec .zg { display: grid; gap: 28px; }
+html body.tr-home .usp-sec .zg-kopf { margin: 0 !important; max-width: none !important; text-align: left !important; }
+html body.tr-home .usp-sec .zg-kopf .sub { margin-left: 0 !important; margin-right: 0 !important; }
+body.tr-home .zg-siegel { display: none; }
+body.tr-home .zg-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+body.tr-home .zg-item {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-content: start;
+  padding: 20px 0; border-top: 1px solid #ddd8cd;
+}
+body.tr-home .zg-ic { grid-row: 1 / span 2; width: 52px; height: 52px; padding: 7px; box-sizing: border-box; border-radius: 50%; background: #e3effa; }
+html body.tr-home .usp-sec .zg-item h3 { margin: 2px 0 6px !important; padding: 0 !important; font-size: 18px !important; font-weight: 650 !important; color: var(--d-ink) !important; letter-spacing: -.01em; text-align: left !important; }
+html body.tr-home .usp-sec .zg-item p { margin: 0 !important; font-size: 15px !important; line-height: 1.55 !important; color: #56617a !important; text-align: left !important; text-wrap: pretty; }
+
+/* ab Tablet: helle Kacheln auf dem Sandgrund, zwei Spalten */
+@media (min-width: 640px) {
+  body.tr-home .zg-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  body.tr-home .zg-item {
+    padding: 24px 24px 26px; border: 1px solid #e8e2d6; border-radius: 16px; background: #fff;
+  }
+  body.tr-home .zg-item:hover { border-color: #b9d4ec; }
+  body.tr-home .zg-ic { width: 58px; height: 58px; padding: 8px; }
+  body.tr-home .zg-item { grid-template-columns: 58px minmax(0, 1fr); column-gap: 18px; }
+}
+@media (min-width: 1100px) {
+  html body.tr-home .usp-sec .zg { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); column-gap: 72px; align-items: center; }
+  body.tr-home .zg-siegel { display: block; width: min(100%, 250px); margin-top: 40px; }
+  body.tr-home .zg-dreh { transform-origin: 120px 120px; animation: zg-drehen 40s linear infinite; }
+}
+@media (min-width: 1500px) {
+  body.tr-home .zg-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@keyframes zg-drehen { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body.tr-home .zg-dreh { animation: none; } }
+
+/* ---------- Muster-System der Startseite ----------
+   Regel 1  Sand-Flächen (Problem, Zusagen, Ablauf, Fahrplan):
+            Kreisringe mit Logo-Punktbogen in einer Ecke + ein Wasserzeichen-Wort.
+   Regel 2  Weiße Flächen (Hero, Methode, Über uns, FAQ):
+            Punktraster + Schwunglinie, nur in freien Ecken, nie über Text.
+   Regel 3  Dunkle Flächen (Zahlen, Kontakt) bleiben ohne Muster.
+   Alles liegt hinter dem Inhalt (z-index 0) und fängt keine Klicks. */
+body.tr-home .hero, body.tr-home .prob-sec, body.tr-home .wie-sec, body.tr-home .usp-sec,
+body.tr-home .about-sec, body.tr-home .proc-sec, body.tr-home .faq-sec, body.tr-home .freebie-sec {
+  position: relative; overflow: hidden; isolation: isolate;
+}
+body.tr-home .hero > .wrap, body.tr-home .sec > .wrap, body.tr-home .sec-sm > .wrap { position: relative; z-index: 1; }
+
+/* Regel 1: Kreisringe mit Logo-Punktbogen auf Sand, immer im selben Eck wie das Wasserzeichen-Wort */
+body.tr-home .prob-sec::before, body.tr-home .usp-sec::before,
+body.tr-home .proc-sec::before, body.tr-home .freebie-sec::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: 620px; height: 620px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none'%3E%3Ccircle cx='300' cy='300' r='120' fill='%23e3effa'/%3E%3Ccircle cx='300' cy='300' r='190' stroke='%230d2b4e' stroke-opacity='.12' stroke-width='1.5'/%3E%3Ccircle cx='300' cy='300' r='245' stroke='%230f7bc8' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='300' cy='300' r='296' stroke='%230d2b4e' stroke-opacity='.08' stroke-width='1.5'/%3E%3Ccircle cx='159.0' cy='248.7' r='5' fill='%23f5aa1c'/%3E%3Ccircle cx='177.1' cy='214.0' r='6.5' fill='%23f5aa1c'/%3E%3Ccircle cx='203.6' cy='185.1' r='8' fill='%23f5aa1c'/%3E%3Ccircle cx='236.6' cy='164.1' r='6.5' fill='%23f5aa1c'/%3E%3Ccircle cx='274.0' cy='152.3' r='5' fill='%23f5aa1c'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+body.tr-home .prob-sec::before    { right: -200px; top: -190px; }
+body.tr-home .usp-sec::before     { left: -230px; bottom: -250px; transform: rotate(180deg); }
+body.tr-home .proc-sec::before    { right: -210px; top: -230px; transform: rotate(20deg); }
+body.tr-home .freebie-sec::before { left: -240px; top: -220px; transform: rotate(-90deg); }
+
+/* Regel 1: Wasserzeichen-Wort, immer im freien Eck neben der Überschrift */
+body.tr-home .prob-sec::after, body.tr-home .usp-sec::after, body.tr-home .proc-sec::after {
+  position: absolute; z-index: 0; pointer-events: none; white-space: nowrap;
+  font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: clamp(96px, 11vw, 210px); line-height: 1; letter-spacing: -.02em;
+  color: rgba(13, 43, 78, .07); transform: rotate(-4deg);
+}
+body.tr-home .prob-sec::after { content: "Therapeuten"; right: -2%; top: 2%; }
+body.tr-home .usp-sec::after { content: "Versprochen."; left: -1%; bottom: 2%; font-size: clamp(80px, 8vw, 150px); }
+body.tr-home .proc-sec::after { content: "Los geht\2019s"; right: 2%; top: 4%; }
+
+/* Regel 2: Punktraster auf Weiß */
+html body.tr-home .hero::before, body.tr-home .wie-sec::before,
+body.tr-home .about-sec::before, body.tr-home .faq-sec::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; display: block !important;
+  background-image: radial-gradient(rgba(13, 43, 78, .26) 1.4px, transparent 1.8px) !important;
+  background-size: 20px 20px !important;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+}
+html body.tr-home .hero::before { left: auto !important; bottom: auto !important; right: -6% !important; top: 0 !important; width: 52%; height: 100%; opacity: 1 !important; }
+body.tr-home .wie-sec::before   { left: -6%; bottom: -8%; width: 44%; height: 80%; }
+body.tr-home .about-sec::before { right: -6%; top: 0; width: 46%; height: 80%; }
+body.tr-home .faq-sec::before   { right: -6%; top: -6%; width: 40%; height: 60%; }
+
+/* Regel 2: Schwunglinie auf Weiß, gegenüber vom Raster */
+html body.tr-home .hero::after, body.tr-home .wie-sec::after,
+body.tr-home .about-sec::after, body.tr-home .faq-sec::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; display: block;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M0 220C150 120 330 300 600 140' stroke='%230f7bc8' stroke-opacity='.3' stroke-width='2.5'/%3E%3Cpath d='M0 248C170 160 350 318 600 178' stroke='%23f5aa1c' stroke-opacity='.6' stroke-width='2.5'/%3E%3Cpath d='M0 274C190 200 370 330 600 214' stroke='%230d2b4e' stroke-opacity='.14' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+html body.tr-home .hero::after  { left: -6%; bottom: 0; width: 56%; height: 34%; }
+body.tr-home .wie-sec::after    { right: -6%; top: 0; width: 50%; height: 36%; transform: scaleY(-1); }
+body.tr-home .about-sec::after  { right: -6%; bottom: 0; width: 50%; height: 26%; }
+body.tr-home .faq-sec::after    { right: -6%; top: 44%; width: 34%; height: 28%; }
+
+@media (max-width: 899px) {
+  body.tr-home .prob-sec::before, body.tr-home .usp-sec::before,
+  body.tr-home .proc-sec::before, body.tr-home .freebie-sec::before { width: 360px; height: 360px; }
+  body.tr-home .prob-sec::before { right: -170px; top: -150px; }
+  body.tr-home .usp-sec::before { left: -180px; bottom: -170px; }
+  body.tr-home .proc-sec::before { right: -180px; bottom: -170px; top: auto; }
+  body.tr-home .freebie-sec::before { left: -180px; top: -160px; }
+  body.tr-home .prob-sec::after, body.tr-home .usp-sec::after, body.tr-home .proc-sec::after { font-size: 84px; top: auto; bottom: 1%; }
+  html body.tr-home .hero::before { right: -20% !important; top: 0 !important; width: 100%; height: 55%; }
+  body.tr-home .wie-sec::before, body.tr-home .about-sec::before, body.tr-home .faq-sec::before { display: none !important; }
+  html body.tr-home .hero::after, body.tr-home .wie-sec::after,
+  body.tr-home .about-sec::after, body.tr-home .faq-sec::after { left: -10%; right: auto; top: auto; bottom: 2px; width: 120%; height: 44px; transform: none; }
+}
+@media print { body.tr-home section::after, body.tr-home section::before { display: none !important; } }
+
+/* ---------- Zusätzliche Handlungsaufrufe zum Kennenlernen ---------- */
+body.tr-home .k-cta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  margin-top: 40px; padding-top: 28px; border-top: 1px solid #ddd8cd;
+}
+body.tr-home .k-cta-t { margin: 0; max-width: 34rem; font-size: 17px; line-height: 1.5; font-weight: 600; color: #0d2b4e; text-wrap: pretty; }
+body.tr-home .k-cta .btn-zwei { width: 100%; margin: 0 !important; flex-shrink: 0; }
+body.tr-home .about-cta { margin-top: 28px; }
+body.tr-home .about-cta .btn-zwei { width: 100%; max-width: none; margin: 0 !important; }
+@media (min-width: 640px) {
+  html body.tr-home .k-cta .btn-zwei, html body.tr-home .about-cta .btn-zwei { width: auto !important; min-width: 22rem; }
+}
+@media (min-width: 900px) {
+  body.tr-home .k-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
+  body.tr-home .k-cta-t { font-size: 19px; }
+}
+/* In der Zusagen-Sektion steht der Aufruf unter den Kacheln */
+@media (min-width: 1100px) {
+  body.tr-home .k-cta-zg { grid-column: 2; margin-top: 8px; }
+}
+
+/* Handy-Leiste unten */
+.k-bar { display: none; }
+@media (max-width: 899px) {
+  .k-bar {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8400;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .97); border-top: 1px solid #ddd8cd;
+    box-shadow: 0 -6px 20px rgba(13, 43, 78, .08);
+    transform: translateY(110%); transition: transform .3s ease; pointer-events: none;
+  }
+  .k-bar.an { transform: none; pointer-events: auto; }
+  .k-bar .btn { display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px; min-height: 50px; font-size: 16px; font-weight: 800; }
+  body.k-bar-an .tr-cc-fab { bottom: 86px !important; }
+  body.k-bar-an footer { padding-bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .k-bar { transition: none; } }
+@media (min-width: 640px) { html body.tr-home .about-cta .btn-zwei { display: inline-flex !important; } }

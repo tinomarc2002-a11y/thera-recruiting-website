@@ -1,0 +1,177 @@
+/* ============================================================
+   hero-collage.css — Hero-Bild der Startseite
+   ------------------------------------------------------------
+   Marc als Freisteller vor dem hellblauen Kreis, darüber der
+   goldene Punktbogen aus dem Logo, daneben eine Stellenanzeige
+   im Feed und eine Bewerbungsmeldung, die durchwechselt.
+   Farben aus der Thera-CI: Navy, Blau, Gold, Himmelblau.
+   Lädt als letztes Stylesheet der Startseite.
+   ============================================================ */
+
+body.tr-home .hc {
+  --hc-navy: #0d2b4e;
+  --hc-blau: #0f7bc8;
+  --hc-gold: #f5aa1c;
+  --hc-himmel: #e3effa;
+  --hc-rand: #d6e3f0;
+  position: relative;
+  width: min(100%, 410px);
+  aspect-ratio: 1 / .96;
+  margin: 0 auto 26px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--hc-navy);
+  user-select: none;
+}
+
+/* Punktbogen aus dem Logo */
+body.tr-home .hc-bogen {
+  position: absolute; z-index: 1;
+  left: 31%; top: 0; width: 56%; height: auto;
+}
+
+/* Bühne: Kreis + Freisteller, unten gerade abgeschnitten */
+body.tr-home .hc-buehne {
+  position: absolute; left: 20%; right: 0; top: 7%; bottom: 0;
+  overflow: hidden;
+  border-bottom: 3px solid var(--hc-gold);
+}
+body.tr-home .hc-kreis {
+  position: absolute; left: 50%; bottom: -22%;
+  width: 96%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; background: var(--hc-himmel);
+}
+body.tr-home .hc-buehne picture { position: absolute; inset: 0; display: block; }
+body.tr-home .hc-marc {
+  position: absolute; left: 50%; top: 5%;
+  height: 112% !important; width: auto !important; max-width: none !important;
+  transform: translateX(-46%);
+  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+
+/* Stellenanzeige im Feed */
+body.tr-home .hc-handy {
+  position: absolute; z-index: 3; left: 0; top: 30%;
+  width: 41%; padding: 8px 8px 9px;
+  background: #fff; border: 1px solid var(--hc-rand); border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(13, 43, 78, .14);
+  transform: rotate(-5deg);
+  animation: hc-schweben 6s ease-in-out infinite alternate;
+}
+body.tr-home .hc-h-kopf { display: flex; align-items: center; gap: 6px; padding: 2px 2px 7px; }
+body.tr-home .hc-h-ava { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--hc-navy); box-shadow: inset 0 0 0 4px var(--hc-himmel); }
+body.tr-home .hc-h-kopf b { display: block; font-size: 10.5px; font-weight: 700; color: var(--hc-navy); }
+body.tr-home .hc-h-kopf small { display: block; font-size: 9px; color: #6b7384; }
+body.tr-home .hc-h-bild {
+  display: block; padding: 14px 10px 13px; border-radius: 10px;
+  background: var(--hc-navy); color: #fff;
+}
+body.tr-home .hc-h-zeile { display: block; font-size: 9.5px; font-weight: 600; color: #c9d6e4; }
+body.tr-home .hc-h-bild strong { display: block; margin-top: 3px; font-size: 13px; font-weight: 800; line-height: 1.18; letter-spacing: -.01em; color: #fff !important; hyphens: manual; }
+body.tr-home .hc-h-strich { display: block; width: 34px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--hc-gold); }
+body.tr-home .hc-h-fuss {
+  margin-top: 7px; padding: 6px 0; border-radius: 7px;
+  background: var(--hc-blau); color: #fff;
+  font-size: 10px; font-weight: 700; text-align: center;
+}
+
+/* Bewerbungsmeldung, wechselt alle drei Sekunden */
+body.tr-home .hc-noti {
+  position: absolute; z-index: 4; right: 0; bottom: 13%;
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 13px 9px 9px;
+  background: #fff; border: 1px solid var(--hc-rand); border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(13, 43, 78, .14);
+  animation: hc-rein .7s .5s cubic-bezier(.2,.7,.2,1) both;
+}
+body.tr-home .hc-n-ic {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--hc-blau);
+  animation: hc-puls 3s ease-out infinite;
+}
+body.tr-home .hc-n-ic svg { width: 17px; height: 17px; }
+body.tr-home .hc-n-t b { display: block; font-size: 12px; font-weight: 700; color: var(--hc-navy); }
+body.tr-home .hc-n-w { position: relative; display: block; height: 1.35em; width: 12.8em; overflow: hidden; font-size: 11px; color: #525c6e; }
+body.tr-home .hc-n-w i {
+  position: absolute; left: 0; top: 0; font-style: normal; white-space: nowrap;
+  opacity: 0; animation: hc-wechsel 9s infinite;
+}
+body.tr-home .hc-n-w i:nth-child(2) { animation-delay: 3s; }
+body.tr-home .hc-n-w i:nth-child(3) { animation-delay: 6s; }
+
+@keyframes hc-rein { from { opacity: 0; transform: translate(var(--hc-x, 0), 14px); } }
+@keyframes hc-schweben { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(-4deg) translateY(-9px); } }
+@keyframes hc-wechsel {
+  0%   { opacity: 0; transform: translateY(70%); }
+  4%   { opacity: 1; transform: translateY(0); }
+  30%  { opacity: 1; transform: translateY(0); }
+  34%  { opacity: 0; transform: translateY(-70%); }
+  100% { opacity: 0; transform: translateY(-70%); }
+}
+@keyframes hc-puls {
+  0%   { box-shadow: 0 0 0 0 rgba(15, 123, 200, .45); }
+  60%  { box-shadow: 0 0 0 9px rgba(15, 123, 200, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(15, 123, 200, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.tr-home .hc *, body.tr-home .hc-noti { animation: none !important; }
+  body.tr-home .hc-n-w i:first-child { opacity: 1; }
+}
+
+/* Tablet: etwas größer */
+@media (min-width: 560px) {
+  body.tr-home .hc { width: min(100%, 470px); font-size: 14px; }
+  body.tr-home .hc-h-bild strong { font-size: 15px; }
+}
+
+/* Desktop: Collage rechts neben dem Text */
+@media (min-width: 1100px) {
+  body.tr-home .hero-l > .hc {
+    grid-column: 2 !important; grid-row: 1 / span 3;
+    width: 100%; max-width: 560px; margin: 0 0 0 auto;
+  }
+  body.tr-home .hc-h-kopf b { font-size: 12px; }
+  body.tr-home .hc-h-kopf small { font-size: 10px; }
+  body.tr-home .hc-h-zeile { font-size: 11px; }
+  body.tr-home .hc-h-bild { padding: 18px 13px 16px; }
+  body.tr-home .hc-h-bild strong { font-size: 17px; }
+  body.tr-home .hc-h-fuss { font-size: 11.5px; padding: 8px 0; }
+  body.tr-home .hc-n-t b { font-size: 14px; }
+  body.tr-home .hc-n-w { font-size: 12.5px; }
+  body.tr-home .hc-n-ic { width: 36px; height: 36px; }
+  body.tr-home .hc-noti { padding: 11px 16px 11px 11px; gap: 11px; }
+}
+
+/* Terminkarte: drittes Element der Collage, ab Tablet */
+body.tr-home .hc-termin { display: none; }
+@media (min-width: 560px) {
+  body.tr-home .hc-termin {
+    position: absolute; z-index: 4; left: 6%; bottom: 4%;
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 13px 9px 9px;
+    background: #fff; border: 1px solid var(--hc-rand); border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(13, 43, 78, .14);
+    animation: hc-rein .7s 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  body.tr-home .hc-t-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--hc-himmel); }
+  body.tr-home .hc-t-ic svg { width: 17px; height: 17px; }
+  body.tr-home .hc-t-z { display: block; font-size: 11px; color: #525c6e; white-space: nowrap; }
+}
+
+/* Desktop: Text und Collage stehen auf einer Mittelachse, ohne Lücken zwischen den Textzeilen */
+@media (min-width: 1100px) {
+  html body.tr-home .hero-l { grid-template-rows: 1fr auto auto auto 1fr; column-gap: 72px !important; }
+  html body.tr-home .hero-l > .hc { grid-row: 1 / -1 !important; max-width: 620px; }
+  html body.tr-home .hero-l > .hero-hl { grid-row: 2; font-size: clamp(56px, 4.3vw, 76px) !important; margin-bottom: 24px !important; }
+  html body.tr-home .hero-l > .hero-sub { grid-row: 3; font-size: clamp(20px, 1.35vw, 23px) !important; max-width: 38rem; text-wrap: pretty; margin: 0 0 36px !important; }
+  html body.tr-home .hero-l > .hero-ctas { grid-row: 4; }
+  html body.tr-home .hero-ctas .btn { max-width: 30rem; }
+  body.tr-home .hc-t-ic { width: 36px; height: 36px; }
+  body.tr-home .hc-termin { padding: 11px 16px 11px 11px; gap: 11px; }
+  body.tr-home .hc-t-z { font-size: 12.5px; }
+}
+@media (min-width: 1600px) {
+  html body.tr-home .hero-l > .hc { max-width: 700px; }
+}
