@@ -232,3 +232,20 @@
   new IntersectionObserver(function(e){ heroSichtbar = e[0].isIntersecting; setzen(); }).observe(hero);
   if(kontakt) new IntersectionObserver(function(e){ kontaktSichtbar = e[0].isIntersecting; setzen(); }).observe(kontakt);
 })();
+
+/* Film: startet erst nach Klick, mit Ton und Bedienleiste */
+(function () {
+  var v = document.getElementById('filmVideo'), k = document.getElementById('filmKnopf');
+  if (!v || !k) return;
+  function start() {
+    if (k.hidden) return;
+    k.hidden = true;
+    v.controls = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { k.hidden = false; v.controls = false; });
+    v.focus({ preventScroll: true });
+  }
+  k.addEventListener('click', start);
+  v.addEventListener('click', start);
+  v.addEventListener('ended', function () { v.controls = false; v.load(); k.hidden = false; });
+})();
