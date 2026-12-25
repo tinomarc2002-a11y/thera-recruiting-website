@@ -710,6 +710,7 @@ function submitBooking(e) {
 
   // Sending state
   const btn = form.querySelector('.booking-submit');
+  const btnText = btn ? btn.innerHTML : '';
   if (btn) {
     btn.disabled = true;
     btn.style.opacity = '0.7';
@@ -724,11 +725,22 @@ function submitBooking(e) {
     body: JSON.stringify(built.payload)
   })
   .then(function (res) {
-    if (!res.ok) console.error('Anfrage nicht angenommen, Status', res.status);
+    if (!res.ok) throw new Error('Status ' + res.status);
+    window.location.href = THANK_YOU_URL + '?name=' + encodeURIComponent(contact.name);
   })
-  .catch(function (err) { console.error('Lead submit error:', err); })
-  .finally(function () {
-    window.location.href = THANK_YOU_URL;
+  .catch(function (err) {
+    // Nie auf die Dankeseite schicken, wenn die Anfrage nicht angekommen ist.
+    console.error('Anfrage nicht angenommen:', err);
+    if (btn) { btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = btnText; }
+    let hinweis = form.querySelector('.booking-fehler');
+    if (!hinweis) {
+      hinweis = document.createElement('p');
+      hinweis.className = 'booking-fehler field-full';
+      hinweis.setAttribute('role', 'alert');
+      hinweis.style.cssText = 'margin:0;padding:12px 14px;border-radius:10px;background:#fff4dc;color:#121a2a;font-size:15px;line-height:1.5';
+      form.appendChild(hinweis);
+    }
+    hinweis.innerHTML = 'Das hat gerade nicht geklappt, Ihre Angaben sind noch da. Bitte senden Sie noch einmal oder schreiben Sie an <a href="mailto:info@thera-recruiting.de" style="color:#0d2b4e;font-weight:700">info@thera-recruiting.de</a>.';
   });
 
   return false;
