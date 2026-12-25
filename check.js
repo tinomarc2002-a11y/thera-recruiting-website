@@ -629,7 +629,7 @@ function scrollToBooking(e) {
 
 // ============== FORM SUBMIT ==============
 // Endpoints
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaqzewdo';
+const ANFRAGE_ZIEL = 'https://crm.marketingmitmarc.de/formular/3745d21c86e905c0';
 const THANK_YOU_URL = '/danke';
 
 // Build a complete, human-readable payload of every answer + scores
@@ -693,7 +693,7 @@ function buildLeadPayload(contact) {
   // Email subject + reply-to
   payload['_subject'] = 'Recruiting-Check: ' + contact.name + ' – Score ' + total + '/100';
   if (window.trHerkunft) Object.assign(payload, trHerkunft());
-  payload['email'] = contact.email; // Formspree uses this as reply-to
+  payload['Quelle'] = 'Recruiting-Check';
 
   return { payload: payload, total: total };
 }
@@ -718,23 +718,13 @@ function submitBooking(e) {
 
   const built = buildLeadPayload(contact);
 
-  if (window.trZapier) {
-    // Zapier braucht dieselben Feldnamen wie beim Funnel, sonst greift die Zuordnung nicht
-    trZapier(Object.assign({}, built.payload, {
-      formular: 'Arbeitgebercheck',
-      name: contact.name,
-      email: contact.email,
-      telefon: contact.telefon
-    }));
-  }
-
-  fetch(FORMSPREE_ENDPOINT, {
+  fetch(ANFRAGE_ZIEL, {
     method: 'POST',
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify(built.payload)
   })
   .then(function (res) {
-    if (!res.ok) console.error('Formspree responded with status', res.status);
+    if (!res.ok) console.error('Anfrage nicht angenommen, Status', res.status);
   })
   .catch(function (err) { console.error('Lead submit error:', err); })
   .finally(function () {

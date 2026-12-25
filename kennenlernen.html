@@ -491,12 +491,11 @@ function absenden(e){
 
   var daten = window.trHerkunft ? trHerkunft() : {};
   daten.name = name; daten.email = mail; daten.telefon = tel;
-  daten._subject = 'Kennenlern-Funnel: ' + name;
-  FRAGEN.forEach(function(f){ daten[f.id] = antworten[f.id] || '–'; });
+  daten.Quelle = 'Kennenlern-Funnel';
+  var titel = { bereich:'Bereich', anzahl:'Offene Stellen', teamgroesse:'Teamgröße', standorte:'Standorte', rolle:'Rolle', vakanz:'Stelle offen seit', lage:'Lage', vorteile:'Vorteile ausbaubar', investition:'Will investieren' };
+  Object.keys(titel).forEach(function(id){ if (antworten[id]) daten[titel[id]] = antworten[id]; });
 
-  if (window.trZapier) trZapier(Object.assign({ formular: 'Kennenlern-Funnel' }, daten));
-
-  fetch('https://formspree.io/f/mykvyrbb', {
+  fetch('https://crm.marketingmitmarc.de/formular/3745d21c86e905c0', {
     method:'POST',
     headers:{ 'Accept':'application/json', 'Content-Type':'application/json' },
     body: JSON.stringify(daten)
@@ -515,7 +514,6 @@ zeichne();
 </script>
 
 <script src="/herkunft.js" defer></script>
-<script src="/zapier.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
