@@ -24,15 +24,6 @@
       ]
     },
     {
-      "source": "/img/crm-zoom/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://marketplace.zoom.us"
-        }
-      ]
-    },
-    {
       "source": "/fonts/(.*)",
       "headers": [
         {
