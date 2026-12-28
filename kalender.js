@@ -82,6 +82,22 @@
     });
   }
 
+  // Termin gebucht: Kennung der Buchung und Herkunft ans CRM melden, damit
+  // daraus von selbst eine Anfrage wird. Name und Adresse kommen von Calendly
+  // ueber den Kalender.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    var uri = (((e.data.payload || {}).invitee || {}).uri || '').split('/').pop();
+    if (!uri) return;
+    var daten = window.trHerkunft ? window.trHerkunft() : {};
+    daten.buchung = uri;
+    fetch('https://crm.marketingmitmarc.de/formular/3745d21c86e905c0', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(daten)
+    }).catch(function () {});
+  });
+
   function start() {
     var boxen = document.querySelectorAll('[data-kalender]');
     if (!boxen.length) return;
