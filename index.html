@@ -244,6 +244,18 @@
   <link rel="stylesheet" href="/weihnachten.css" />
   <link rel="stylesheet" href="/hero-collage.css" />
   <link rel="stylesheet" href="/feinschliff.css" />
+<style id="bwm-stil">
+.bwm-sec{ background:#f4f0e9; position:relative; overflow:hidden; }
+.bwm{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(36px,7vw,110px); align-items:center; }
+body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width:none !important; } body .bwm .sh .title,body .bwm .sh .sub{ text-align:left !important; margin-left:0 !important; }
+.bwm-liste{ list-style:none; margin:0 0 34px; padding:0; display:grid; gap:22px; }
+.bwm-liste li{ display:grid; grid-template-columns:40px minmax(0,1fr); gap:16px; }
+.bwm-liste li>span{ width:40px; height:40px; border-radius:50%; background:#0d2b4e; color:#fff; font-weight:700; display:grid; place-items:center; }
+.bwm-liste h3{ margin:0 0 4px; font-size:1.12rem; line-height:1.35; color:#0b1526; } .bwm-liste p{ margin:0; color:#525c6e; line-height:1.6; }
+.bwm-tel{ margin:0; text-align:center; } .bwm-tel>div{ width:min(100%,300px); margin-inline:auto; padding:9px; border-radius:42px; background:#0d2b4e; box-shadow:0 40px 80px -30px rgba(13,43,78,.55); }
+.bwm-tel video{ display:block; width:100%; height:auto; border-radius:34px; background:#efe6d8; } .bwm-tel figcaption{ margin-top:16px; font-size:.86rem; color:#525c6e; }
+@media (max-width:860px){ .bwm{ grid-template-columns:minmax(0,1fr); } }
+</style>
 </head>
 <body class="tr tr-home">
 <div class="page-wrap">
@@ -547,6 +559,33 @@
   </div>
 </section>
 
+
+<!-- ════ UMGANG MIT BEWERBERN ════ -->
+<section class="sec bwm-sec" id="bewerber" aria-labelledby="bwm-h">
+  <div class="wrap bwm">
+    <div class="bwm-text">
+      <div class="sh r">
+        <div class="tag">Nach der Bewerbung</div>
+        <h2 class="title" id="bwm-h">Oft fehlen nicht die Bewerber, <span class="gt">sondern ein klarer Ablauf.</span></h2>
+        <p class="sub">Eine gute Bewerbung bringt nichts, wenn sie drei Tage im Postfach liegt. Deshalb bekommen Sie von uns einen eigenen Zugang, in dem alle Bewerber übersichtlich an einem Ort stehen. Der nächste Schritt ist immer klar.</p>
+      </div>
+      <ol class="bwm-liste r">
+        <li><span aria-hidden="true">1</span><div><h3>Bewerbung ansehen</h3><p>Telefonnummer, Berufserfahrung und Wunschstunden stehen auf einen Blick da. Anrufen geht mit einem Tipp.</p></div></li>
+        <li><span aria-hidden="true">2</span><div><h3>Notiz festhalten</h3><p>Was im Telefonat wichtig war, steht direkt beim Bewerber und nicht auf einem Zettel am Empfang.</p></div></li>
+        <li><span aria-hidden="true">3</span><div><h3>Vorstellungsgespräch vereinbaren</h3><p>Tag und Uhrzeit auswählen, fertig. Auf Wunsch steht der Termin gleich in Ihrem Kalender.</p></div></li>
+        <li><span aria-hidden="true">4</span><div><h3>Nichts vergessen</h3><p>Hat sich nach 24 Stunden noch niemand gemeldet, erinnert Sie das System per E-Mail.</p></div></li>
+      </ol>
+      <a href="/kennenlernen" class="btn btn-p btn-zwei r" data-clarity-event="kennenlernen-bewerber">
+        <span class="btn-frage">Wie läuft es in Ihrer Praxis?</span>
+        <span class="btn-tun">Kostenloses Erstgespräch anfragen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
+      </a>
+    </div>
+    <figure class="bwm-tel r">
+      <div><video muted loop playsinline preload="none" poster="/video/bewerber.webp?v=1" data-v="/video/bewerber.mp4?v=1" width="640" height="1280" aria-label="Bildschirmaufnahme vom Handy: Bewerber öffnen, Notiz schreiben, Vorstellungsgespräch vereinbaren"></video></div>
+      <figcaption>Echte Aufnahme aus dem System, Namen erfunden.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- ════ STATS ════ -->
 <section class="sec-sm stats-sec" aria-labelledby="stats-h">
@@ -972,6 +1011,12 @@
 <div class="k-bar" id="k-bar" aria-hidden="true">
   <a href="/kennenlernen" class="btn btn-p" tabindex="-1" data-clarity-event="kennenlernen-leiste">Kostenlosen Check machen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></a>
 </div>
+<script id="bwm-clip">
+/* Clip erst laden, wenn er in die Nähe kommt, und nur abspielen, solange man ihn sieht */
+(function(){var v=document.querySelector(".bwm-tel video");if(!v)return;var l=function(){if(!v.src)v.src=v.getAttribute("data-v");};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)||!("IntersectionObserver" in window)){v.controls=true;v.addEventListener("pointerdown",l,{once:true});v.addEventListener("play",l,{once:true});return;}
+  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){l();var p=v.play();if(p&&p.catch)p.catch(function(f){if(f&&f.name==="NotAllowedError")v.controls=true;});}else v.pause();},{threshold:.25}).observe(v);})();
+</script>
 <script src="home.js" defer></script>
 
 
