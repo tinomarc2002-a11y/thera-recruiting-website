@@ -133,6 +133,8 @@ html body.tr-home .stats-sec .stat-card { background: none !important; }
 html body.tr-home .stats-sec .stat-n { white-space: nowrap; }
 @media (min-width: 900px) and (max-width: 1099px) { html body.tr-home .stats-sec .stat-n { font-size: 36px !important; } }
 
+@media (max-width: 359px) { html body.tr-home .stats-sec .stat-n { font-size: 26px !important; } }
+
 /* ---------- Zusagen: ohne Kästen ---------- */
 html body.tr-home .zg-item { border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important; }
 html body.tr-home .zg-ic { background: #fff !important; }
