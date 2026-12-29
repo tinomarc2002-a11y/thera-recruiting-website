@@ -1,0 +1,180 @@
+/* ============================================================
+   ruhe.css: ruhige Startseite, lädt als letztes Stylesheet
+   ------------------------------------------------------------
+   Regel 1  Jedes Thema hat eine eigene Fläche. Weiß und Sand
+            wechseln sich ab, zwei Themen teilen sich nie eine.
+   Regel 2  Hinter Text liegt nichts. Keine Muster, keine
+            Wasserzeichen, keine Marker unter Überschriften.
+   Regel 3  Blau heißt anklickbar. Volle Buttons stehen nur an
+            drei Stellen (Methode, Ablauf, Kontakt) und im
+            Einstieg, dazwischen reicht ein Textlink.
+   Regel 4  Innerhalb eines Themas trennt Abstand, keine Linie.
+   Entfernen: die Zeile mit ruhe.css im HTML löschen.
+   ============================================================ */
+
+/* ---------- Regel 2: Muster weg ---------- */
+html body.tr-home .hero::before, html body.tr-home .hero::after,
+html body.tr-home section.sec::before, html body.tr-home section.sec::after,
+html body.tr-home section.sec-sm::before, html body.tr-home section.sec-sm::after {
+  content: none !important; display: none !important;
+}
+html body.tr-home .sec-deco, html body.tr-home .hero-deco, html body.tr-home .hc-termin { display: none !important; }
+
+/* Bewegung nur dort, wo sie etwas zeigt */
+html body.tr-home .hc-handy, html body.tr-home .hc-n-ic, html body.tr-home .zg-dreh { animation: none !important; }
+
+/* ---------- Regel 1: Flächen im Wechsel ---------- */
+html body.tr-home .hero, html body.tr-home .prob-sec, html body.tr-home .bwm-sec,
+html body.tr-home .about-sec, html body.tr-home .faq-sec, html body.tr-home .pstrip-sec,
+html body.tr-home #kontakt { background: #fff !important; }
+html body.tr-home .film-sec, html body.tr-home .wie-sec, html body.tr-home .usp-sec,
+html body.tr-home .proc-sec, html body.tr-home .freebie-sec { background: #f5f2ec !important; }
+
+html body.tr-home section.sec, html body.tr-home section.sec-sm, html body.tr-home section.pstrip-sec {
+  padding-top: 64px !important; padding-bottom: 64px !important;
+}
+@media (min-width: 900px) {
+  html body.tr-home section.sec, html body.tr-home section.sec-sm, html body.tr-home section.pstrip-sec {
+    padding-top: 112px !important; padding-bottom: 112px !important;
+  }
+  html body.tr-home section.film-sec, html body.tr-home section.stats-sec { padding-top: 80px !important; padding-bottom: 80px !important; }
+}
+
+/* ---------- Überschriften: eine Farbe, ein Gewicht ---------- */
+html body.tr-home .sh .title .gt, html body.tr-home .about-h .gt, html body.tr-home #freebie-h .gt,
+html body.tr-home #cta-h .gt, html body.tr-home .stats-sec .title .gt {
+  color: inherit !important; -webkit-text-fill-color: currentColor !important; font-weight: inherit !important; background: none !important; padding: 0 !important; margin: 0 !important;
+}
+html body.tr-home .sh .title .gt::after, html body.tr-home .about-h .gt::after { content: none !important; }
+html body.tr-home .about-p strong { background: none !important; padding: 0 !important; }
+html body.tr-home .prob-item h3, html body.tr-home .proc-body h3, html body.tr-home .wie-schritt h3,
+html body.tr-home .bwm-liste h3, html body.tr-home .zg-item h3, html body.tr-home .termin-h, html body.tr-home .ps-label,
+html body.tr-home .prob-sec .prob-good h3 { font-weight: 650 !important; }
+
+/* ---------- Regel 3: Textlink statt Button ---------- */
+html body.tr-home .bwm-text > .btn, html body.tr-home .k-cta-zg .btn,
+html body.tr-home .about-cta .btn, html body.tr-home .faq-sec .k-cta .btn,
+html body.tr-home .prob-sec .prob-good .btn {
+  display: inline-flex !important; width: auto !important; min-width: 0 !important; min-height: 44px !important;
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; color: #0b64a4 !important;
+  font-size: 17px !important; font-weight: 650 !important; text-align: left !important; justify-content: flex-start !important; align-items: center !important;
+}
+html body.tr-home .bwm-text > .btn .btn-frage, html body.tr-home .k-cta-zg .btn-frage,
+html body.tr-home .about-cta .btn-frage, html body.tr-home .faq-sec .k-cta .btn-frage { display: none !important; }
+html body.tr-home .bwm-text > .btn .btn-tun, html body.tr-home .k-cta-zg .btn-tun,
+html body.tr-home .about-cta .btn-tun, html body.tr-home .faq-sec .k-cta .btn-tun,
+html body.tr-home .prob-sec .prob-good .btn {
+  color: #0b64a4 !important; font-size: 17px !important; font-weight: 650 !important;
+  text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 5px !important;
+}
+html body.tr-home .bwm-text > .btn:hover .btn-tun, html body.tr-home .k-cta-zg .btn:hover .btn-tun,
+html body.tr-home .about-cta .btn:hover .btn-tun, html body.tr-home .faq-sec .k-cta .btn:hover .btn-tun,
+html body.tr-home .prob-sec .prob-good .btn:hover { color: #0d2b4e !important; }
+
+/* Oben rechts ruhiger, damit der Button im Einstieg führt */
+html body.tr-home nav .nav-cta-d { background: #fff !important; color: #0d2b4e !important; border: 1.5px solid #0d2b4e !important; box-shadow: none !important; }
+html body.tr-home nav .nav-cta-d:hover { background: #0d2b4e !important; color: #fff !important; }
+
+/* Aufruf am Ende eines Themas: Abstand statt Linie */
+html body.tr-home .k-cta { border-top: 0 !important; padding-top: 0 !important; margin-top: 48px !important; }
+@media (min-width: 900px) {
+  html body.tr-home .k-cta { justify-content: flex-start !important; gap: 40px !important; margin-top: 64px !important; }
+  html body.tr-home .k-cta-t { max-width: 27rem !important; }
+}
+
+/* ---------- Problem: Zahl, Ursachen, gute Nachricht ---------- */
+html body.tr-home .prob-sec .prob-list { border-top: 0 !important; margin-top: 56px !important; }
+html body.tr-home .prob-sec .prob-list .prob-item:nth-child(n) { border-top: 0 !important; border-bottom: 0 !important; }
+html body.tr-home .prob-sec .prob-good {
+  display: block !important; margin: 48px 0 0 !important; padding: 28px 24px !important;
+  border: 0 !important; border-radius: 12px !important; background: #e3effa !important; text-align: left !important;
+}
+html body.tr-home .prob-sec .prob-good .pg-tag { color: #0d2b4e !important; font-weight: 600 !important; }
+html body.tr-home .prob-sec .prob-good p { color: #3c4a60 !important; }
+@media (min-width: 900px) {
+  html body.tr-home .prob-sec .prob-good { display: flex !important; margin-top: 72px !important; padding: 36px 44px !important; }
+}
+
+@media (min-width: 900px) { html body.tr-home .prob-sec .prob-good > div { max-width: 56rem !important; } }
+
+/* ---------- Methode: Nummer trägt den Schritt ---------- */
+html body.tr-home .wie-grid .wie-schritt:nth-child(n) { border: 0 !important; padding: 0 !important; background: none !important; }
+html body.tr-home .wie-schritt .wie-ill { display: none !important; }
+html body.tr-home .wie-schritt .wie-n, html body.tr-home .proc-steps .proc-num, html body.tr-home .proc-steps .proc-step:nth-child(n) .proc-num {
+  position: static !important; display: grid !important; place-items: center !important; flex: none !important;
+  width: 44px !important; height: 44px !important; margin: 0 0 20px !important;
+  border-radius: 50% !important; background: #0d2b4e !important; color: #fff !important;
+  font-size: 18px !important; font-weight: 700 !important; line-height: 1 !important; box-shadow: none !important;
+}
+html body.tr-home .proc-steps .proc-step:nth-child(n) { border: 0 !important; padding: 0 !important; background: none !important; }
+html body.tr-home .wie-fuss { margin-top: 48px !important; max-width: 46rem !important; text-align: left !important; margin-left: 0 !important; font-size: 15px !important; }
+@media (max-width: 899px) {
+  html body.tr-home .wie-grid, html body.tr-home .proc-steps { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
+  html body.tr-home .wie-grid .wie-schritt:nth-child(n), html body.tr-home .proc-steps .proc-step:nth-child(n) {
+    display: grid !important; grid-template-columns: 44px minmax(0, 1fr) !important; column-gap: 16px !important; align-items: start !important; text-align: left !important; margin: 0 !important;
+  }
+  html body.tr-home .wie-schritt .wie-n { grid-row: 1 / span 2; margin: 0 !important; }
+  html body.tr-home .proc-steps .proc-step:nth-child(n) .proc-num { margin: 0 !important; }
+  html body.tr-home .wie-schritt h3, html body.tr-home .wie-schritt p { grid-column: 2; }
+  html body.tr-home .wie-schritt h3, html body.tr-home .proc-body h3 { margin: 0 0 6px !important; }
+}
+
+/* ---------- Bewerber: Text ohne zweite Nummernreihe ---------- */
+html body.tr-home .bwm-liste { gap: 24px; }
+html body.tr-home .bwm-liste li { display: block; }
+html body.tr-home .bwm-liste li > span { display: none; }
+
+/* ---------- Zahlen ---------- */
+html body.tr-home .stats-sec .stat-n { color: #fff !important; background: none !important; -webkit-text-fill-color: #fff !important; }
+html body.tr-home .stats-sec .stat-card:nth-child(n) { border: 0 !important; }
+
+/* ---------- Zusagen: ohne Kästen ---------- */
+html body.tr-home .zg-item { border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important; }
+html body.tr-home .zg-ic { background: #fff !important; }
+html body.tr-home .prob-ic { background: #e3effa; }
+html body.tr-home .zg-liste { gap: 32px !important; }
+@media (min-width: 640px) { html body.tr-home .zg-liste { gap: 44px 48px !important; } }
+@media (min-width: 1100px) { html body.tr-home .usp-sec .zg { align-items: start !important; } }
+
+/* ---------- Über uns ---------- */
+html body.tr-home .about-p { max-width: 42rem !important; }
+html body.tr-home .check-list { border-top: 0 !important; }
+@media (min-width: 900px) { html body.tr-home .about-g { align-items: center !important; } }
+@media (max-width: 899px) { html body.tr-home .marc-steht { max-width: 230px !important; } }
+
+/* ---------- Fahrplan: linksbündig wie alles andere ---------- */
+html body.tr-home .freebie-sec .freebie-g { background: none !important; border: 0 !important; padding: 0 !important; text-align: left !important; display: block !important; }
+html body.tr-home .freebie-content, html body.tr-home .freebie-content p, html body.tr-home .freebie-list { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+html body.tr-home .freebie-content .tag { display: table !important; margin-left: 0 !important; }
+html body.tr-home .freebie-actions { justify-content: flex-start !important; text-align: left !important; }
+html body.tr-home .freebie-actions .btn { background: #fff !important; color: #0d2b4e !important; border: 1.5px solid #0d2b4e !important; box-shadow: none !important; margin-left: 0 !important; }
+html body.tr-home .freebie-actions .btn:hover { background: #0d2b4e !important; color: #fff !important; }
+@media (min-width: 1000px) {
+  html body.tr-home .freebie-content { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 88px; max-width: none !important; width: 100% !important; }
+  html body.tr-home .freebie-content > * { grid-column: 1; }
+  html body.tr-home .freebie-content > .freebie-list { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0 !important; }
+}
+
+html body.tr-home .freebie-actions { margin-top: 28px !important; }
+html body.tr-home .about-cta .btn { width: fit-content !important; margin: 0 !important; }
+
+/* ---------- Ratgeber nach Beruf ---------- */
+html body.tr-home .pstrip-sec .sh { text-align: left !important; margin: 0 0 32px !important; max-width: none !important; }
+html body.tr-home .ps-label { text-align: left !important; }
+
+/* ---------- Kontakt: Aufruf und Kalender getrennt ---------- */
+html body.tr-home section#kontakt { padding-top: 0 !important; }
+html body.tr-home .cta-band { padding-top: 88px !important; padding-bottom: 88px !important; }
+html body.tr-home .cta-band .btn { width: auto !important; min-width: min(22rem, 100%) !important; margin-inline: auto !important; box-shadow: none !important; }
+html body.tr-home .termin-box { border: 0 !important; margin-top: 88px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+@media (max-width: 899px) {
+  html body.tr-home .cta-band { padding-top: 64px !important; padding-bottom: 64px !important; }
+  html body.tr-home .termin-box { margin-top: 56px !important; }
+}
+
+/* Bei "Bewegung reduzieren" standen in Testbildern vereinzelt zu kleine
+   Schriften. Vermutung: home.css kürzt Übergänge nur auf .01ms. Hier ganz aus. */
+@media (prefers-reduced-motion: reduce) {
+  html body.tr-home *, html body.tr-home *::before, html body.tr-home *::after { transition-property: none !important; }
+}
