@@ -150,3 +150,5 @@ html body.tr-home.klar.klar.klar.klar .faq-chev svg { width: 20px !important; he
 html body.tr-home.klar.klar.klar.klar .hero-hl .gt { white-space: nowrap; }
 @media (min-width: 560px) and (max-width: 1099px) { html body.tr-home.klar.klar.klar.klar .hero-hl { font-size: 52px !important; } }
 @media (max-width: 389px) { html body.tr-home.klar.klar.klar.klar :is(.hero-ctas, .wie-sec .k-cta, .proc-sec .k-cta) .btn, html body.tr-home.klar.klar.klar.klar .cta-band .btn { padding: 0 18px !important; } html body.tr-home.klar.klar.klar.klar .btn-tun { font-size: 16px !important; } }
+html body.tr-home.klar.klar.klar.klar .mob .btn { width: auto !important; min-height: 54px !important; padding: 0 32px !important; border-radius: 99px !important; background: var(--k-blau) !important; font-weight: 600 !important; }
+html body.tr-home.klar.klar.klar.klar .faq-a { border-left: 0 !important; } html body.tr-home.klar.klar.klar.klar .faq-a strong { background: none !important; box-shadow: none !important; text-decoration: none !important; }
