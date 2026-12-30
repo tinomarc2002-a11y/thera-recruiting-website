@@ -1,0 +1,35 @@
+/* kalle.css: Kalle, der Roboter aus dem Bewerber-System.
+   Drei Schichten aus dem CRM (Arm, Körper, Kopf), das Gesicht ist SVG.
+   Winkt einmal, wenn er ins Bild kommt. Ablauf in kalle.js.
+   Entfernen: #kh im HTML löschen, diese Datei und kalle.js abhängen. */
+.kalle { position: relative; display: block; width: var(--kb, 170px); aspect-ratio: 291 / 402; }
+.kalle-f { position: absolute; left: -27.15%; top: -18.4%; width: 147.1%; aspect-ratio: 428 / 528; pointer-events: none; }
+.kalle-f > * { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; }
+.kalle-arm { transform-origin: 57% 61%; }
+.kalle-kopf { transform-origin: 48% 53%; }
+.kalle-kopf img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.kalle-kopf svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kalle .froh { opacity: 0; }
+.kalle.winkt .froh { opacity: 1; }
+.kalle.winkt .offen-auge { opacity: 0; }
+.kalle.winkt .kalle-arm { animation: kalle-wink 1.9s ease-in-out; }
+.kalle.winkt .kalle-kopf { animation: kalle-nick 1.9s ease-in-out; }
+@keyframes kalle-wink { 0%, 100% { transform: none; } 15%, 45%, 75% { transform: rotate(-9deg); } 30%, 60%, 90% { transform: rotate(7deg); } }
+@keyframes kalle-nick { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .kalle.winkt .kalle-arm, .kalle.winkt .kalle-kopf { animation: none; } }
+
+/* Begleiter unten rechts */
+.kh { position: fixed; right: 20px; bottom: 18px; z-index: 8300; }
+.js .kh:not(.da) { visibility: hidden; }
+.kh-knopf { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.kh-knopf .kalle { --kb: 96px; }
+.kh-knopf:focus-visible { outline: 3px solid #0b64a4; outline-offset: 4px; border-radius: 12px; }
+.kh-fenster { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(310px, calc(100vw - 32px)); padding: 20px; border-radius: 16px; background: #fff; color: #0d2b4e; box-shadow: 0 18px 50px -12px rgba(13,43,78,.45); }
+.kh-fenster[hidden] { display: none; }
+.kh-fenster p { margin: 0 32px 12px 0; font-size: 16px; line-height: 1.45; }
+.kh-fenster a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; margin-top: 8px; border-radius: 10px; background: #e3effa; color: #0d2b4e; font-size: 16px; font-weight: 600; text-decoration: none; }
+.kh-fenster a:hover { background: #0d2b4e; color: #fff; }
+.kh-zu { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: #0d2b4e; font-size: 24px; line-height: 1; cursor: pointer; }
+@media (max-width: 899px) { .kh { right: 14px; bottom: 14px; } .kh-knopf .kalle { --kb: 58px; } body.k-bar-an .kh { bottom: 80px; } }
+body:has(.mob.open) .kh { display: none; }
+@media (max-width: 899px) { html body.tr-home.k-bar-an footer { padding-bottom: 176px !important; } } /* Platz, damit er die letzte Zeile nicht verdeckt */
