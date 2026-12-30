@@ -254,3 +254,5 @@ html body.tr-home .hero .hero-sub { color: #2f3a4d !important; }
 /* Reihenfolge seit 30.12.: Schritte weiss, Fahrplan blau, Ueber uns weiss, Ratgeber beige, Kontakt, Fragen beige ganz unten */
 html body.tr-home .proc-sec { background: #fff !important; }
 html body.tr-home .pstrip-sec, html body.tr-home .faq-sec { background: #f5f2ec !important; }
+/* Platz fuer die feste Leiste am Handy, sonst verdeckt sie die letzte Zeile */
+@media (max-width: 999px) { html body.tr-home footer { padding-bottom: 100px !important; } }
