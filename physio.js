@@ -105,7 +105,16 @@
     if (feld) feld.focus();
   }
   var fenster = document.getElementById('fpDialog');
-  document.getElementById('fpAuf').addEventListener('click', function () { fenster.showModal(); if (!f.hidden) name.focus(); });
+  var kiste = document.getElementById('fpBox'), packtAus = false;
+  /* Auspacken: Box ruettelt, Symbole springen heraus, dann kommt das Fenster */
+  document.getElementById('fpAuf').addEventListener('click', function () {
+    if (packtAus) return;
+    var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    packtAus = true; kiste.classList.add('offen');
+    if (innerWidth < 1000) kiste.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { packtAus = false; fenster.showModal(); if (!f.hidden) name.focus(); }, ruhig ? 0 : 1700);
+  });
+  fenster.addEventListener('close', function () { kiste.classList.remove('offen'); });
   document.getElementById('fpZu').addEventListener('click', function () { fenster.close(); });
   fenster.addEventListener('pointerdown', function (e) {
     var r = fenster.getBoundingClientRect();
