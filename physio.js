@@ -87,3 +87,46 @@
     }
   }
 })();
+
+/* Fahrplan per E-Mail anfordern: nur Name und E-Mail, geht ins CRM */
+(function () {
+  var f = document.getElementById('fpForm');
+  if (!f) return;
+  var name = document.getElementById('fpName'), mail = document.getElementById('fpMail');
+  var fehler = document.getElementById('fpFehler'), danke = document.getElementById('fpDanke');
+  var knopf = f.querySelector('button'), laeuft = false;
+  /* Solange das Formular zu sehen ist, bleibt die Handy-Leiste mit dem zweiten Knopf weg */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (x) {
+    document.body.classList.toggle('fp-da', x[x.length - 1].isIntersecting);
+  }, { rootMargin: '-30% 0px -10% 0px' }).observe(f.parentNode);
+  function melden(text, feld) {
+    [name, mail].forEach(function (e) { e.setAttribute('aria-invalid', e === feld ? 'true' : 'false'); });
+    fehler.textContent = text; fehler.hidden = !text;
+    if (feld) feld.focus();
+  }
+  function senden(daten) {
+    return fetch('https://crm.marketingmitmarc.de/formular/3745d21c86e905c0', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(daten)
+    }).then(function (r) { if (!r.ok) throw new Error('Status ' + r.status); });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (laeuft) return;
+    var n = name.value.trim(), m = mail.value.trim();
+    if (!n) return melden('Bitte tragen Sie Ihren Namen ein.', name);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)) return melden('Bitte prüfen Sie die E-Mail-Adresse.', mail);
+    melden('');
+    laeuft = true; knopf.disabled = true; knopf.textContent = 'Wird gesendet …';
+    var daten = window.trHerkunft ? window.trHerkunft() : {};
+    daten.name = n; daten.email = m; daten.Quelle = 'Recruiting-Fahrplan'; daten.Anliegen = 'Möchte den Recruiting-Fahrplan per E-Mail';
+    senden(daten).then(function () {
+      document.getElementById('fpAn').textContent = m;
+      f.hidden = true; danke.hidden = false; danke.focus();
+    }).catch(function () {
+      laeuft = false; knopf.disabled = false; knopf.textContent = 'Fahrplan zuschicken';
+      melden('Das hat gerade nicht geklappt, Ihre Angaben sind noch da. Bitte versuchen Sie es noch einmal oder schreiben Sie an info@thera-recruiting.de.');
+    });
+  });
+})();

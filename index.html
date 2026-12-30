@@ -826,15 +826,22 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 <!-- ════ GRATIS-LEITFADEN ════ -->
 <section class="sec freebie-sec fp" id="freebie" aria-labelledby="freebie-h">
   <div class="wrap fp-r">
+    <h2 class="title r" id="freebie-h">Ihr Recruiting-Fahrplan für 2026</h2>
+    <div class="fp-box r"><img src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit einem Foto von Marc Richter" width="1200" height="1271" loading="lazy" decoding="async"></div>
     <div class="fp-text r">
-      <h2 class="title" id="freebie-h">Social Recruiting Fahrplan 2026</h2>
       <p class="fp-p">Zehn Fragen zu Ihrer Praxis, danach eine Aufgabenliste zum Abhaken. Eine Stellenanzeige und ein Leitfaden für den ersten Anruf sind schon vorbereitet.</p>
-      <a href="/fahrplan-social-recruiting" class="btn btn-p fp-btn" data-clarity-event="fahrplan-cta">Fahrplan öffnen</a>
-      <p class="fp-klein">Kostenlos und ohne Anmeldung.</p>
+      <form class="fp-form" id="fpForm" novalidate data-clarity-mask="true">
+        <div class="fp-feld"><label for="fpName">Name</label><input id="fpName" name="name" type="text" autocomplete="name" required></div>
+        <div class="fp-feld"><label for="fpMail">E-Mail</label><input id="fpMail" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+        <p class="fp-fehler" id="fpFehler" role="alert" hidden></p>
+        <button type="submit" class="btn btn-p fp-btn" data-clarity-event="fahrplan-anfordern">Fahrplan zuschicken</button>
+        <p class="fp-klein">Kostenlos. Wie wir mit Ihren Angaben umgehen, steht im <a href="/datenschutz">Datenschutz</a>.</p>
+      </form>
+      <div class="fp-danke" id="fpDanke" tabindex="-1" hidden>
+        <p><strong>Danke, das hat geklappt.</strong> Der Fahrplan geht an <span id="fpAn"></span>.</p>
+        <a href="/fahrplan-social-recruiting" class="btn btn-p fp-btn">Gleich online öffnen</a>
+      </div>
     </div>
-    <a class="fp-fenster r" href="/fahrplan-social-recruiting" tabindex="-1" aria-hidden="true" data-clarity-event="fahrplan-bild">
-      <picture><source media="(max-width: 699px)" srcset="/img/fahrplan-handy.webp"><img src="/img/fahrplan-pc.webp" alt="" width="1760" height="1280" loading="lazy" decoding="async"></picture>
-    </a>
   </div>
 </section>
 

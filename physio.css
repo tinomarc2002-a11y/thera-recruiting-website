@@ -156,21 +156,34 @@ body.tr-home :is(.kk-b, .kk-p, .sp-b, .mehr summary):focus-visible { outline: 3p
 @media (prefers-reduced-motion: reduce) { body.tr-home .kk-p.an i::after { animation: none; opacity: 0; } }
 body.tr-home .kk-i { scroll-margin: 90px 0 90px; }
 
-/* ---------- Leitfaden: ein Blick in die echte Seite ---------- */
+/* ---------- Leitfaden: Box in 3D, Versand per E-Mail ---------- */
 html body.tr-home .fp { overflow: hidden; }
-body.tr-home .fp-r { display: grid; gap: 36px; }
+body.tr-home .fp-r { display: grid; gap: 8px; }
 html body.tr-home .fp #freebie-h { text-align: left !important; margin: 0 !important; }
-body.tr-home .fp-p { margin: 18px 0 0; max-width: 32rem; font-size: 18px; line-height: 1.55; color: var(--p-text); text-align: left; }
-html body.tr-home .fp .fp-btn { margin: 26px 0 0 !important; min-height: 56px; }
-@media (min-width: 600px) { html body.tr-home .fp .fp-btn { width: auto !important; min-width: 0 !important; display: inline-flex !important; padding: 0 34px !important; } }
-body.tr-home .fp-klein { margin: 12px 0 0; font-size: 16px; color: var(--p-text); text-align: left; }
-body.tr-home .fp-fenster { display: block; overflow: hidden; border-radius: 14px; border: 1px solid #dcd8cf; background: #fff; box-shadow: 0 18px 50px rgba(13, 43, 78, .13); }
-body.tr-home .fp-fenster img { display: block; width: 100%; height: auto; }
+body.tr-home .fp-box { margin: 20px -20px -14px; }
+html body.tr-home.fp-da #k-bar { transform: translateY(110%) !important; visibility: hidden; }
+body.tr-home .fp-box img { display: block; width: min(100%, 440px); height: auto; margin: 0 auto; }
+body.tr-home .fp-p { margin: 0; max-width: 33rem; font-size: 18px; line-height: 1.55; color: var(--p-text); text-align: left; }
+body.tr-home .fp-form { display: grid; gap: 14px; margin: 24px 0 0; max-width: 33rem; text-align: left; }
+body.tr-home .fp-feld label { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--p-navy); }
+body.tr-home .fp-feld input { display: block; box-sizing: border-box; width: 100%; height: 54px; padding: 0 16px; border: 1.5px solid #8b95a5; border-radius: 10px; background: #fff; font: inherit; font-size: 17px; color: var(--d-ink); }
+body.tr-home .fp-feld input:focus-visible { outline: 3px solid #f5aa1c; outline-offset: 1px; border-color: var(--p-navy); }
+body.tr-home .fp-feld input[aria-invalid="true"] { border-color: #b3261e; }
+body.tr-home .fp-fehler { margin: 0; font-size: 16px; line-height: 1.45; color: #9b1c15; }
+html body.tr-home .fp .fp-btn { width: 100% !important; max-width: none; margin: 4px 0 0 !important; min-height: 56px; }
+body.tr-home .fp-klein { margin: 0; font-size: 15px; line-height: 1.5; color: var(--p-text); }
+body.tr-home .fp-klein a { display: inline-block; padding: 12px 0; margin: -12px 0; color: #0b64a4; text-decoration: underline; }
+body.tr-home .fp-danke { margin: 24px 0 0; padding: 24px; max-width: 33rem; border-radius: 14px; background: #fff; font-size: 18px; line-height: 1.5; color: var(--d-ink); text-align: left; overflow-wrap: anywhere; }
+body.tr-home .fp-danke p { margin: 0 0 16px; }
+body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-fehler[hidden] { display: none; }
+@media (min-width: 600px) { body.tr-home .fp-form { grid-template-columns: 1fr 1fr; } body.tr-home .fp-form > :not(.fp-feld) { grid-column: 1 / -1; } }
 @media (min-width: 1000px) {
-  body.tr-home .fp-r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
-  body.tr-home .fp-fenster { width: 116%; }
+  body.tr-home .fp-r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 40px; row-gap: 22px; }
+  html body.tr-home .fp #freebie-h { grid-area: 2 / 1; }
+  body.tr-home .fp-text { grid-area: 3 / 1; }
+  body.tr-home .fp-box { grid-area: 1 / 2 / 5 / 3; margin: -30px -10px -30px 0; align-self: center; }
+  body.tr-home .fp-box img { width: 100%; max-width: 680px; }
 }
-@media (min-width: 1500px) { body.tr-home .fp-fenster { width: 100%; } }
 
 /* ---------- Einstieg: Marc vor einem Behandlungsraum ---------- */
 html body.tr-home .hero { position: relative; overflow: hidden; padding-top: 0 !important; }
