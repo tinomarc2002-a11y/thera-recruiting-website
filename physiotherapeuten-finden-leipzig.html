@@ -170,8 +170,14 @@
   <link rel="stylesheet" href="/design.css" />
   <link rel="stylesheet" href="/premium.css" />
   <link rel="stylesheet" href="/desktop.css" />
+  <link rel="stylesheet" href="/hero-collage.css" />
+  <link rel="stylesheet" href="/feinschliff.css" />
+  <link rel="stylesheet" href="/ruhe.css" />
+  <link rel="stylesheet" href="/physio.css" />
+  <link rel="stylesheet" href="/klar.css" />
+  <link rel="stylesheet" href="/unterseiten.css" />
 </head>
-<body class="tr tr-home">
+<body class="tr tr-home klar klar-bunt klar-ort">
 <div class="page-wrap">
 <div class="scroll-progress" aria-hidden="true"><b></b></div>
 
@@ -269,15 +275,36 @@
       <path d="M0 244 C 380 168, 780 288, 1440 196" stroke="rgba(245,170,28,.30)" stroke-width="2" fill="none"/>
     </svg>
   </div>
-  <div class="hero-visual" aria-hidden="true">
-    <picture>
-      <source srcset="img/hero-praxis-v4.webp" type="image/webp">
-      <img src="img/hero-praxis-v4.png" alt="" width="1020" height="1024" loading="eager" fetchpriority="high" decoding="async">
-    </picture>
-  </div>
   <div class="wrap" style="width:100%">
     <div class="hero-g">
       <div class="hero-l">
+        <div class="hc" aria-hidden="true">
+          <svg class="hc-bogen" viewBox="0 0 300 96" fill="#f5aa1c">
+            <circle cx="22" cy="90" r="4" opacity=".45"/><circle cx="44" cy="58" r="4.6" opacity=".55"/><circle cx="76" cy="32" r="5.2" opacity=".7"/><circle cx="114" cy="15" r="5.8" opacity=".85"/><circle cx="150" cy="10" r="6.2"/><circle cx="186" cy="15" r="5.8" opacity=".85"/><circle cx="224" cy="32" r="5.2" opacity=".7"/><circle cx="256" cy="58" r="4.6" opacity=".55"/><circle cx="278" cy="90" r="4" opacity=".45"/>
+          </svg>
+          <img class="k-band-h k-gold" src="/img/tape-hinten-gold.webp" alt="" width="2400" height="1200" decoding="async">
+          <div class="hc-buehne">
+            <div class="hc-kreis"></div>
+            <picture>
+              <source srcset="img/marc.webp" type="image/webp">
+              <img class="hc-marc" src="img/marc.png" alt="" width="640" height="1332" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <img class="k-band-v k-gold" src="/img/tape-vorn-gold.webp" alt="" width="2400" height="1200" decoding="async">
+          <div class="hc-handy">
+            <div class="hc-h-kopf"><span class="hc-h-ava"></span><span><b>Ihre Praxis</b><small>Gesponsert</small></span></div>
+            <div class="hc-h-bild"><span class="hc-h-zeile">Wir suchen</span><strong>Physio&shy;therapeut (m/w/d)</strong><span class="hc-h-strich"></span></div>
+            <div class="hc-h-fuss">Jetzt bewerben</div>
+          </div>
+          <div class="hc-termin">
+            <span class="hc-t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0d2b4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4" stroke="#e8860f"/></svg></span>
+            <span class="hc-n-t"><b>Kennenlernen vereinbart</b><span class="hc-t-z">Physiotherapeutin · Do. 10:30</span></span>
+          </div>
+          <div class="hc-noti">
+            <span class="hc-n-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.6 3.4-5.6 6.5-5.6 1.4 0 2.6.4 3.6 1.1"/><path d="M18.5 14v6M15.5 17h6"/></svg></span>
+            <span class="hc-n-t"><b>Neue Bewerbung</b><span class="hc-n-w"><i>Physiotherapie · Vollzeit</i><i>Ergotherapie · Teilzeit</i><i>Logopädie · 30 Stunden</i></span></span>
+          </div>
+        </div>
         <h1 class="hero-hl">
           Recruiting für Ihre Praxis in Leipzig:<br>
           <span class="gt">Physio, Ergo &amp; Logo.</span>
@@ -295,12 +322,6 @@
           <div class="ht-chip"><span>✓</span> Ø 5–8 Bewerbungen / Monat</div>
           <div class="ht-chip"><span>✓</span> Bewerbergarantie</div>
           <div class="ht-chip"><span>✓</span> Besetzung in 4–8 Wochen</div>
-        </div>
-        <div class="hero-visual-m" aria-hidden="true">
-          <picture>
-            <source srcset="img/hero-praxis-v4.webp" type="image/webp">
-            <img src="img/hero-praxis-v4.png" alt="" width="1020" height="1024" loading="eager" decoding="async">
-          </picture>
         </div>
       </div>
   </div>
@@ -624,6 +645,7 @@
     </div>
     <div class="proc-steps">
       <div class="proc-step r" style="transition-delay:.06s">
+        <img class="proc-bild" src="/img/schritt-gespraech.webp" alt="Physiotherapeut erklärt einem Patienten etwas an einem Wirbelsäulenmodell" width="1400" height="1200" loading="lazy" decoding="async">
         <div class="proc-num">1</div>
         <div class="proc-body">
           <h3>Kostenlosen Termin sichern</h3>
@@ -631,6 +653,7 @@
         </div>
       </div>
       <div class="proc-step r" style="transition-delay:.14s">
+        <img class="proc-bild" src="/img/schritt-analyse.webp" alt="Mann wertet am Laptop Diagramme aus" width="1400" height="1200" loading="lazy" decoding="async">
         <div class="proc-num">2</div>
         <div class="proc-body">
           <h3>Kostenlose Potenzial-Analyse</h3>
@@ -638,6 +661,7 @@
         </div>
       </div>
       <div class="proc-step r" style="transition-delay:.22s">
+        <img class="proc-bild" src="/img/schritt-besprechung.webp" alt="Zwei Männer besprechen einen Plan am Bildschirm" width="1400" height="1200" loading="lazy" decoding="async">
         <div class="proc-num">3</div>
         <div class="proc-body">
           <h3>Recruiting-Plan und Start in 48 Stunden</h3>
@@ -720,21 +744,7 @@
   </svg>
   <div class="wrap">
     <div class="freebie-g">
-      <div class="freebie-visual r lft">
-        <div class="freebie-pdf">
-          <span class="freebie-tag">Gratis · Interaktiv</span>
-          <div class="freebie-title">Social Recruiting Fahrplan 2027 für Therapiepraxen</div>
-          <div class="freebie-line"></div>
-          <div class="freebie-line"></div>
-          <div class="freebie-line"></div>
-          <div class="freebie-line"></div>
-          <div class="freebie-line"></div>
-        </div>
-        <a href="/fahrplan-social-recruiting" class="freebie-dl-btn" data-clarity-event="fahrplan-karte">
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg>
-          Fahrplan direkt ansehen
-        </a>
-      </div>
+      <div class="freebie-visual u-box r lft"><img class="fp-kiste" src="/img/fahrplan-box-2027.webp" alt="Verpackung des Recruiting-Fahrplans 2027 mit Thera-Logo und einem Foto von Marc Richter" width="1192" height="1347" loading="lazy" decoding="async"></div>
       <div class="freebie-content r rgt">
         <div class="tag">Gratis-Leitfaden</div>
         <h2 id="freebie-h">Social Recruiting Fahrplan 2027:<br><span class="gt">interaktiv, direkt im Browser</span></h2>
