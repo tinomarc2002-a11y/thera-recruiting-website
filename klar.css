@@ -9,7 +9,7 @@
    Wirkt nur mit der Klasse "klar" am body.
    Entfernen: Klasse und die Zeile mit klar.css im HTML löschen.
    ============================================================ */
-html body.tr-home.klar.klar.klar.klar { --k-tinte: #0a2540; --k-text: #4a5870; --k-grau: #f5f7fa; --k-blau: #0b6fc2; --k-r: 28px;
+html body.tr-home.klar.klar.klar.klar { --k-tinte: #0a2540; --k-text: #4a5870; --k-grau: #f5f7fa; --k-blau: #0b6fc2; --k-r: 28px; --k-welle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60' fill='none' stroke='%23fff' stroke-opacity='.42' stroke-width='9'%3E%3Cpath d='M-60 30C-20 30 -40 6 0 6S20 54 60 54 80 6 120 6 140 54 180 54 200 6 240 6 260 54 300 54'/%3E%3C/svg%3E");
   --k-mesh: radial-gradient(62% 80% at 92% 4%, #ffc55a 0, rgba(255,222,160,.92) 32%, rgba(255,240,214,0) 74%), radial-gradient(55% 80% at 62% 0, #7fd6ec 0, rgba(127,214,236,0) 70%), radial-gradient(70% 90% at 100% 78%, #1fa3c8 0, rgba(31,163,200,0) 68%), linear-gradient(115deg, #dff1fb 0, #58b6e6 48%, #0f7bc8 100%);
   color: var(--k-text); }
 
@@ -169,31 +169,25 @@ html body.tr-home.klar.klar.klar.klar .fp .fp-box { order: 2; position: relative
   html body.tr-home.klar.klar.klar.klar .fp .fp-box { width: min(100%, 560px); }
 }
 
-/* ---------- Einstieg A: Tape in 3D läuft um Marc herum (klar-tape) ---------- */
-html body.tr-home.klar.klar.klar.klar .k-wand, html body.tr-home.klar.klar.klar.klar .k-band-h, html body.tr-home.klar.klar.klar.klar .k-band-v { display: none; }
-html body.tr-home.klar.klar.klar.klar.klar-tape .hero::before { inset: 0 !important; height: auto !important; clip-path: none; background: linear-gradient(rgba(255,255,255,0) 70%, #fff), radial-gradient(50% 60% at 100% 0, rgba(255,214,140,.5), rgba(255,214,140,0)), radial-gradient(60% 80% at 74% 60%, #d3edfa 0, rgba(211,237,250,0) 75%), #fff !important; }
-html body.tr-home.klar.klar.klar.klar.klar-tape :is(.k-band-h, .k-band-v) { display: block; position: absolute; height: 130%; width: auto; max-width: none; left: 57%; top: -15%; transform: translateX(-50%); border-radius: 0; pointer-events: none; }
-html body.tr-home.klar.klar.klar.klar.klar-tape .k-band-h { z-index: 0; animation: k-tape-h .9s cubic-bezier(.5,0,.6,1) both; }
-html body.tr-home.klar.klar.klar.klar.klar-tape .hc-buehne { z-index: 1; }
-html body.tr-home.klar.klar.klar.klar.klar-tape .k-band-v { z-index: 2; filter: drop-shadow(0 16px 14px rgba(10,37,64,.28)); animation: k-tape-v .9s .85s cubic-bezier(.3,.4,.2,1) both; }
+/* ---------- Einstieg: ganzer Hero in Farbe, Tape in 3D läuft um Marc herum ----------
+   klar-bunt    Verlauf Blau bis Türkis, goldenes Tape, weiße Schrift
+   klar-muster  Gold mit Wellen vom Tape, blaues Tape, dunkle Schrift */
+html body.tr-home.klar.klar.klar.klar .hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); padding-bottom: calc(40px + 4vw) !important; }
+html body.tr-home.klar.klar.klar.klar .hero::before { inset: 0 !important; height: auto !important; clip-path: none !important; }
+html body.tr-home.klar.klar.klar.klar.klar-bunt .hero::before { background: linear-gradient(rgba(10,79,160,0) 34%, #0a56ab 56%, #0b3f8f 100%), radial-gradient(70% 50% at 100% 22%, #6ff0dc 0, rgba(111,240,220,0) 100%), linear-gradient(100deg, #0f7bc8 0, #36c3ee 100%) !important; }
+@media (min-width: 1100px) { html body.tr-home.klar.klar.klar.klar.klar-bunt .hero::before { background: radial-gradient(34% 75% at 102% 62%, #6ff0dc 0, rgba(111,240,220,0) 100%), radial-gradient(42% 90% at 80% 30%, #3cc8f0 0, rgba(60,200,240,0) 100%), radial-gradient(60% 100% at 0 100%, #0a2f7a 0, rgba(10,47,122,0) 100%), linear-gradient(100deg, #0a4f9f 0, #0c6dbb 48%, #1fa3c8 100%) !important; } }
+html body.tr-home.klar.klar.klar.klar.klar-muster .hero::before { background: linear-gradient(rgba(255,192,77,0) 34%, rgba(255,192,77,.8) 52%), var(--k-welle) 0 0 / 240px 60px, #ffc04d !important; }
+@media (min-width: 1100px) { html body.tr-home.klar.klar.klar.klar.klar-muster .hero::before { background-image: linear-gradient(90deg, rgba(255,192,77,.75) 38%, rgba(255,192,77,0) 62%), var(--k-welle) !important; background-size: auto, 240px 60px !important; } }
+html body.tr-home.klar.klar.klar.klar .hero .hc-buehne { z-index: 1; }
+html body.tr-home.klar.klar.klar.klar :is(.k-band-h, .k-band-v) { display: none; position: absolute; height: 130%; width: auto; max-width: none; left: 57%; top: -15%; transform: translateX(-50%); border-radius: 0; pointer-events: none; }
+html body.tr-home.klar.klar.klar.klar.klar-bunt .k-gold, html body.tr-home.klar.klar.klar.klar.klar-muster .k-blau { display: block; }
+html body.tr-home.klar.klar.klar.klar .k-band-h { z-index: 0; animation: k-tape-h .9s cubic-bezier(.5,0,.6,1) both; }
+html body.tr-home.klar.klar.klar.klar .k-band-v { z-index: 2; filter: drop-shadow(0 16px 14px rgba(10,37,64,.32)); animation: k-tape-v .9s .85s cubic-bezier(.3,.4,.2,1) both; }
 @keyframes k-tape-h { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes k-tape-v { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 -10% 0); } }
-html body.tr-home.klar.klar.klar.klar.klar-tape .hc-buehne { -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
-@media (min-width: 1100px) { html body.tr-home.klar.klar.klar.klar.klar-tape .hc .hc-noti { right: 17%; bottom: 10%; } }
-
-/* ---------- Einstieg B: Wand aus Stellenanzeigen im Feed (klar-wand) ---------- */
-html body.tr-home.klar.klar.klar.klar.klar-wand .hero::before { content: none !important; display: none !important; }
-html body.tr-home.klar.klar.klar.klar.klar-wand .k-wand { background: var(--k-mesh); display: block; position: absolute; z-index: 0; inset: 0 0 auto 0; height: 368px; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
-html body.tr-home.klar.klar.klar.klar .k-wand-i { position: absolute; left: 50%; top: 50%; display: flex; gap: 18px; transform: translate(-50%, -50%) rotate(14deg) skewX(-6deg); }
-html body.tr-home.klar.klar.klar.klar .k-sp { display: grid; gap: 18px; align-content: start; width: 170px; animation: k-lauf 46s linear infinite; } html body.tr-home.klar.klar.klar.klar .k-sp:nth-child(2) { animation-direction: reverse; animation-duration: 58s; }
-@keyframes k-lauf { from { transform: translateY(25%); } to { transform: translateY(-25%); } }
-html body.tr-home.klar.klar.klar.klar .kw { padding: 10px 10px 12px; border-radius: 20px; background: #fff; box-shadow: 0 24px 40px -18px rgba(10,37,64,.45); color: var(--k-tinte); font-size: 13px; line-height: 1.2; }
-html body.tr-home.klar.klar.klar.klar .kw img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 13px; margin: 0 0 10px; }
-html body.tr-home.klar.klar.klar.klar .kw small { display: block; padding: 0 4px; font-size: .85em; opacity: .75; } html body.tr-home.klar.klar.klar.klar .kw b { display: block; padding: 2px 4px 10px; font-size: 1.25em; letter-spacing: -.02em; } html body.tr-home.klar.klar.klar.klar .kw span { display: block; padding: 7px; border-radius: 99px; background: var(--k-blau); color: #fff; text-align: center; font-weight: 600; font-size: .92em; }
-html body.tr-home.klar.klar.klar.klar .kw:is(.kw-n, .kw-g, .kw-b) { padding: 34px 14px 14px; } html body.tr-home.klar.klar.klar.klar .kw:is(.kw-n, .kw-g, .kw-b) b { font-size: 1.6em; padding-bottom: 34px; }
-html body.tr-home.klar.klar.klar.klar .kw :is(b, small) { color: inherit !important; } html body.tr-home.klar.klar.klar.klar .kw-n { background: var(--k-tinte); color: #fff; } html body.tr-home.klar.klar.klar.klar .kw-g { background: #ffc55a; } html body.tr-home.klar.klar.klar.klar .kw-g span { background: var(--k-tinte); } html body.tr-home.klar.klar.klar.klar .kw-b { background: #0f7bc8; color: #fff; } html body.tr-home.klar.klar.klar.klar .kw-b span { background: #fff; color: var(--k-tinte); }
-html body.tr-home.klar.klar.klar.klar.klar-wand .hc .hc-handy { display: none; }
-html body.tr-home.klar.klar.klar.klar.klar-wand .hc-marc { filter: drop-shadow(0 0 26px rgba(10,37,64,.35)); }
-@media (min-width: 560px) and (max-width: 1099px) { html body.tr-home.klar.klar.klar.klar.klar-wand .k-wand { height: 500px; } }
-@media (min-width: 1100px) { html body.tr-home.klar.klar.klar.klar.klar-wand .k-wand { height: auto; bottom: 0; clip-path: polygon(64% 0, 100% 0, 100% 86%, 47% 100%); } html body.tr-home.klar.klar.klar.klar .k-wand-i { left: 77%; gap: 26px; } html body.tr-home.klar.klar.klar.klar .k-sp { width: 250px; gap: 26px; } html body.tr-home.klar.klar.klar.klar .kw { font-size: 17px; padding: 13px 13px 16px; border-radius: 26px; } }
-@media (prefers-reduced-motion: reduce) { html body.tr-home.klar.klar.klar.klar.klar-tape :is(.k-band-h, .k-band-v), html body.tr-home.klar.klar.klar.klar .k-sp { animation: none; } }
+html body.tr-home.klar.klar.klar.klar.klar-bunt .hero-hl, html body.tr-home.klar.klar.klar.klar.klar-bunt .hero-hl .gt, html body.tr-home.klar.klar.klar.klar.klar-bunt .hero .hero-sub, html body.tr-home.klar.klar.klar.klar.klar-bunt .hero .hero-sub strong { color: #fff !important; }
+html body.tr-home.klar.klar.klar.klar.klar-bunt .hero-ctas .btn { background: #fff !important; } html body.tr-home.klar.klar.klar.klar.klar-bunt .hero-ctas .btn .btn-tun { color: var(--k-tinte) !important; } html body.tr-home.klar.klar.klar.klar.klar-bunt .hero-ctas .btn:hover { background: #ffe3ad !important; }
+html body.tr-home.klar.klar.klar.klar.klar-muster .hero-hl .gt { color: #0a4f94 !important; } html body.tr-home.klar.klar.klar.klar.klar-muster .hero .hero-sub { color: var(--k-tinte) !important; font-weight: 500 !important; }
+html body.tr-home.klar.klar.klar.klar.klar-muster .hero-ctas .btn { background: var(--k-tinte) !important; } html body.tr-home.klar.klar.klar.klar.klar-muster .hero-ctas .btn:hover { background: #0a4f94 !important; }
+@media (min-width: 1100px) { html body.tr-home.klar.klar.klar.klar .hero { padding-bottom: 0 !important; } html body.tr-home.klar.klar.klar.klar .hc .hc-noti { right: 17%; bottom: 13%; } }
+@media (prefers-reduced-motion: reduce) { html body.tr-home.klar.klar.klar.klar :is(.k-band-h, .k-band-v) { animation: none; } }
