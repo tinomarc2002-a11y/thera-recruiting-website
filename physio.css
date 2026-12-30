@@ -193,25 +193,26 @@ body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-
 }
 
 /* Ein ruhiges Foto ueber die ganze Breite, Text und Box auf einer Karte */
-html body.tr-home .fp { position: relative; padding: 250px 0 56px !important; }
+html body.tr-home .sec.freebie-sec.fp { position: relative; padding: 250px 0 56px !important; }
 body.tr-home .fp-foto { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 330px; overflow: hidden; }
-body.tr-home .fp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+body.tr-home .fp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 22%; }
 html body.tr-home .fp .fp-r { position: relative; z-index: 1; gap: 0; }
 body.tr-home .fp-karte { display: grid; padding: 0 22px 26px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(7, 26, 48, .2); }
 html body.tr-home .fp #freebie-h { margin: 0 0 14px !important; }
 html body.tr-home .fp .fp-box { order: -1; margin: -96px 0 0; }
 body.tr-home .fp-box img { width: min(84%, 320px); }
 @media (min-width: 1000px) {
-  html body.tr-home .fp { display: grid; align-items: center; min-height: 780px; padding: 90px 0 !important; }
+  html body.tr-home .sec.freebie-sec.fp { display: grid; align-items: center; min-height: 780px; padding: 90px 0 !important; }
   body.tr-home .fp-foto { height: 100%; }
-  body.tr-home .fp-foto img { object-position: 100% 40%; }
+  body.tr-home .fp-foto img { object-position: 0 24%; }
   html body.tr-home .fp .fp-r { display: block; box-sizing: border-box; width: 100%; min-height: 0; }
-  body.tr-home .fp-karte { grid-template: auto auto / minmax(0, 1fr) 372px; align-content: center; column-gap: 12px; width: 760px; min-height: 480px; padding: 34px 20px 34px 40px; border-radius: 24px; }
+  body.tr-home .fp-karte { grid-template: auto auto / minmax(0, 1fr) 372px; align-content: center; column-gap: 12px; width: 740px; margin-left: auto; min-height: 480px; padding: 34px 20px 34px 40px; border-radius: 24px; }
   html body.tr-home .fp #freebie-h { grid-area: 1 / 1; align-self: end; font-size: 34px !important; line-height: 1.15 !important; }
   body.tr-home .fp-text { grid-area: 2 / 1; }
   html body.tr-home .fp .fp-box { order: 0; grid-area: 1 / 2 / 3 / 3; align-self: center; margin: -70px -14px -60px -26px; }
   body.tr-home .fp-box img { width: 100%; max-width: none; }
 }
+@media (min-width: 1000px) and (max-width: 1239px) { body.tr-home .fp-karte { grid-template-columns: minmax(0, 1fr) 270px; width: 610px; padding-left: 30px; } html body.tr-home .fp #freebie-h { font-size: 28px !important; } html body.tr-home .fp .fp-auf { width: 232px !important; min-width: 0 !important; padding: 0 !important; } }
 
 /* ---------- Einstieg: Marc vor einem Behandlungsraum ---------- */
 html body.tr-home .hero { position: relative; overflow: hidden; padding-top: 0 !important; }
