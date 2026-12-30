@@ -138,11 +138,11 @@
   });
 })();
 
-/* Bildreihen hinter der Box: jede Reihe vierfach fuer den nahtlosen Lauf, nur laufen lassen, wenn sie zu sehen sind */
+/* Bildreihen hinter der Box: jede Reihe sechsfach fuer den nahtlosen Lauf, nur laufen lassen, wenn sie zu sehen sind */
 (function () {
   var l = document.getElementById('fpLauf'), h = document.getElementById('fpHalt');
   if (!l) return;
-  Array.prototype.forEach.call(l.querySelectorAll('.fp-band'), function (b) { var i = b.innerHTML; b.innerHTML = i + i + i + i; });
+  Array.prototype.forEach.call(l.querySelectorAll('.fp-band'), function (b) { var i = b.innerHTML; b.innerHTML = i + i + i + i + i + i; });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (x) {
     l.classList.toggle('an', x[x.length - 1].isIntersecting);
   }).observe(l); else l.classList.add('an');

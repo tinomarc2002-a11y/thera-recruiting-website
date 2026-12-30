@@ -192,39 +192,35 @@ body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-
   body.tr-home .fp-box img { width: 100%; max-width: 680px; }
 }
 
-/* Bildreihen, die hinter der Box durchlaufen */
-body.tr-home .fp-buehne { position: relative; }
-body.tr-home .fp-lauf { position: absolute; z-index: 0; overflow: hidden; }
-body.tr-home .fp-sp { overflow: visible; }
-body.tr-home .fp-band { display: flex; width: max-content; animation: fp-quer 70s linear infinite; animation-play-state: paused; }
-body.tr-home .fp-sp:nth-child(2) .fp-band { animation-direction: reverse; animation-duration: 84s; }
+/* Bildreihen laufen ueber die ganze Breite hinter Text und Box durch */
+html body.tr-home .fp { position: relative; padding: 28px 0 84px !important; }
+body.tr-home .fp-lauf { position: absolute; z-index: 0; inset: -46px 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px; overflow: hidden; }
+body.tr-home .fp-sp { min-height: 0; }
+body.tr-home .fp-band { display: flex; width: max-content; height: 100%; animation: fp-quer 75s linear infinite; animation-play-state: paused; }
+body.tr-home .fp-sp:nth-child(2) .fp-band { animation-direction: reverse; animation-duration: 62s; }
+body.tr-home .fp-sp:nth-child(3) .fp-band { animation-duration: 88s; }
 body.tr-home .fp-lauf.an .fp-band { animation-play-state: running; }
 body.tr-home .fp-lauf.halt .fp-band { animation-play-state: paused; }
-body.tr-home .fp-band img { display: block; flex: none; width: 150px; height: 188px; margin: 0 12px 12px 0; object-fit: cover; border-radius: 14px; filter: saturate(.8); opacity: .82; }
+body.tr-home .fp-band img { display: block; flex: none; width: auto; height: 100%; max-width: none; margin: 0 12px 0 0; object-fit: cover; border-radius: 14px; }
 @keyframes fp-quer { to { transform: translate3d(-50%, 0, 0); } }
-@keyframes fp-hoch { to { transform: translate3d(0, -50%, 0); } }
-body.tr-home .fp-box { position: relative; z-index: 1; }
-body.tr-home .fp-halt { position: absolute; z-index: 2; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--p-navy); cursor: pointer; box-shadow: 0 2px 8px rgba(13, 43, 78, .18); }
+html body.tr-home .fp .fp-r { position: relative; z-index: 1; gap: 0; }
+body.tr-home .fp-karte { order: 2; padding: 28px 22px 26px; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(7, 26, 48, .28); }
+html body.tr-home .fp #freebie-h { margin: 0 0 14px !important; }
+html body.tr-home .fp .fp-box { order: 1; margin: 0 0 14px; }
+body.tr-home .fp-box img { width: min(92%, 400px); }
+body.tr-home .fp-halt { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--p-navy); cursor: pointer; box-shadow: 0 4px 14px rgba(7, 26, 48, .3); }
 body.tr-home .fp-halt:focus-visible { outline: 3px solid #f5aa1c; outline-offset: 2px; }
 body.tr-home .fp-h2, body.tr-home .fp-halt[aria-pressed="true"] .fp-h1 { display: none; }
 body.tr-home .fp-halt[aria-pressed="true"] .fp-h2 { display: inline; }
-@media (max-width: 999px) {
-  body.tr-home .fp-buehne { margin: 22px 0 22px; padding: 26px 0 20px; }
-  body.tr-home .fp-lauf { top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; }
-  body.tr-home .fp-sp:nth-child(3) { display: none; }
-  body.tr-home .fp-band img { width: 176px; height: 220px; }
-  html body.tr-home .fp .fp-box { margin: 0; }
-  body.tr-home .fp-box img { width: min(84%, 380px); }
-}
 @media (min-width: 1000px) {
-  body.tr-home .fp-r { min-height: 640px; }
-  body.tr-home .fp-buehne { grid-area: 1 / 2 / 5 / 3; display: grid; align-items: center; }
-  html body.tr-home .fp .fp-box { margin: 0; }
-  body.tr-home .fp-lauf { top: -160px; bottom: -160px; left: -40px; width: calc(50vw + 60px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  body.tr-home .fp-band { flex-direction: column; width: 100%; animation-name: fp-hoch; }
-  body.tr-home .fp-band img { width: 100%; height: auto; aspect-ratio: 4 / 5; margin: 0 0 18px; border-radius: 16px; }
+  html body.tr-home .fp { padding: 70px 0 !important; }
+  body.tr-home .fp-lauf { gap: 16px; }
+  body.tr-home .fp-band img { margin-right: 16px; border-radius: 16px; }
+  html body.tr-home .fp .fp-r { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: center; min-height: 640px; }
+  body.tr-home .fp-karte { order: 0; grid-area: 1 / 1; padding: 46px 44px 42px; border-radius: 24px; }
+  html body.tr-home .fp .fp-box { order: 0; grid-area: 1 / 2; margin: 0 -20px 0 0; }
+  body.tr-home .fp-box img { width: 100%; max-width: 660px; }
 }
-@media (min-width: 1000px) and (max-width: 1239px) { body.tr-home .fp-lauf { left: -8px; width: calc(50vw + 28px); } }
 @media (prefers-reduced-motion: reduce) { body.tr-home .fp-band { animation: none; } body.tr-home .fp-halt { display: none; } }
 
 /* ---------- Einstieg: Marc vor einem Behandlungsraum ---------- */
