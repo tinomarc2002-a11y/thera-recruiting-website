@@ -1,12 +1,13 @@
 // Kalles Superkräfte (Marc, 30.12.2026): Er fliegt durchs Bild, krabbelt am Rand hoch, seilt sich ab und schleppt Akten.
 // Dieselbe Datei läuft im CRM und auf beiden Websites (dort kalle-kraft.js), also nur hier ändern und kopieren. Bilder: kraft-*.webp, gebaut mit film/kalle/held.sh.
-// Er stört nie beim Arbeiten: Die Ebene lässt jeden Klick durch, er wartet, bis niemand tippt, und bricht ab, sobald ein Fenster aufgeht. Bei „wenig Bewegung“ bleibt alles aus.
+// Er stört nie beim Arbeiten: Die Ebene lässt jeden Klick durch, er wartet, bis niemand tippt, und bricht ab, sobald ein Fenster aufgeht. Bei „wenig Bewegung“ (unter Windows heißt das „Animationseffekte aus“) kommt von selbst nichts, auf ausdrücklichen Wunsch schon.
 // ecke: Kalle unten rechts, der so lange unsichtbar ist. darf: ist gerade Platz für eine Vorführung? bild: Adresse eines Streifens. erst, alle: Sekunden bis zur ersten und bis zur nächsten, max: höchstens so viele je Besuch, merker: Name im Speicher.
 self.KALLEKRAFT = ({ ecke, darf = () => true, bild = n => `kraft-${n}.webp`, wurzel = document.body, z = 60, erst = 30, alle = 600, max = 99, merker = '' }) => {
   const ALLE = ['flug', 'wand', 'seil', 'last'], ruhig = matchMedia('(prefers-reduced-motion:reduce)'), warte = ms => new Promise(r => setTimeout(r, ms));
   let lauf = null, tat = 0, nr = 0, n = 0, dran = Date.now() + erst * 1e3;
   try { nr = +localStorage.getItem(merker) || 0 } catch (e) {}
-  for (const t of ['keydown', 'pointerdown', 'wheel', 'touchmove']) addEventListener(t, () => { tat = Date.now() }, { passive: true, capture: true });
+  // Scrollen zählt nicht als Arbeit, sonst käme er bei jemandem, der liest, nie dran.
+  for (const t of ['keydown', 'pointerdown']) addEventListener(t, () => { tat = Date.now() }, { passive: true, capture: true });
   const neu = (t, css, dazu) => { const e = document.createElement(t); e.style.cssText = css; dazu?.append(e); return e };
 
   // Eine Figur: außen Ort und Größe, innen der Streifen mit sechs Bildern
@@ -60,7 +61,7 @@ self.KALLEKRAFT = ({ ecke, darf = () => true, bild = n => `kraft-${n}.webp`, wur
 
   // Spielt eine Kraft ab. Ohne Namen ist die nächste an der Reihe. bitte: jemand hat danach gefragt, dann auch bei offenem Chat.
   async function los(name, bitte) {
-    if (lauf || ruhig.matches || !bitte && !darf()) return false;
+    if (lauf || !bitte && (ruhig.matches || !darf())) return false;
     if (!KRAFT[name]) { name = ALLE[nr++ % ALLE.length]; try { if (merker) localStorage.setItem(merker, nr % ALLE.length) } catch (e) {} }
     const ich = lauf = { aus: false }, probe = new Image(); probe.src = bild(name); try { await probe.decode() } catch (e) { lauf = null; return false }
     if (ich.aus || !bitte && !darf()) { lauf = null; return false }
@@ -77,9 +78,8 @@ self.KALLEKRAFT = ({ ecke, darf = () => true, bild = n => `kraft-${n}.webp`, wur
   const WAS = [[/\b(super ?-?man|flieg(e|st|en)?)\b/, 'flug'], [/\b(spider ?-?man|abseil\w*|seile?n? dich)\b/, 'seil'], [/\b(kletter\w*|krabb?e?l\w*)\b/, 'wand'], [/\b(schlepp\w*|arbeitstier)\b/, 'last'], [/\bsuper ?-?(kraft|held)|\bsuper ?-?kräfte|\braste? (mal )?(richtig )?aus\b|\bausrasten\b/, '']];
   function wunsch(q, sie) {
     const s = String(q).toLowerCase(), w = s.length < 60 && !/leads?\b|bewerb|termin|aufgabe|praxis|anzeige|kunde|website/.test(s) && WAS.find(x => x[0].test(s)); if (!w) return null;
-    if (ruhig.matches) return `${sie ? 'Ihr' : 'Dein'} Gerät ist auf „wenig Bewegung“ gestellt, deshalb bleibe ich hier stehen.`;
     los(w[1], 1); return sie ? 'Klar, schauen Sie hin.' : 'Klar, schau hin.';
   }
-  setInterval(() => { if (!lauf && n < max && Date.now() > dran && Date.now() - tat > 4000 && !document.hidden && darf()) { n++; los() } }, 1000);
+  setInterval(() => { if (!lauf && n < max && Date.now() > dran && Date.now() - tat > 2000 && !document.hidden && darf()) { n++; los() } }, 1000);
   return { los, stopp, wunsch, laeuft: () => !!lauf };
 };
