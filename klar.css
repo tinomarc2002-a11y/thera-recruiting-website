@@ -1,0 +1,152 @@
+/* ============================================================
+   klar.css: klarer Look der Startseite, lädt als letztes Stylesheet
+   ------------------------------------------------------------
+   1  Weiß und ein kühles Hellgrau im Wechsel, kein Beige
+   2  Große Schrift, eine Farbe, viel Luft, mittig gesetzt
+   3  Runde Flächen (28px) und Pillen als Knöpfe, keine Rahmen
+   4  Farbe kommt nur an drei Stellen als Verlauf: Einstieg,
+      Bewerbergarantie, Aufruf am Ende
+   Wirkt nur mit der Klasse "klar" am body.
+   Entfernen: Klasse und die Zeile mit klar.css im HTML löschen.
+   ============================================================ */
+html body.tr-home.klar.klar.klar.klar { --k-tinte: #0a2540; --k-text: #4a5870; --k-grau: #f5f7fa; --k-blau: #0b6fc2; --k-r: 28px;
+  --k-mesh: radial-gradient(62% 80% at 92% 4%, #ffc55a 0, rgba(255,222,160,.92) 32%, rgba(255,240,214,0) 74%), radial-gradient(55% 80% at 62% 0, #7fd6ec 0, rgba(127,214,236,0) 70%), radial-gradient(70% 90% at 100% 78%, #1fa3c8 0, rgba(31,163,200,0) 68%), linear-gradient(115deg, #dff1fb 0, #58b6e6 48%, #0f7bc8 100%);
+  color: var(--k-text); }
+
+/* ---------- Kopfleiste ---------- */
+html body.tr-home.klar.klar.klar.klar nav#nav, html body.tr-home.klar.klar.klar.klar nav#nav.sc { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(10,37,64,.07) !important; box-shadow: none !important; }
+html body.tr-home.klar.klar.klar.klar .scroll-progress { display: none; }
+html body.tr-home.klar.klar.klar.klar nav#nav .nav-links a { color: var(--k-tinte) !important; font-size: 15px !important; font-weight: 500 !important; }
+html body.tr-home.klar.klar.klar.klar nav#nav .nav-cta-d { background: var(--k-tinte) !important; color: #fff !important; border: 0 !important; border-radius: 99px !important; padding: 11px 20px !important; min-height: 44px !important; font-size: 15px !important; font-weight: 600 !important; }
+html body.tr-home.klar.klar.klar.klar nav#nav .nav-cta-d:hover { background: var(--k-blau) !important; }
+
+/* ---------- Schrift ---------- */
+html body.tr-home.klar.klar.klar.klar .tag { display: block !important; margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--k-blau) !important; font-size: 17px !important; font-weight: 600 !important; letter-spacing: -.01em !important; text-transform: none !important; }
+html body.tr-home.klar.klar.klar.klar .tag::before, html body.tr-home.klar.klar.klar.klar .tag::after { content: none !important; display: none !important; }
+html body.tr-home.klar.klar.klar.klar .sh .title, html body.tr-home.klar.klar.klar.klar .about-h, html body.tr-home.klar.klar.klar.klar #cta-h { color: var(--k-tinte) !important; font-size: clamp(32px, 8.6vw, 44px) !important; font-weight: 700 !important; letter-spacing: -.04em !important; line-height: 1.07 !important; text-wrap: balance; }
+html body.tr-home.klar.klar.klar.klar .sh .sub { color: var(--k-text) !important; font-size: 18px !important; line-height: 1.5 !important; font-weight: 400 !important; letter-spacing: -.01em; margin-top: 16px !important; text-wrap: balance; }
+html body.tr-home.klar.klar.klar.klar :is(.film-sec, .prob-sec, .wie-sec, .usp-sec, .proc-sec, .faq-sec, .pstrip-sec) .sh { max-width: 860px !important; margin: 0 auto 44px !important; text-align: center !important; }
+html body.tr-home.klar.klar.klar.klar :is(.film-sec, .prob-sec, .wie-sec, .usp-sec, .proc-sec, .faq-sec, .pstrip-sec) .sh > * { text-align: center !important; margin-left: auto !important; margin-right: auto !important; max-width: none !important; }
+@media (min-width: 900px) {
+  html body.tr-home.klar.klar.klar.klar .sh .title { font-size: clamp(46px, 4.3vw, 64px) !important; }
+  html body.tr-home.klar.klar.klar.klar .about-h, html body.tr-home.klar.klar.klar.klar #cta-h { font-size: clamp(42px, 3.9vw, 58px) !important; }
+  html body.tr-home.klar.klar.klar.klar .sh .sub { font-size: 21px !important; }
+  html body.tr-home.klar.klar.klar.klar :is(.film-sec, .prob-sec, .wie-sec, .usp-sec, .proc-sec, .faq-sec, .pstrip-sec) .sh { margin-bottom: 64px !important; }
+}
+
+/* ---------- Flächen ---------- */
+html body.tr-home.klar.klar.klar.klar :is(.prob-sec, .bwm-sec, .proc-sec, .about-sec, .film-sec), html body.tr-home.klar.klar.klar.klar #kontakt { background: #fff !important; }
+html body.tr-home.klar.klar.klar.klar :is(.wie-sec, .usp-sec, .pstrip-sec, .faq-sec) { background: var(--k-grau) !important; }
+@media (min-width: 900px) { html body.tr-home.klar.klar.klar.klar :is(.prob-sec, .wie-sec, .bwm-sec, .usp-sec, .proc-sec, .about-sec, .pstrip-sec, .faq-sec) { padding-top: 136px !important; padding-bottom: 136px !important; } }
+
+/* ---------- Knöpfe ---------- */
+html body.tr-home.klar.klar.klar.klar .btn-zwei .btn-frage { display: none !important; }
+html body.tr-home.klar.klar.klar.klar :is(.hero-ctas, .wie-sec .k-cta, .proc-sec .k-cta) .btn, html body.tr-home.klar.klar.klar.klar .cta-band .btn { width: auto !important; min-width: 0 !important; max-width: none !important; min-height: 56px !important; padding: 0 28px !important; border-radius: 99px !important; border: 0 !important; display: inline-flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; background: var(--k-blau) !important; box-shadow: none !important; }
+html body.tr-home.klar.klar.klar.klar :is(.hero-ctas, .wie-sec .k-cta, .proc-sec .k-cta) .btn:hover { background: var(--k-tinte) !important; }
+html body.tr-home.klar.klar.klar.klar .btn-tun { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -.01em; white-space: nowrap; }
+html body.tr-home.klar.klar.klar.klar :is(.bwm-text > .btn, .k-cta-zg .btn, .about-cta .btn, .faq-sec .k-cta .btn, .prob-good .btn), html body.tr-home.klar.klar.klar.klar :is(.bwm-text > .btn, .k-cta-zg .btn, .about-cta .btn, .faq-sec .k-cta .btn) .btn-tun { color: var(--k-blau) !important; font-weight: 600 !important; text-decoration: none !important; }
+html body.tr-home.klar.klar.klar.klar :is(.bwm-text > .btn, .k-cta-zg .btn, .about-cta .btn, .faq-sec .k-cta .btn):hover .btn-tun, html body.tr-home.klar.klar.klar.klar .prob-good .btn:hover { text-decoration: underline !important; }
+html body.tr-home.klar.klar.klar.klar .k-cta { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 20px !important; margin-top: 56px !important; text-align: center !important; }
+html body.tr-home.klar.klar.klar.klar .k-cta .k-cta-t { max-width: 34rem !important; margin: 0 !important; text-align: center !important; color: var(--k-tinte) !important; font-size: 19px !important; font-weight: 500 !important; line-height: 1.45 !important; text-wrap: balance; }
+
+/* ---------- Einstieg ---------- */
+html body.tr-home.klar.klar.klar.klar .hero { background: #fff !important; }
+html body.tr-home.klar.klar.klar.klar .hero-hl { color: var(--k-tinte) !important; font-weight: 700 !important; letter-spacing: -.045em !important; line-height: 1.03 !important; }
+html body.tr-home.klar.klar.klar.klar .hero-hl .gt { background: none !important; padding: 0 !important; color: var(--k-blau) !important; -webkit-text-fill-color: currentColor !important; font-weight: inherit !important; }
+html body.tr-home.klar.klar.klar.klar .hero .hero-sub { color: #33435c !important; font-weight: 400 !important; }
+html body.tr-home.klar.klar.klar.klar .hc .hc-handy { transform: none !important; border: 0 !important; border-radius: 22px !important; box-shadow: 0 30px 60px -12px rgba(10,37,64,.28), 0 18px 36px -18px rgba(0,0,0,.25) !important; }
+html body.tr-home.klar.klar.klar.klar .hc .hc-h-bild { background: var(--k-tinte); border-radius: 14px; } html body.tr-home.klar.klar.klar.klar .hc .hc-h-fuss { border-radius: 99px; background: var(--k-blau); }
+html body.tr-home.klar.klar.klar.klar .hc .hc-noti { border: 0 !important; border-radius: 18px !important; box-shadow: 0 30px 60px -12px rgba(10,37,64,.28), 0 18px 36px -18px rgba(0,0,0,.25) !important; }
+html body.tr-home.klar.klar.klar.klar:not(.klar-raum) .hero-raum { display: none !important; }
+html body.tr-home.klar.klar.klar.klar:not(.klar-raum) .hero::before { content: "" !important; display: block !important; position: absolute !important; z-index: 0 !important; inset: 0 0 auto 0 !important; width: auto !important; height: 368px !important; opacity: 1 !important; border: 0 !important; border-radius: 0 !important; -webkit-mask: none !important; mask: none !important; transform: none !important; background: var(--k-mesh) !important; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+@media (max-width: 1099px) { html body.tr-home.klar.klar.klar.klar .hero-hl { font-size: clamp(28px, 9vw, 60px) !important; } }
+@media (min-width: 560px) and (max-width: 1099px) { html body.tr-home.klar.klar.klar.klar:not(.klar-raum) .hero::before { height: 500px !important; } }
+@media (min-width: 1100px) {
+  html body.tr-home.klar.klar.klar.klar .hero-l { min-height: clamp(640px, 80vh, 820px) !important; }
+  html body.tr-home.klar.klar.klar.klar .hero-l > .hero-hl { font-size: clamp(58px, 5vw, 84px) !important; }
+  html body.tr-home.klar.klar.klar.klar .hero-l > .hero-sub { font-size: 22px !important; line-height: 1.45 !important; max-width: 33rem !important; }
+  html body.tr-home.klar.klar.klar.klar:not(.klar-raum) .hero::before { height: auto !important; bottom: 0 !important; clip-path: polygon(64% 0, 100% 0, 100% 86%, 47% 100%); }
+}
+@media (min-width: 1100px) and (max-width: 1279px) { html body.tr-home.klar.klar.klar.klar .hero-l > .hero-hl { font-size: 50px !important; } }
+
+/* ---------- Film: mittig und groß ---------- */
+html body.tr-home.klar.klar.klar.klar .film-sec .wrap { display: block !important; }
+html body.tr-home.klar.klar.klar.klar .film { max-width: 1120px; margin: 0 auto !important; border-radius: var(--k-r) !important; box-shadow: 0 50px 100px -30px rgba(10,37,64,.28), 0 30px 60px -36px rgba(0,0,0,.3) !important; }
+html body.tr-home.klar.klar.klar.klar .film-knopf { border-radius: 99px; } html body.tr-home.klar.klar.klar.klar .film-play { border-radius: 50%; background: var(--k-blau); }
+html body.tr-home.klar.klar.klar.klar .film-sec { padding-top: 72px !important; }
+@media (min-width: 900px) { html body.tr-home.klar.klar.klar.klar .film-sec { padding-top: 120px !important; padding-bottom: 40px !important; } }
+@media (max-width: 599px) { html body.tr-home.klar.klar.klar.klar .film { border-radius: 20px !important; } }
+
+/* ---------- Befund ---------- */
+html body.tr-home.klar.klar.klar.klar .kk-i + .kk-i { border-top-color: #e6ebf1; }
+html body.tr-home.klar.klar.klar.klar .kk-t { color: var(--k-tinte); font-weight: 600; letter-spacing: -.015em; }
+html body.tr-home.klar.klar.klar.klar .prob-sec .preis-hinweis { display: block !important; max-width: 820px !important; margin: 72px auto 0 !important; padding: 0 !important; border: 0 !important; text-align: center !important; }
+html body.tr-home.klar.klar.klar.klar .prob-sec .preis-hinweis::before { content: none !important; }
+html body.tr-home.klar.klar.klar.klar .preis-zahl { display: block !important; margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; color: var(--k-tinte) !important; font-size: clamp(36px, 10vw, 88px) !important; font-weight: 700 !important; letter-spacing: -.05em !important; line-height: 1.02 !important; white-space: nowrap; }
+html body.tr-home.klar.klar.klar.klar .preis-text { display: block !important; max-width: 40rem !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; font-size: 17px !important; line-height: 1.55 !important; text-align: center !important; }
+html body.tr-home.klar.klar.klar.klar .prob-sec .prob-good { border-radius: var(--k-r) !important; background: linear-gradient(105deg, #e4f3fc, #d3ecf6 60%, #fdf0d4) !important; }
+html body.tr-home.klar.klar.klar.klar .prob-good h3 { color: var(--k-tinte) !important; letter-spacing: -.025em !important; }
+@media (min-width: 900px) { html body.tr-home.klar.klar.klar.klar .prob-sec .preis-hinweis { margin-top: 112px !important; } html body.tr-home.klar.klar.klar.klar .prob-sec .prob-good { padding: 48px 56px !important; margin-top: 88px !important; } html body.tr-home.klar.klar.klar.klar .prob-good h3 { font-size: 28px !important; } }
+
+/* ---------- Methode ---------- */
+html body.tr-home.klar.klar.klar.klar .tp-band { background-image: linear-gradient(90deg, #0f7bc8, #1fa3c8 55%, #7fd6ec); border-radius: 99px; }
+@media (max-width: 899px) { html body.tr-home.klar.klar.klar.klar .tp-band { background-image: linear-gradient(#0f7bc8, #1fa3c8 55%, #7fd6ec); } }
+html body.tr-home.klar.klar.klar.klar .wie-schritt h3 { color: var(--k-tinte) !important; font-size: 21px !important; letter-spacing: -.02em; }
+html body.tr-home.klar.klar.klar.klar .wie-schritt p { font-size: 17px !important; line-height: 1.5 !important; color: var(--k-text) !important; }
+html body.tr-home.klar.klar.klar.klar .wie-sec .wie-fuss { margin: 64px auto 0 !important; max-width: 44rem !important; text-align: center !important; font-size: 16px !important; }
+
+/* ---------- Bewerber-System ---------- */
+html body.tr-home.klar.klar.klar.klar .bwm-sec .title { font-size: clamp(32px, 8.6vw, 44px) !important; }
+html body.tr-home.klar.klar.klar.klar .sp-b { border-radius: 20px; padding: 20px 22px; } html body.tr-home.klar.klar.klar.klar .sp-b.an { background: var(--k-grau); } html body.tr-home.klar.klar.klar.klar .sp-b b { color: var(--k-tinte); font-size: 19px; letter-spacing: -.015em; } html body.tr-home.klar.klar.klar.klar .sp-b i { background: var(--k-blau); }
+html body.tr-home.klar.klar.klar.klar .sp-fuss { padding-left: 22px; } html body.tr-home.klar.klar.klar.klar .bwm-text > .btn { margin-left: 22px !important; }
+html body.tr-home.klar.klar.klar.klar .bwm-tel > div { padding: 8px; border-radius: 48px; background: #101820; box-shadow: 0 50px 100px -20px rgba(10,37,64,.3), 0 30px 60px -30px rgba(0,0,0,.35); } html body.tr-home.klar.klar.klar.klar .bwm-tel video { border-radius: 40px; }
+@media (min-width: 900px) { html body.tr-home.klar.klar.klar.klar .bwm-sec .title { font-size: clamp(40px, 3.5vw, 52px) !important; } html body.tr-home.klar.klar.klar.klar .bwm-tel > div { width: min(100%, 330px); } }
+
+/* ---------- Zusagen ---------- */
+html body.tr-home.klar.klar.klar.klar .zr-k { border-radius: var(--k-r); } html body.tr-home.klar.klar.klar.klar .zr-k h3 { color: var(--k-tinte); font-weight: 600; letter-spacing: -.02em; } html body.tr-home.klar.klar.klar.klar .zr-k p { color: var(--k-text); }
+html body.tr-home.klar.klar.klar.klar .zr-n { background: #fff; } html body.tr-home.klar.klar.klar.klar .zr-n .zg-ic { background: var(--p-himmel) !important; }
+html body.tr-home.klar.klar.klar.klar .zr-g { background: radial-gradient(70% 60% at 100% 0, #1fa3c8 0, rgba(31,163,200,0) 70%), radial-gradient(60% 55% at 100% 100%, #0f7bc8 0, rgba(15,123,200,0) 75%), #0a2540; }
+html body.tr-home.klar.klar.klar.klar .zr-g h3 { color: #fff; font-weight: 700; letter-spacing: -.035em; } html body.tr-home.klar.klar.klar.klar .zr-g p { color: #dbe7f2; }
+@media (min-width: 1000px) { html body.tr-home.klar.klar.klar.klar .zr-k { padding: 36px; } html body.tr-home.klar.klar.klar.klar .zr-g { padding: 48px; } html body.tr-home.klar.klar.klar.klar .zr-g h3 { font-size: 44px; } html body.tr-home.klar.klar.klar.klar .zr-k:not(.zr-g) h3 { font-size: 22px; } html body.tr-home.klar.klar.klar.klar .zr-k:not(.zr-g) p { font-size: 17px; } }
+
+/* ---------- Ablauf, Fahrplan ---------- */
+html body.tr-home.klar.klar.klar.klar .proc-sec .proc-steps .proc-step:nth-child(n) { border-radius: var(--k-r) !important; }
+html body.tr-home.klar.klar.klar.klar .proc-sec .proc-steps .proc-step:nth-child(n) h3 { font-weight: 600 !important; letter-spacing: -.025em; }
+html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { background: linear-gradient(#f5f7fa, #dbe9f4) !important; }
+html body.tr-home.klar.klar.klar.klar .fp-karte { border-radius: var(--k-r); } html body.tr-home.klar.klar.klar.klar .fp #freebie-h { color: var(--k-tinte) !important; font-weight: 700 !important; letter-spacing: -.035em !important; }
+html body.tr-home.klar.klar.klar.klar .fp .fp-btn.fp-gold { border-radius: 99px !important; box-shadow: none !important; min-height: 58px !important; font-size: 18px !important; font-weight: 600 !important; color: var(--k-tinte) !important; }
+html body.tr-home.klar.klar.klar.klar .fp .fp-btn.fp-gold:hover { background: #ffc659 !important; transform: none; }
+html body.tr-home.klar.klar.klar.klar .fp-dialog { border-radius: var(--k-r); } html body.tr-home.klar.klar.klar.klar .fp-dialog .fp-btn { border-radius: 99px !important; }
+
+/* ---------- Über uns ---------- */
+html body.tr-home.klar.klar.klar.klar .marc-steht::before { width: 112%; background: linear-gradient(160deg, #e4f3fc, #a9dcee 70%, #ffdf9c); border-radius: var(--k-r); }
+html body.tr-home.klar.klar.klar.klar .photo-badge { justify-content: center !important; width: 100% !important; color: var(--k-text) !important; font-weight: 500 !important; } html body.tr-home.klar.klar.klar.klar .photo-badge::before { content: none !important; }
+html body.tr-home.klar.klar.klar.klar .about-p { font-size: 18px !important; line-height: 1.55 !important; } html body.tr-home.klar.klar.klar.klar .check-li { font-size: 17px !important; }
+html body.tr-home.klar.klar.klar.klar .about-sec .tag { width: auto !important; text-align: left !important; margin-left: 0 !important; }
+html body.tr-home.klar.klar.klar.klar .mehr summary { color: var(--k-blau); text-decoration: none; font-weight: 600; }
+
+/* ---------- Ratgeber ---------- */
+html body.tr-home.klar.klar.klar.klar .ps-item img { border-radius: 22px !important; } html body.tr-home.klar.klar.klar.klar .ps-label { color: var(--k-tinte) !important; font-weight: 600 !important; } html body.tr-home.klar.klar.klar.klar .ps-more { color: var(--k-blau) !important; }
+
+/* ---------- Aufruf, Termin ---------- */
+html body.tr-home.klar.klar.klar.klar .cta-band { border-radius: 0 !important; background: radial-gradient(40% 80% at 100% 0, #9fe0f2 0, rgba(127,214,236,0) 75%), radial-gradient(60% 110% at 84% 0, #1fa3c8 0, rgba(31,163,200,0) 72%), radial-gradient(60% 100% at 0 100%, #0f7bc8 0, rgba(15,123,200,0) 70%), #0a2540 !important; padding-top: 128px !important; padding-bottom: 128px !important; clip-path: polygon(0 5vw, 100% 0, 100% calc(100% - 5vw), 0 100%); }
+html body.tr-home.klar.klar.klar.klar #cta-h, html body.tr-home.klar.klar.klar.klar #cta-h .gt { color: #fff !important; }
+html body.tr-home.klar.klar.klar.klar .cta-band > p { color: #e6eff7 !important; font-size: 18px !important; text-wrap: balance; }
+html body.tr-home.klar.klar.klar.klar .cta-band .btn { background: #fff !important; color: var(--k-tinte) !important; } html body.tr-home.klar.klar.klar.klar .cta-band .btn .btn-tun { color: var(--k-tinte) !important; } html body.tr-home.klar.klar.klar.klar .cta-band .btn:hover { background: #dff1fb !important; }
+html body.tr-home.klar.klar.klar.klar .termin-h { color: var(--k-tinte) !important; font-size: clamp(26px, 3vw, 38px) !important; letter-spacing: -.035em !important; }
+html body.tr-home.klar.klar.klar.klar .kal-ph { background: var(--k-grau); border-radius: var(--k-r); } html body.tr-home.klar.klar.klar.klar .kal-ph-btn { background: var(--k-blau); border-radius: 99px; } html body.tr-home.klar.klar.klar.klar .kal-ph-i { stroke: var(--k-blau); }
+
+/* ---------- Fragen ---------- */
+html body.tr-home.klar.klar.klar.klar .faq-sec .faq-list { max-width: 860px !important; margin: 0 auto !important; }
+html body.tr-home.klar.klar.klar.klar .faq-sec .faq-item { border-color: #dde4ec !important; background: none !important; }
+html body.tr-home.klar.klar.klar.klar .faq-sec .faq-q { color: var(--k-tinte) !important; font-weight: 600 !important; letter-spacing: -.015em; }
+
+/* ---------- Fuß, Leiste am Handy ---------- */
+html body.tr-home.klar.klar.klar.klar footer { background: #fff !important; border-top: 1px solid #e6ebf1 !important; } html body.tr-home.klar.klar.klar.klar footer .foot-wave { display: none !important; }
+html body.tr-home.klar.klar.klar.klar footer :is(.foot-desc, .foot-bot, .foot-bot span) { color: #5b6679 !important; } html body.tr-home.klar.klar.klar.klar footer .foot-mini a { color: var(--k-tinte) !important; } html body.tr-home.klar.klar.klar.klar footer .foot-mini a.foot-anfrage { color: var(--k-blau) !important; }
+html body.tr-home.klar.klar.klar.klar #k-bar { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid rgba(10,37,64,.07) !important; box-shadow: none !important; } html body.tr-home.klar.klar.klar.klar #k-bar .btn { border-radius: 99px !important; background: var(--k-blau) !important; font-weight: 600 !important; }
+html body.tr-home.klar.klar.klar.klar .kh-fenster { border-radius: 22px; } html body.tr-home.klar.klar.klar.klar .kh-fenster a { border-radius: 99px; padding: 0 18px; }
+html body.tr-home.klar.klar.klar.klar .faq-chev svg { width: 20px !important; height: 20px !important; stroke: var(--k-blau) !important; }
+html body.tr-home.klar.klar.klar.klar .hero-hl .gt { white-space: nowrap; }
+@media (min-width: 560px) and (max-width: 1099px) { html body.tr-home.klar.klar.klar.klar .hero-hl { font-size: 52px !important; } }
+@media (max-width: 389px) { html body.tr-home.klar.klar.klar.klar :is(.hero-ctas, .wie-sec .k-cta, .proc-sec .k-cta) .btn, html body.tr-home.klar.klar.klar.klar .cta-band .btn { padding: 0 18px !important; } html body.tr-home.klar.klar.klar.klar .btn-tun { font-size: 16px !important; } }
