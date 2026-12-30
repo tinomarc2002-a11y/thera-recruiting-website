@@ -96,7 +96,7 @@ body.tr-home .zr-k h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; fon
 body.tr-home .zr-k p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--p-text); text-wrap: pretty; }
 body.tr-home .zr-g { background: var(--p-navy); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 body.tr-home .zr-g h3 { color: #fff; font-size: 28px; letter-spacing: -.02em; } body.tr-home .zr-g p { color: #d3deea; }
-html body.tr-home .zr-g .zg-siegel { display: block !important; width: 150px !important; height: auto; margin: 0 !important; }
+html body.tr-home .zr-g .zg-siegel { display: block !important; width: 176px !important; height: auto; margin: 0 !important; }
 body.tr-home .zr-n { background: #cfe8f3; }
 html body.tr-home .zr-n .zg-ic { background: #fff !important; }
 @media (min-width: 560px) and (max-width: 999px) { body.tr-home .zr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.tr-home .zr-g, body.tr-home .zr-n { grid-column: 1 / -1; } }
@@ -114,7 +114,7 @@ html body.tr-home .zr-n .zg-ic { background: #fff !important; }
 }
 
 /* Bewerbergarantie: Siegel am PC groesser (Marcs Wunsch 30.12.) */
-@media (min-width: 1000px) { html body.tr-home .zr-g .zg-siegel { width: 190px !important; } }
+@media (min-width: 1000px) { html body.tr-home .zr-g .zg-siegel { width: 232px !important; } }
 
 @media (max-width: 359px) { body.tr-home .zr-l { grid-template-columns: minmax(0, 1fr); } }
 
@@ -171,3 +171,23 @@ body.tr-home .fp-fenster img { display: block; width: 100%; height: auto; }
   body.tr-home .fp-fenster { width: 116%; }
 }
 @media (min-width: 1500px) { body.tr-home .fp-fenster { width: 100%; } }
+
+/* ---------- Einstieg: Marc vor einem Behandlungsraum ---------- */
+html body.tr-home .hero { position: relative; overflow: hidden; padding-top: 0 !important; }
+body.tr-home .hero-raum { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 368px; object-fit: cover; object-position: 50% 62%; }
+html body.tr-home .hc-bogen, html body.tr-home .hc-kreis { display: none; }
+html body.tr-home .hc { width: min(100%, 440px); aspect-ratio: auto; height: 368px; margin-bottom: 26px; }
+html body.tr-home .hc-buehne { left: 14%; top: 24px; border-bottom: 0; }
+@media (min-width: 560px) and (max-width: 1099px) {
+  body.tr-home .hero-raum, html body.tr-home .hc { height: 500px; }
+  html body.tr-home .hc { width: min(100%, 560px); }
+}
+@media (min-width: 1100px) {
+  html body.tr-home .hero { padding: 0 !important; }
+  body.tr-home .hero-raum { left: 53%; width: 47%; height: 100%; object-position: 50% 70%; }
+  html body.tr-home .hero-l { min-height: clamp(620px, 78vh, 800px); }
+  html body.tr-home .hero-l > .hc { align-self: stretch; height: auto; margin-bottom: 0; }
+  html body.tr-home .hc-buehne { left: 16%; top: 40px; }
+}
+@media (max-width: 389px) { html body.tr-home .hc-handy { top: 17%; } }
+@media (min-width: 1100px) and (max-width: 1279px) { html body.tr-home .hero-l > .hero-hl { font-size: 48px !important; } }
