@@ -192,25 +192,23 @@ body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-
   body.tr-home .fp-box img { width: 100%; max-width: 680px; }
 }
 
-/* Ruhiger Hintergrund, die Box gross davor, daneben Haltestelle und Teile aus dem Fahrplan (Marcs Wunsch 30.12.) */
+/* Ruhiger Hintergrund, die Box gross davor, daneben nur die Haltestelle (Marcs Wunsch 30.12.) */
 html body.tr-home .sec.freebie-sec.fp { position: relative; overflow: hidden; padding: 74px 0 56px !important; background: linear-gradient(#eef4f9, #cfe0ee) !important; }
 html body.tr-home .fp .fp-r { position: relative; z-index: 1; gap: 0; }
 body.tr-home .fp-karte { order: 2; padding: 26px 22px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(7, 26, 48, .16); }
 html body.tr-home .fp #freebie-h { margin: 0 0 14px !important; }
-/* Alle Teile haben denselben Bildrahmen wie die Box und wandern deshalb bei jeder Breite mit ihr mit */
-html body.tr-home .fp .fp-box { position: relative; order: 1; z-index: 1; width: min(76vw, 400px); margin: 0 auto -14px; }
+/* Das Schild hat denselben Bildrahmen wie die Box und wandert deshalb bei jeder Breite mit ihr mit */
+html body.tr-home .fp .fp-box { position: relative; order: 1; z-index: 1; left: min(9.5vw, 48px); width: min(80vw, 420px); margin: 0 auto -14px; }
 body.tr-home .fp-box .fp-kiste { position: relative; z-index: 1; display: block; width: 100%; max-width: none; height: auto; transform-origin: 45% 85%; }
 body.tr-home .fp-box .fp-teil { position: absolute; z-index: 0; left: -66.3%; top: -17%; width: 219.04%; max-width: none; height: auto; }
-@media (max-width: 559px) { body.tr-home .fp-box .t-h, body.tr-home .fp-box .t-q { left: -58.5%; } }
 @media (min-width: 1000px) {
-  html body.tr-home .sec.freebie-sec.fp { --h: clamp(660px, 52vw, 1340px); --bw: min(43vw, 1100px); display: grid; align-items: center; height: var(--h); padding: 0 !important; }
+  html body.tr-home .sec.freebie-sec.fp { --h: clamp(660px, 52vw, 1340px); --bw: min(44vw, 1130px); display: grid; align-items: center; height: var(--h); padding: 0 !important; }
   html body.tr-home .fp .fp-r { position: static; display: block; box-sizing: border-box; width: 100%; min-height: 0; }
   body.tr-home .fp-karte { position: relative; z-index: 2; width: 440px; box-sizing: border-box; padding: 40px 38px 34px; border-radius: 24px; }
   html body.tr-home .fp #freebie-h { font-size: 36px !important; line-height: 1.15 !important; }
-  html body.tr-home .fp .fp-box { position: absolute; right: 7.2vw; top: 5.9vw; width: var(--bw); margin: 0; }
+  html body.tr-home .fp .fp-box { position: absolute; left: auto; right: 2.6vw; top: 6.4vw; width: var(--bw); margin: 0; }
 }
-/* Wenig Platz: links neben der Box bleibt es frei */
-@media (min-width: 1000px) and (max-width: 1239px) { html body.tr-home .sec.freebie-sec.fp { --bw: 50vw; } html body.tr-home .fp .fp-box { right: 7.6vw; top: calc(50% - var(--bw) * .52); } body.tr-home .fp-box .t-h, body.tr-home .fp-box .t-q { display: none; } body.tr-home .fp-karte { width: 380px; padding: 32px 28px 28px; } html body.tr-home .fp #freebie-h { font-size: 30px !important; } html body.tr-home .fp .fp-auf { width: 100% !important; min-width: 0 !important; } }
+@media (min-width: 1000px) and (max-width: 1239px) { html body.tr-home .sec.freebie-sec.fp { --bw: 43vw; } html body.tr-home .fp .fp-box { right: 0; top: calc(50% - var(--bw) * .5); } body.tr-home .fp-karte { width: 380px; padding: 32px 28px 28px; } html body.tr-home .fp #freebie-h { font-size: 30px !important; } html body.tr-home .fp .fp-auf { width: 100% !important; min-width: 0 !important; } }
 
 /* Goldener Knopf und Symbole, die beim Auspacken aus der Box springen */
 html body.tr-home .fp .fp-btn.fp-gold { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100% !important; min-height: 64px !important; margin: 26px 0 20px !important; padding: 0 20px !important; border: 0 !important; border-radius: 14px !important; background: #ffb938 !important; color: #0d2b4e !important; font-size: 20px !important; font-weight: 700 !important; box-shadow: 0 6px 0 #c67f05 !important; transition: transform .12s, box-shadow .12s; }
@@ -221,9 +219,6 @@ html body.tr-home .fp .fp-btn.fp-gold:active { transform: translateY(6px); box-s
 html body.tr-home .fp .fp-btn.fp-gold:focus-visible { outline: 3px solid #0d2b4e; outline-offset: 4px; }
 body.tr-home .offen .fp-kiste { animation: fp-ruettel .5s ease-in-out; }
 body.tr-home .offen .fp-teil { animation: fp-sprung .7s cubic-bezier(.3, .7, .4, 1) .3s; }
-body.tr-home .offen .t-s { animation-delay: .42s; }
-body.tr-home .offen .t-c { animation-delay: .54s; }
-body.tr-home .offen .t-h { animation-delay: .66s; }
 @keyframes fp-ruettel { 0%, 100% { transform: none; } 20% { transform: rotate(-3deg); } 45% { transform: rotate(3deg) translateY(-6px); } 70% { transform: rotate(-2deg); } }
 @keyframes fp-sprung { 0%, 100% { transform: none; } 35% { transform: translateY(-5%); } 65% { transform: none; } 80% { transform: translateY(-1.5%); } }
 @media (prefers-reduced-motion: reduce) { body.tr-home .fp-box.offen img { animation: none; } }

@@ -106,7 +106,7 @@
   }
   var fenster = document.getElementById('fpDialog');
   var kiste = document.getElementById('fpBox'), packtAus = false;
-  /* Auspacken: Box ruettelt, die Teile daneben huepfen, dann kommt das Fenster */
+  /* Auspacken: Box ruettelt, die Haltestelle huepft, dann kommt das Fenster */
   document.getElementById('fpAuf').addEventListener('click', function () {
     if (packtAus) return;
     var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
