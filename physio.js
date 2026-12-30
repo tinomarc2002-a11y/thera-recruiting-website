@@ -1,4 +1,4 @@
-/* physio.js: Körperkarte, Tape, Winkelmesser und Clip-Schritte der Startseite.
+/* physio.js: Körperkarte, Tape und Clip-Schritte der Startseite.
    Gestaltung in physio.css. Ohne JavaScript bleiben alle Texte sichtbar. */
 (function () {
   var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,17 +47,7 @@
     kleben();
   }
 
-  /* 3 Winkelmesser: Schenkel schwenkt einmal bis Woche 4 */
-  var wm = document.querySelector('.wm');
-  if (wm && !ruhig && 'IntersectionObserver' in window) {
-    wm.classList.add('warte');
-    var io = new IntersectionObserver(function (e) {
-      if (e[e.length - 1].isIntersecting) { wm.classList.remove('warte'); io.disconnect(); }
-    }, { threshold: .6 });
-    io.observe(wm.querySelector('.wm-svg'));
-  }
-
-  /* 4 Schritte folgen dem Clip, ein Klick springt an die Stelle */
+  /* 3 Schritte folgen dem Clip, ein Klick springt an die Stelle */
   var clip = document.querySelector('.bwm-tel video'), sp = alle('.sp-b');
   if (clip && sp.length) {
     var zeige = function () {
