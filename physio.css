@@ -164,7 +164,13 @@ body.tr-home .fp-box { margin: 20px -20px -14px; }
 html body.tr-home.fp-da #k-bar { transform: translateY(110%) !important; visibility: hidden; }
 body.tr-home .fp-box img { display: block; width: min(100%, 440px); height: auto; margin: 0 auto; }
 body.tr-home .fp-p { margin: 0; max-width: 33rem; font-size: 18px; line-height: 1.55; color: var(--p-text); text-align: left; }
-body.tr-home .fp-form { display: grid; gap: 14px; margin: 24px 0 0; max-width: 33rem; text-align: left; }
+html body.tr-home .fp .fp-btn.fp-auf { margin: 26px 0 14px !important; }
+body.tr-home .fp-dialog { box-sizing: border-box; width: min(100% - 32px, 480px); max-height: calc(100dvh - 32px); margin: auto; padding: 32px; overflow: auto; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 30px 80px rgba(7, 26, 48, .35); text-align: left; }
+body.tr-home .fp-dialog::backdrop { background: rgba(7, 26, 48, .62); }
+body.tr-home .fp-dialog h3 { margin: 0 48px 0 0; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--d-ink); }
+body.tr-home .fp-zu { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #eef2f6; color: var(--p-navy); cursor: pointer; }
+body.tr-home .fp-zu:focus-visible { outline: 3px solid #f5aa1c; outline-offset: 2px; }
+body.tr-home .fp-form { display: grid; gap: 14px; margin: 24px 0 0; text-align: left; }
 body.tr-home .fp-feld label { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--p-navy); }
 body.tr-home .fp-feld input { display: block; box-sizing: border-box; width: 100%; height: 54px; padding: 0 16px; border: 1.5px solid #8b95a5; border-radius: 10px; background: #fff; font: inherit; font-size: 17px; color: var(--d-ink); }
 body.tr-home .fp-feld input:focus-visible { outline: 3px solid #f5aa1c; outline-offset: 1px; border-color: var(--p-navy); }
@@ -173,10 +179,11 @@ body.tr-home .fp-fehler { margin: 0; font-size: 16px; line-height: 1.45; color: 
 html body.tr-home .fp .fp-btn { width: 100% !important; max-width: none; margin: 4px 0 0 !important; min-height: 56px; }
 body.tr-home .fp-klein { margin: 0; font-size: 15px; line-height: 1.5; color: var(--p-text); }
 body.tr-home .fp-klein a { display: inline-block; padding: 12px 0; margin: -12px 0; color: #0b64a4; text-decoration: underline; }
-body.tr-home .fp-danke { margin: 24px 0 0; padding: 24px; max-width: 33rem; border-radius: 14px; background: #fff; font-size: 18px; line-height: 1.5; color: var(--d-ink); text-align: left; overflow-wrap: anywhere; }
+body.tr-home .fp-danke { margin: 20px 0 0; outline: 0; font-size: 18px; line-height: 1.5; color: var(--d-ink); text-align: left; overflow-wrap: anywhere; }
 body.tr-home .fp-danke p { margin: 0 0 16px; }
 body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-fehler[hidden] { display: none; }
-@media (min-width: 600px) { body.tr-home .fp-form { grid-template-columns: 1fr 1fr; } body.tr-home .fp-form > :not(.fp-feld) { grid-column: 1 / -1; } }
+@media (max-width: 599px) { body.tr-home .fp-dialog { padding: 28px 20px 24px; } }
+@media (min-width: 600px) { html body.tr-home .fp .fp-auf { width: auto !important; padding: 0 38px !important; } }
 @media (min-width: 1000px) {
   body.tr-home .fp-r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 40px; row-gap: 22px; }
   html body.tr-home .fp #freebie-h { grid-area: 2 / 1; }

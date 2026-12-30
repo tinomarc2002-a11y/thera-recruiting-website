@@ -830,18 +830,24 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
     <div class="fp-box r"><img src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit einem Foto von Marc Richter" width="1200" height="1271" loading="lazy" decoding="async"></div>
     <div class="fp-text r">
       <p class="fp-p">Zehn Fragen zu Ihrer Praxis, danach eine Aufgabenliste zum Abhaken. Eine Stellenanzeige und ein Leitfaden für den ersten Anruf sind schon vorbereitet.</p>
+      <button type="button" class="btn btn-p fp-btn fp-auf" id="fpAuf" aria-haspopup="dialog" data-clarity-event="fahrplan-anfordern">Fahrplan anfordern</button>
+      <p class="fp-klein">Kostenlos per E-Mail.</p>
+    </div>
+    <dialog class="fp-dialog" id="fpDialog" aria-labelledby="fpTitel">
+      <button type="button" class="fp-zu" id="fpZu" aria-label="Fenster schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3 id="fpTitel">Recruiting-Fahrplan per <span style="white-space:nowrap">E-Mail</span></h3>
       <form class="fp-form" id="fpForm" novalidate data-clarity-mask="true">
         <div class="fp-feld"><label for="fpName">Name</label><input id="fpName" name="name" type="text" autocomplete="name" required></div>
         <div class="fp-feld"><label for="fpMail">E-Mail</label><input id="fpMail" name="email" type="email" inputmode="email" autocomplete="email" required></div>
         <p class="fp-fehler" id="fpFehler" role="alert" hidden></p>
-        <button type="submit" class="btn btn-p fp-btn" data-clarity-event="fahrplan-anfordern">Fahrplan zuschicken</button>
-        <p class="fp-klein">Kostenlos. Wie wir mit Ihren Angaben umgehen, steht im <a href="/datenschutz">Datenschutz</a>.</p>
+        <button type="submit" class="btn btn-p fp-btn" data-clarity-event="fahrplan-gesendet">Fahrplan zuschicken</button>
+        <p class="fp-klein">Mehr zu Ihren Angaben im <a href="/datenschutz">Datenschutz</a>.</p>
       </form>
       <div class="fp-danke" id="fpDanke" tabindex="-1" hidden>
         <p><strong>Danke, das hat geklappt.</strong> Der Fahrplan geht an <span id="fpAn"></span>.</p>
         <a href="/fahrplan-social-recruiting" class="btn btn-p fp-btn">Gleich online öffnen</a>
       </div>
-    </div>
+    </dialog>
   </div>
 </section>
 

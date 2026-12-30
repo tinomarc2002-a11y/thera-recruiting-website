@@ -98,12 +98,19 @@
   /* Solange das Formular zu sehen ist, bleibt die Handy-Leiste mit dem zweiten Knopf weg */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (x) {
     document.body.classList.toggle('fp-da', x[x.length - 1].isIntersecting);
-  }, { rootMargin: '-30% 0px -10% 0px' }).observe(f.parentNode);
+  }, { rootMargin: '-30% 0px -10% 0px' }).observe(document.querySelector('.fp-text'));
   function melden(text, feld) {
     [name, mail].forEach(function (e) { e.setAttribute('aria-invalid', e === feld ? 'true' : 'false'); });
     fehler.textContent = text; fehler.hidden = !text;
     if (feld) feld.focus();
   }
+  var fenster = document.getElementById('fpDialog');
+  document.getElementById('fpAuf').addEventListener('click', function () { fenster.showModal(); if (!f.hidden) name.focus(); });
+  document.getElementById('fpZu').addEventListener('click', function () { fenster.close(); });
+  fenster.addEventListener('pointerdown', function (e) {
+    var r = fenster.getBoundingClientRect();
+    if (e.target === fenster && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) fenster.close();
+  });
   function senden(daten) {
     return fetch('https://crm.marketingmitmarc.de/formular/3745d21c86e905c0', {
       method: 'POST',
