@@ -192,36 +192,26 @@ body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-
   body.tr-home .fp-box img { width: 100%; max-width: 680px; }
 }
 
-/* Bildreihen laufen ueber die ganze Breite hinter Text und Box durch */
-html body.tr-home .fp { position: relative; padding: 28px 0 84px !important; }
-body.tr-home .fp-lauf { position: absolute; z-index: 0; inset: -46px 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px; overflow: hidden; }
-body.tr-home .fp-sp { min-height: 0; }
-body.tr-home .fp-band { display: flex; width: max-content; height: 100%; animation: fp-quer 75s linear infinite; animation-play-state: paused; }
-body.tr-home .fp-sp:nth-child(2) .fp-band { animation-direction: reverse; animation-duration: 62s; }
-body.tr-home .fp-sp:nth-child(3) .fp-band { animation-duration: 88s; }
-body.tr-home .fp-lauf.an .fp-band { animation-play-state: running; }
-body.tr-home .fp-lauf.halt .fp-band { animation-play-state: paused; }
-body.tr-home .fp-band img { display: block; flex: none; width: auto; height: 100%; max-width: none; margin: 0 12px 0 0; object-fit: cover; border-radius: 14px; }
-@keyframes fp-quer { to { transform: translate3d(-50%, 0, 0); } }
+/* Ein ruhiges Foto ueber die ganze Breite, Text und Box auf einer Karte */
+html body.tr-home .fp { position: relative; padding: 250px 0 56px !important; }
+body.tr-home .fp-foto { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 330px; overflow: hidden; }
+body.tr-home .fp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
 html body.tr-home .fp .fp-r { position: relative; z-index: 1; gap: 0; }
-body.tr-home .fp-karte { order: 2; padding: 28px 22px 26px; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(7, 26, 48, .28); }
+body.tr-home .fp-karte { display: grid; padding: 0 22px 26px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(7, 26, 48, .2); }
 html body.tr-home .fp #freebie-h { margin: 0 0 14px !important; }
-html body.tr-home .fp .fp-box { order: 1; margin: 0 0 14px; }
-body.tr-home .fp-box img { width: min(92%, 400px); }
-body.tr-home .fp-halt { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--p-navy); cursor: pointer; box-shadow: 0 4px 14px rgba(7, 26, 48, .3); }
-body.tr-home .fp-halt:focus-visible { outline: 3px solid #f5aa1c; outline-offset: 2px; }
-body.tr-home .fp-h2, body.tr-home .fp-halt[aria-pressed="true"] .fp-h1 { display: none; }
-body.tr-home .fp-halt[aria-pressed="true"] .fp-h2 { display: inline; }
+html body.tr-home .fp .fp-box { order: -1; margin: -96px 0 0; }
+body.tr-home .fp-box img { width: min(84%, 320px); }
 @media (min-width: 1000px) {
-  html body.tr-home .fp { padding: 70px 0 !important; }
-  body.tr-home .fp-lauf { gap: 16px; }
-  body.tr-home .fp-band img { margin-right: 16px; border-radius: 16px; }
-  html body.tr-home .fp .fp-r { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: center; min-height: 640px; }
-  body.tr-home .fp-karte { order: 0; grid-area: 1 / 1; padding: 46px 44px 42px; border-radius: 24px; }
-  html body.tr-home .fp .fp-box { order: 0; grid-area: 1 / 2; margin: 0 -20px 0 0; }
-  body.tr-home .fp-box img { width: 100%; max-width: 660px; }
+  html body.tr-home .fp { display: grid; align-items: center; min-height: 780px; padding: 90px 0 !important; }
+  body.tr-home .fp-foto { height: 100%; }
+  body.tr-home .fp-foto img { object-position: 100% 40%; }
+  html body.tr-home .fp .fp-r { display: block; box-sizing: border-box; width: 100%; min-height: 0; }
+  body.tr-home .fp-karte { grid-template: auto auto / minmax(0, 1fr) 372px; align-content: center; column-gap: 12px; width: 760px; min-height: 480px; padding: 34px 20px 34px 40px; border-radius: 24px; }
+  html body.tr-home .fp #freebie-h { grid-area: 1 / 1; align-self: end; font-size: 34px !important; line-height: 1.15 !important; }
+  body.tr-home .fp-text { grid-area: 2 / 1; }
+  html body.tr-home .fp .fp-box { order: 0; grid-area: 1 / 2 / 3 / 3; align-self: center; margin: -70px -14px -60px -26px; }
+  body.tr-home .fp-box img { width: 100%; max-width: none; }
 }
-@media (prefers-reduced-motion: reduce) { body.tr-home .fp-band { animation: none; } body.tr-home .fp-halt { display: none; } }
 
 /* ---------- Einstieg: Marc vor einem Behandlungsraum ---------- */
 html body.tr-home .hero { position: relative; overflow: hidden; padding-top: 0 !important; }
