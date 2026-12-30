@@ -247,6 +247,7 @@
   <link rel="stylesheet" href="/physio.css" />
   <link rel="stylesheet" href="/kalle.css" />
   <link rel="stylesheet" href="/klar.css" />
+  <link rel="stylesheet" href="/geraete.css" />
 <style id="bwm-stil">
 .bwm-sec{ background:#f4f0e9; position:relative; overflow:hidden; }
 .bwm{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(36px,7vw,110px); align-items:center; }
@@ -598,9 +599,18 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
         <span class="btn-tun">Kostenloses Erstgespräch anfragen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
       </a>
     </div>
-    <figure class="bwm-tel r">
-      <div><video muted loop playsinline preload="none" poster="/video/bewerber.webp?v=1" data-v="/video/bewerber.mp4?v=1" width="640" height="1280" aria-label="Bildschirmaufnahme vom Handy: Bewerber öffnen, Notiz schreiben, Vorstellungsgespräch vereinbaren"></video></div>
-      <figcaption>Echte Aufnahme aus dem System, Namen erfunden.</figcaption>
+    <figure class="ger bwm-tel r">
+      <span class="ger-b">
+        <span class="ger-l" data-ecken="0.08183,0.06614,0.6986,0.05443,0.73121,0.59096,0.10405,0.64141">
+          <img src="/img/laptop-crm.webp?v=1" width="1680" height="1190" alt="" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" data-v="/video/bewerber-laptop.mp4?v=1" width="1440" height="900" aria-label="Bildschirmaufnahme vom Laptop: Bewerber öffnen, Notiz schreiben, Vorstellungsgespräch vereinbaren"></video>
+        </span>
+        <span class="ger-h" data-ecken="0.07676,0.05593,0.87791,0.06308,0.91229,0.93031,0.11071,0.95253">
+          <img src="/img/handy-crm.webp?v=1" width="500" height="950" alt="" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" data-v="/video/bewerber.mp4?v=1" width="640" height="1280" aria-label="Dieselben Schritte am Handy"></video>
+        </span>
+      </span>
+      <figcaption>Echte Aufnahmen aus dem System, Namen erfunden.</figcaption>
     </figure>
   </div>
 </section>
@@ -970,12 +980,7 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 <div class="k-bar" id="k-bar" aria-hidden="true">
   <a href="/kennenlernen" class="btn btn-p" tabindex="-1" data-clarity-event="kennenlernen-leiste">Kostenlosen Check machen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></a>
 </div>
-<script id="bwm-clip">
-/* Clip erst laden, wenn er in die Nähe kommt, und nur abspielen, solange man ihn sieht */
-(function(){var v=document.querySelector(".bwm-tel video");if(!v)return;var l=function(){if(!v.src)v.src=v.getAttribute("data-v");};
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)||!("IntersectionObserver" in window)){v.controls=true;v.addEventListener("pointerdown",l,{once:true});v.addEventListener("play",l,{once:true});return;}
-  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){l();var p=v.play();if(p&&p.catch)p.catch(function(f){if(f&&f.name==="NotAllowedError")v.controls=true;});}else v.pause();},{threshold:.25}).observe(v);})();
-</script>
+<script src="/geraete.js" defer></script>
 <script src="home.js" defer></script>
 <script src="/physio.js" defer></script>
 <script src="/kalle.js" defer></script>
