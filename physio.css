@@ -192,12 +192,10 @@ html body.tr-home .hc-buehne { left: 14%; top: 24px; border-bottom: 0; }
 @media (max-width: 389px) { html body.tr-home .hc-handy { top: 17%; } }
 @media (min-width: 1100px) and (max-width: 1279px) { html body.tr-home .hero-l > .hero-hl { font-size: 48px !important; } }
 
-/* Einstieg: Textseite dunkelblau mit Muskelfaser-Linien */
-html body.tr-home .hero { background: #0d2b4e url(/img/hero-linien.svg) 0 100% / cover no-repeat !important; }
-html body.tr-home .hero .hero-hl, html body.tr-home .hero .hero-sub strong { color: #fff !important; }
-html body.tr-home .hero .hero-sub { color: #d9e4ef !important; }
-html body.tr-home .hero .hero-hl .gt { color: #ffc65c !important; -webkit-text-fill-color: #ffc65c !important; background: none !important; }
-html body.tr-home .hero .btn-p { background: #f5aa1c !important; border-color: #f5aa1c !important; box-shadow: none !important; }
-html body.tr-home .hero .btn-p:hover { background: #ffbd42 !important; }
-html body.tr-home .hero .btn-p, html body.tr-home .hero .btn-p * { color: #0d2b4e !important; opacity: 1; }
-@media (min-width: 1100px) { html body.tr-home .hero { background-size: 54% 100% !important; } }
+/* Einstieg: Raumfoto ueber die ganze Breite, Text auf hellem Schleier (Marcs Wahl 30.12.) */
+html body.tr-home .hero { background: #efe7db !important; }
+html body.tr-home .hero .hero-sub { color: #2f3a4d !important; }
+@media (min-width: 1100px) {
+  body.tr-home .hero-raum { left: 0; width: 100%; object-position: 50% 50%; }
+  html body.tr-home .hero::before { content: "" !important; display: block !important; position: absolute; z-index: 1 !important; inset: 0 !important; width: auto !important; height: auto !important; opacity: 1 !important; border: 0 !important; border-radius: 0 !important; -webkit-mask: none !important; mask: none !important; background: linear-gradient(90deg, rgba(255, 255, 255, .72) 0, rgba(255, 255, 255, .6) 38%, rgba(255, 255, 255, 0) 60%) !important; }
+}
