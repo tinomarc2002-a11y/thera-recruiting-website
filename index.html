@@ -638,6 +638,86 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 </section>
 
 
+<!-- ════ PROZESS ════ -->
+<section class="sec proc-sec" id="prozess" aria-labelledby="proc-h">
+  <svg class="sec-deco" data-plx="-0.10" style="top:40px; left:-80px; width:280px; height:280px;" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="90" stroke="rgba(13,43,78,.08)" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="58" stroke="rgba(15,123,200,.09)" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap">
+    <div class="sh center r">
+      <div class="tag">So funktioniert's</div>
+      <h2 class="title" id="proc-h">In 3 Schritten zu<br>Ihren neuen Therapeuten</h2>
+      <p class="sub">Ohne langen Vorlauf: Wir starten innerhalb weniger Tage.</p>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step r" style="transition-delay:.06s">
+        <img class="proc-bild" src="/img/schritt-gespraech.webp" alt="Physiotherapeut erklärt einem Patienten etwas an einem Wirbelsäulenmodell" width="1400" height="1200" loading="lazy" decoding="async">
+        <div class="proc-num">1</div>
+        <div class="proc-body">
+          <h3>Kostenlosen Termin sichern</h3>
+          <p>15 Minuten. Wir lernen Ihre Praxis kennen und klären, ob wir zusammenpassen.</p>
+        </div>
+      </div>
+      <div class="proc-step r" style="transition-delay:.14s">
+        <img class="proc-bild" src="/img/schritt-analyse.webp" alt="Mann wertet am Laptop Diagramme aus" width="1400" height="1200" loading="lazy" decoding="async">
+        <div class="proc-num">2</div>
+        <div class="proc-body">
+          <h3>Kostenlose Potenzial-Analyse</h3>
+          <p>Wir zeigen, wie viele wechselbereite Therapeuten in Ihrer Region erreichbar sind.</p>
+        </div>
+      </div>
+      <div class="proc-step r" style="transition-delay:.22s">
+        <img class="proc-bild" src="/img/schritt-besprechung.webp" alt="Zwei Männer besprechen einen Plan am Bildschirm" width="1400" height="1200" loading="lazy" decoding="async">
+        <div class="proc-num">3</div>
+        <div class="proc-body">
+          <h3>Recruiting-Plan und Start in 48 Stunden</h3>
+          <p>Sie bekommen einen Plan für Ihre Praxis. 48 Stunden nach der Unterschrift legen wir los.</p>
+        </div>
+      </div>
+    </div>
+    <div class="k-cta r">
+      <p class="k-cta-t">Schritt 1 beginnt mit ein paar kurzen Fragen zu Ihrer Praxis.</p>
+      <a href="/kennenlernen" class="btn btn-p btn-zwei" data-clarity-event="kennenlernen-ablauf">
+          <span class="btn-frage">Schritt 1</span>
+          <span class="btn-tun">Kostenlosen Termin sichern <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ GRATIS-LEITFADEN ════ -->
+<section class="sec freebie-sec fp" id="freebie" aria-labelledby="freebie-h">
+  <div class="wrap fp-r">
+    <div class="fp-karte r">
+    <h2 class="title" id="freebie-h">Ihr Recruiting-Fahrplan für 2027</h2>
+    <div class="fp-text">
+      <p class="fp-p">Zehn Fragen zu Ihrer Praxis, danach eine Aufgabenliste zum Abhaken. Eine Stellenanzeige und ein Leitfaden für den ersten Anruf sind schon vorbereitet.</p>
+      <button type="button" class="btn btn-p fp-btn fp-auf fp-gold" id="fpAuf" aria-haspopup="dialog" data-clarity-event="fahrplan-anfordern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.500l8-4 8 4v8l-8 4-8-4zM4 8.500l8 4 8-4M12 12.500v8"/></svg><span>Fahrplan auspacken</span></button>
+      <p class="fp-klein">Kostenlos per E-Mail.</p>
+    </div>
+    </div>
+    <div class="fp-box" id="fpBox"><img class="fp-teil t-h" src="/img/fp-teil-h-m.webp" srcset="/img/fp-teil-h-m.webp 1300w, /img/fp-teil-h.webp 2600w" sizes="(max-width: 999px) 700px, 104vw" alt="Haltestellenschild mit der Aufschrift 2027 Richtung volles Team" width="2600" height="1610" loading="lazy" decoding="async"><img class="fp-kiste" src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit Thera-Logo und einem Foto von Marc Richter" width="1187" height="1266" loading="lazy" decoding="async"></div>
+        <dialog class="fp-dialog" id="fpDialog" aria-labelledby="fpTitel">
+      <button type="button" class="fp-zu" id="fpZu" aria-label="Fenster schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3 id="fpTitel">Recruiting-Fahrplan per <span style="white-space:nowrap">E-Mail</span></h3>
+      <form class="fp-form" id="fpForm" novalidate data-clarity-mask="true">
+        <div class="fp-feld"><label for="fpName">Name</label><input id="fpName" name="name" type="text" autocomplete="name" required></div>
+        <div class="fp-feld"><label for="fpMail">E-Mail</label><input id="fpMail" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+        <p class="fp-fehler" id="fpFehler" role="alert" hidden></p>
+        <button type="submit" class="btn btn-p fp-btn" data-clarity-event="fahrplan-gesendet">Fahrplan zuschicken</button>
+        <p class="fp-klein">Mehr zu Ihren Angaben im <a href="/datenschutz">Datenschutz</a>.</p>
+      </form>
+      <div class="fp-danke" id="fpDanke" tabindex="-1" hidden>
+        <p><strong>Danke, das hat geklappt.</strong> Der Fahrplan geht an <span id="fpAn"></span>.</p>
+        <a href="/fahrplan-social-recruiting" class="btn btn-p fp-btn">Gleich online öffnen</a>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+
 <!-- ════ ABOUT ════ -->
 <section class="sec about-sec" id="ueber" aria-labelledby="about-h">
   <svg class="sec-deco" data-plx="0.11" style="top:60px; right:-50px; width:230px; height:170px;" viewBox="0 0 220 160" aria-hidden="true">
@@ -695,50 +775,62 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 </section>
 
 
-<!-- ════ PROZESS ════ -->
-<section class="sec proc-sec" id="prozess" aria-labelledby="proc-h">
-  <svg class="sec-deco" data-plx="-0.10" style="top:40px; left:-80px; width:280px; height:280px;" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-    <circle cx="100" cy="100" r="90" stroke="rgba(13,43,78,.08)" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="58" stroke="rgba(15,123,200,.09)" stroke-width="1.5"/>
-  </svg>
+<!-- ════ PHOTO STRIP ════ -->
+<section class="pstrip-sec" aria-labelledby="pstrip-h">
   <div class="wrap">
-    <div class="sh center r">
-      <div class="tag">So funktioniert's</div>
-      <h2 class="title" id="proc-h">In 3 Schritten zu<br>Ihren neuen Therapeuten</h2>
-      <p class="sub">Ohne langen Vorlauf: Wir starten innerhalb weniger Tage.</p>
+    <div class="sh"><h2 class="title" id="pstrip-h">Ratgeber nach Beruf</h2></div>
+    <div class="pstrip-grid">
+      <a class="ps-item" href="/physiotherapeuten-finden" aria-label="Physiotherapeuten finden: Gehalt, Wechselgründe und Strategie">
+        <picture>
+          <source srcset="img/physiotherapie.webp" type="image/webp" />
+          <img src="img/physiotherapie.jpg" alt="Physiotherapeut bei aktiver Bewegungstherapie mit Patient, Stellenbesetzung Physiotherapie" loading="lazy" decoding="async" width="760" height="560" />
+        </picture>
+        <div class="ps-label">Physiotherapeuten finden <span class="ps-more">Gehalt &amp; Wechselgründe →</span></div>
+      </a>
+      <a class="ps-item" href="/logopaeden-finden" aria-label="Logopäden finden: Gehalt, Teilzeitquote und Arbeitsmarkt">
+        <picture>
+          <source srcset="img/logopaedie.webp" type="image/webp" />
+          <img src="img/logopaedie.jpg" alt="Logopädin in der Sprachtherapie, Logopäden rekrutieren für Praxen" loading="lazy" decoding="async" width="760" height="560" />
+        </picture>
+        <div class="ps-label">Logopäden finden <span class="ps-more">Gehalt &amp; Teilzeitquote →</span></div>
+      </a>
+      <a class="ps-item" href="/ergotherapeuten-finden" aria-label="Ergotherapeuten finden: Gehalt, Engpasslage und Behandlungszeiten">
+        <picture>
+          <source srcset="img/ergotherapie.webp" type="image/webp" />
+          <img src="img/ergotherapie.jpg" alt="Ergotherapeutin bei motorischer Übung, Ergotherapeuten finden und einstellen" loading="lazy" decoding="async" width="760" height="560" />
+        </picture>
+        <div class="ps-label">Ergotherapeuten finden <span class="ps-more">Gehalt &amp; Engpasslage →</span></div>
+      </a>
     </div>
-    <div class="proc-steps">
-      <div class="proc-step r" style="transition-delay:.06s">
-        <img class="proc-bild" src="/img/schritt-gespraech.webp" alt="Physiotherapeut erklärt einem Patienten etwas an einem Wirbelsäulenmodell" width="1400" height="1200" loading="lazy" decoding="async">
-        <div class="proc-num">1</div>
-        <div class="proc-body">
-          <h3>Kostenlosen Termin sichern</h3>
-          <p>15 Minuten. Wir lernen Ihre Praxis kennen und klären, ob wir zusammenpassen.</p>
-        </div>
-      </div>
-      <div class="proc-step r" style="transition-delay:.14s">
-        <img class="proc-bild" src="/img/schritt-analyse.webp" alt="Mann wertet am Laptop Diagramme aus" width="1400" height="1200" loading="lazy" decoding="async">
-        <div class="proc-num">2</div>
-        <div class="proc-body">
-          <h3>Kostenlose Potenzial-Analyse</h3>
-          <p>Wir zeigen, wie viele wechselbereite Therapeuten in Ihrer Region erreichbar sind.</p>
-        </div>
-      </div>
-      <div class="proc-step r" style="transition-delay:.22s">
-        <img class="proc-bild" src="/img/schritt-besprechung.webp" alt="Zwei Männer besprechen einen Plan am Bildschirm" width="1400" height="1200" loading="lazy" decoding="async">
-        <div class="proc-num">3</div>
-        <div class="proc-body">
-          <h3>Recruiting-Plan und Start in 48 Stunden</h3>
-          <p>Sie bekommen einen Plan für Ihre Praxis. 48 Stunden nach der Unterschrift legen wir los.</p>
-        </div>
-      </div>
-    </div>
-    <div class="k-cta r">
-      <p class="k-cta-t">Schritt 1 beginnt mit ein paar kurzen Fragen zu Ihrer Praxis.</p>
-      <a href="/kennenlernen" class="btn btn-p btn-zwei" data-clarity-event="kennenlernen-ablauf">
-          <span class="btn-frage">Schritt 1</span>
-          <span class="btn-tun">Kostenlosen Termin sichern <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
+  </div>
+</section>
+
+
+<!-- ════ CTA ════ -->
+<section class="sec-sm" id="kontakt" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="cta-band r">
+      <h2 id="cta-h">
+        Ihre nächste offene Stelle<br>
+        <span class="gt">wartet nicht, Ihre Mitbewerber auch nicht.</span>
+      </h2>
+      <p>Kostenlose Potenzial-Analyse, unverbindlich, in 15 Minuten, mit konkreten Zahlen für Ihre Region.</p>
+      <div class="cta-btns">
+        <a href="/kennenlernen" class="btn btn-p btn-zwei" data-clarity-event="kennenlernen-kontakt">
+          <span class="btn-frage">Lässt sich Ihr Personalengpass lösen?</span>
+          <span class="btn-tun">Jetzt kostenlosen Check machen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
         </a>
+      </div>
+      <p class="cta-note">Kostenlos · Unverbindlich · Antwort innerhalb von 24 Stunden</p>
+    </div>
+
+    <div class="termin-box">
+      <h3 class="termin-h">Lieber gleich einen Termin wählen?</h3>
+      <p class="termin-p">Suchen Sie sich unten direkt einen freien 15-Minuten-Termin aus. Der Kalender wird von Calendly bereitgestellt, Details dazu stehen in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+      <!-- Calendly laedt erst nach Zustimmung, siehe kalender.js -->
+      <div class="kal-box" data-kalender="https://calendly.com/marketingmitmarc/beratungsgesprach-mit-marc?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;primary_color=0f7bc8"></div>
+      <script src="/kalender.js" defer></script>
+      <p class="termin-fallback">Kalender wird nicht angezeigt? <a href="https://calendly.com/marketingmitmarc/beratungsgesprach-mit-marc" target="_blank" rel="noopener">Termin in neuem Fenster wählen</a></p>
     </div>
   </div>
 </section>
@@ -809,98 +901,6 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
           <span class="btn-frage">Noch Fragen offen?</span>
           <span class="btn-tun">Erstgespräch anfragen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
         </a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ════ GRATIS-LEITFADEN ════ -->
-<section class="sec freebie-sec fp" id="freebie" aria-labelledby="freebie-h">
-  <div class="wrap fp-r">
-    <div class="fp-karte r">
-    <h2 class="title" id="freebie-h">Ihr Recruiting-Fahrplan für 2027</h2>
-    <div class="fp-text">
-      <p class="fp-p">Zehn Fragen zu Ihrer Praxis, danach eine Aufgabenliste zum Abhaken. Eine Stellenanzeige und ein Leitfaden für den ersten Anruf sind schon vorbereitet.</p>
-      <button type="button" class="btn btn-p fp-btn fp-auf fp-gold" id="fpAuf" aria-haspopup="dialog" data-clarity-event="fahrplan-anfordern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.500l8-4 8 4v8l-8 4-8-4zM4 8.500l8 4 8-4M12 12.500v8"/></svg><span>Fahrplan auspacken</span></button>
-      <p class="fp-klein">Kostenlos per E-Mail.</p>
-    </div>
-    </div>
-    <div class="fp-box" id="fpBox"><img class="fp-teil t-h" src="/img/fp-teil-h-m.webp" srcset="/img/fp-teil-h-m.webp 1300w, /img/fp-teil-h.webp 2600w" sizes="(max-width: 999px) 700px, 104vw" alt="Haltestellenschild mit der Aufschrift 2027 Richtung volles Team" width="2600" height="1610" loading="lazy" decoding="async"><img class="fp-kiste" src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit Thera-Logo und einem Foto von Marc Richter" width="1187" height="1266" loading="lazy" decoding="async"></div>
-        <dialog class="fp-dialog" id="fpDialog" aria-labelledby="fpTitel">
-      <button type="button" class="fp-zu" id="fpZu" aria-label="Fenster schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <h3 id="fpTitel">Recruiting-Fahrplan per <span style="white-space:nowrap">E-Mail</span></h3>
-      <form class="fp-form" id="fpForm" novalidate data-clarity-mask="true">
-        <div class="fp-feld"><label for="fpName">Name</label><input id="fpName" name="name" type="text" autocomplete="name" required></div>
-        <div class="fp-feld"><label for="fpMail">E-Mail</label><input id="fpMail" name="email" type="email" inputmode="email" autocomplete="email" required></div>
-        <p class="fp-fehler" id="fpFehler" role="alert" hidden></p>
-        <button type="submit" class="btn btn-p fp-btn" data-clarity-event="fahrplan-gesendet">Fahrplan zuschicken</button>
-        <p class="fp-klein">Mehr zu Ihren Angaben im <a href="/datenschutz">Datenschutz</a>.</p>
-      </form>
-      <div class="fp-danke" id="fpDanke" tabindex="-1" hidden>
-        <p><strong>Danke, das hat geklappt.</strong> Der Fahrplan geht an <span id="fpAn"></span>.</p>
-        <a href="/fahrplan-social-recruiting" class="btn btn-p fp-btn">Gleich online öffnen</a>
-      </div>
-    </dialog>
-  </div>
-</section>
-
-
-<!-- ════ PHOTO STRIP ════ -->
-<section class="pstrip-sec" aria-labelledby="pstrip-h">
-  <div class="wrap">
-    <div class="sh"><h2 class="title" id="pstrip-h">Ratgeber nach Beruf</h2></div>
-    <div class="pstrip-grid">
-      <a class="ps-item" href="/physiotherapeuten-finden" aria-label="Physiotherapeuten finden: Gehalt, Wechselgründe und Strategie">
-        <picture>
-          <source srcset="img/physiotherapie.webp" type="image/webp" />
-          <img src="img/physiotherapie.jpg" alt="Physiotherapeut bei aktiver Bewegungstherapie mit Patient, Stellenbesetzung Physiotherapie" loading="lazy" decoding="async" width="760" height="560" />
-        </picture>
-        <div class="ps-label">Physiotherapeuten finden <span class="ps-more">Gehalt &amp; Wechselgründe →</span></div>
-      </a>
-      <a class="ps-item" href="/logopaeden-finden" aria-label="Logopäden finden: Gehalt, Teilzeitquote und Arbeitsmarkt">
-        <picture>
-          <source srcset="img/logopaedie.webp" type="image/webp" />
-          <img src="img/logopaedie.jpg" alt="Logopädin in der Sprachtherapie, Logopäden rekrutieren für Praxen" loading="lazy" decoding="async" width="760" height="560" />
-        </picture>
-        <div class="ps-label">Logopäden finden <span class="ps-more">Gehalt &amp; Teilzeitquote →</span></div>
-      </a>
-      <a class="ps-item" href="/ergotherapeuten-finden" aria-label="Ergotherapeuten finden: Gehalt, Engpasslage und Behandlungszeiten">
-        <picture>
-          <source srcset="img/ergotherapie.webp" type="image/webp" />
-          <img src="img/ergotherapie.jpg" alt="Ergotherapeutin bei motorischer Übung, Ergotherapeuten finden und einstellen" loading="lazy" decoding="async" width="760" height="560" />
-        </picture>
-        <div class="ps-label">Ergotherapeuten finden <span class="ps-more">Gehalt &amp; Engpasslage →</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ════ CTA ════ -->
-<section class="sec-sm" id="kontakt" aria-labelledby="cta-h">
-  <div class="wrap">
-    <div class="cta-band r">
-      <h2 id="cta-h">
-        Ihre nächste offene Stelle<br>
-        <span class="gt">wartet nicht, Ihre Mitbewerber auch nicht.</span>
-      </h2>
-      <p>Kostenlose Potenzial-Analyse, unverbindlich, in 15 Minuten, mit konkreten Zahlen für Ihre Region.</p>
-      <div class="cta-btns">
-        <a href="/kennenlernen" class="btn btn-p btn-zwei" data-clarity-event="kennenlernen-kontakt">
-          <span class="btn-frage">Lässt sich Ihr Personalengpass lösen?</span>
-          <span class="btn-tun">Jetzt kostenlosen Check machen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></span>
-        </a>
-      </div>
-      <p class="cta-note">Kostenlos · Unverbindlich · Antwort innerhalb von 24 Stunden</p>
-    </div>
-
-    <div class="termin-box">
-      <h3 class="termin-h">Lieber gleich einen Termin wählen?</h3>
-      <p class="termin-p">Suchen Sie sich unten direkt einen freien 15-Minuten-Termin aus. Der Kalender wird von Calendly bereitgestellt, Details dazu stehen in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
-      <!-- Calendly laedt erst nach Zustimmung, siehe kalender.js -->
-      <div class="kal-box" data-kalender="https://calendly.com/marketingmitmarc/beratungsgesprach-mit-marc?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;primary_color=0f7bc8"></div>
-      <script src="/kalender.js" defer></script>
-      <p class="termin-fallback">Kalender wird nicht angezeigt? <a href="https://calendly.com/marketingmitmarc/beratungsgesprach-mit-marc" target="_blank" rel="noopener">Termin in neuem Fenster wählen</a></p>
     </div>
   </div>
 </section>

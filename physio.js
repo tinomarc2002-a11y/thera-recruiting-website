@@ -105,14 +105,11 @@
     if (feld) feld.focus();
   }
   var fenster = document.getElementById('fpDialog');
-  var kiste = document.getElementById('fpBox'), packtAus = false;
-  /* Auspacken: Box ruettelt, die Haltestelle huepft, dann kommt das Fenster */
+  var kiste = document.getElementById('fpBox');
+  /* Auspacken: Das Fenster geht sofort auf, Box und Haltestelle wackeln dahinter */
   document.getElementById('fpAuf').addEventListener('click', function () {
-    if (packtAus) return;
-    var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    packtAus = true; kiste.classList.add('offen');
-    if (innerWidth < 1000) kiste.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(function () { packtAus = false; fenster.showModal(); if (!f.hidden) name.focus(); }, ruhig ? 0 : 1700);
+    kiste.classList.add('offen');
+    fenster.showModal(); if (!f.hidden) name.focus();
   });
   fenster.addEventListener('close', function () { kiste.classList.remove('offen'); });
   document.getElementById('fpZu').addEventListener('click', function () { fenster.close(); });

@@ -250,3 +250,7 @@ html body.tr-home .hero .hero-sub { color: #2f3a4d !important; }
   body.tr-home .hero-raum { left: 0; width: 100%; object-position: 50% 50%; }
   html body.tr-home .hero::before { content: "" !important; display: block !important; position: absolute; z-index: 1 !important; inset: 0 !important; width: auto !important; height: auto !important; opacity: 1 !important; border: 0 !important; border-radius: 0 !important; -webkit-mask: none !important; mask: none !important; background: linear-gradient(90deg, rgba(255, 255, 255, .72) 0, rgba(255, 255, 255, .6) 38%, rgba(255, 255, 255, 0) 60%) !important; }
 }
+
+/* Reihenfolge seit 30.12.: Schritte weiss, Fahrplan blau, Ueber uns weiss, Ratgeber beige, Kontakt, Fragen beige ganz unten */
+html body.tr-home .proc-sec { background: #fff !important; }
+html body.tr-home .pstrip-sec, html body.tr-home .faq-sec { background: #f5f2ec !important; }
