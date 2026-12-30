@@ -146,16 +146,66 @@ body.tr-home .zr-wer b { display: block; font-weight: 650; color: #fff; }
 
 @media (max-width: 359px) { body.tr-home .zr-l { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- In 3 Schritten: am PC mit Bildern aus dem eigenen Film ---------- */
-body.tr-home .proc-bild { display: none; }
-@media (min-width: 900px) {
-  html body.tr-home .proc-sec .proc-steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; margin-top: 56px !important; }
-  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { position: relative; display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 !important; border-radius: 14px !important; overflow: hidden; background: #fff !important; }
-  body.tr-home .proc-bild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) .proc-num { align-self: flex-start; margin: -28px 0 0 28px !important; width: 56px !important; height: 56px !important; font-size: 22px !important; border: 4px solid #fff !important; box-sizing: border-box; position: relative; }
-  html body.tr-home .proc-sec .proc-step .proc-body { padding: 18px 28px 32px !important; }
-  html body.tr-home .proc-sec .proc-step h3 { font-size: 21px !important; line-height: 1.25 !important; text-wrap: balance; }
+/* ---------- In 3 Schritten: große Bilder, der aktive Schritt wird breit ----------
+   Fotos: Pexels 14797760, 20860581, 20860621 (freie Lizenz) */
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { position: relative; display: flex !important; flex-direction: column; justify-content: flex-end; align-items: flex-start !important; gap: 0 !important; margin: 0 !important; padding: 24px !important; box-sizing: border-box; border: 0 !important; border-radius: 16px !important; overflow: hidden; background: #0d2b4e !important; text-align: left !important; }
+body.tr-home .proc-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(7, 26, 48, 0) 30%, rgba(7, 26, 48, .92) 82%); }
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) .proc-num { position: absolute !important; z-index: 1; top: 20px; left: 20px; margin: 0 !important; width: 48px !important; height: 48px !important; font-size: 20px !important; background: #fff !important; color: #0d2b4e !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) .proc-body { position: relative; z-index: 1; padding: 0 !important; }
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) h3 { text-align: left !important; margin: 0 0 8px !important; color: #fff !important; font-size: 23px !important; line-height: 1.2 !important; font-weight: 700; }
+html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) p { text-align: left !important; margin: 0 !important; color: #e3ebf4 !important; font-size: 16px !important; line-height: 1.5 !important; }
+@media (max-width: 899px) {
+  html body.tr-home .proc-sec .proc-steps { display: flex !important; flex-direction: row !important; gap: 12px !important; margin: 32px -16px 0 !important; padding: 0 16px !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; scrollbar-width: none; }
+  body.tr-home .proc-step:first-child .proc-bild { object-position: 82% 50%; }
+  html body.tr-home .proc-sec .proc-steps::-webkit-scrollbar { display: none; }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { flex: 0 0 min(84%, 340px); height: 440px; scroll-snap-align: start; }
 }
+@media (min-width: 900px) {
+  html body.tr-home .proc-sec .proc-steps { display: flex !important; flex-direction: row !important; gap: 16px !important; margin-top: 56px !important; }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { flex: 1 1 0; min-width: 0; height: 560px; padding: 32px !important; transition: flex-grow .7s cubic-bezier(.3, .8, .3, 1); }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n).an { flex-grow: 2; }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) .proc-num { top: 28px; left: 28px; width: 56px !important; height: 56px !important; font-size: 23px !important; }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) .proc-body { width: min(100%, 340px); }
+  html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) h3 { font-size: 25px !important; }
+}
+@media (min-width: 900px) and (max-width: 1099px) { html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { padding: 24px !important; } html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) h3 { font-size: 21px !important; } html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n).an { flex-grow: 1.5; } }
+@media (prefers-reduced-motion: reduce) { html body.tr-home .proc-sec .proc-steps .proc-step:nth-child(n) { transition: none; } }
+
+/* ---------- Leitfaden: echte Seiten aus dem Fahrplan laufen durch ---------- */
+html body.tr-home .fp { position: relative; overflow: hidden; background: #071a30 !important; padding: 72px 0 0 !important; color: #fff; }
+html body.tr-home .fp::before { display: none !important; }
+body.tr-home .fp .wrap { position: relative; z-index: 1; }
+html body.tr-home .fp .tag { color: #d3deea !important; }
+html body.tr-home .fp #freebie-h { margin: 14px 0 0 !important; color: #fff !important; font-size: 40px !important; line-height: 1.06 !important; font-weight: 800 !important; letter-spacing: -.035em; text-align: left !important; text-wrap: balance; }
+body.tr-home .fp-p { margin: 18px 0 0; max-width: 32rem; font-size: 18px; line-height: 1.55; color: #d3deea; }
+body.tr-home .fp-btn { display: inline-flex; align-items: center; gap: 20px; margin-top: 32px; padding: 10px 10px 10px 28px; min-height: 68px; box-sizing: border-box; border-radius: 34px; background: #f5aa1c; color: #0b1526; font-size: 19px; font-weight: 700; text-decoration: none; transition: background-color .25s; }
+body.tr-home .fp-btn i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #0b1526; color: #fff; transition: transform .3s cubic-bezier(.3, .8, .3, 1); }
+body.tr-home .fp-btn:hover { background: #ffbd3e; } body.tr-home .fp-btn:hover i { transform: translateX(4px); }
+body.tr-home .fp-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+body.tr-home .fp-klein { margin: 16px 0 0; font-size: 15px; color: #b9c8da; }
+body.tr-home .fp-buehne img { display: block; border-radius: 16px; flex: none; }
+@keyframes fp-hoch { to { transform: translateY(-50%); } }
+@keyframes fp-quer { to { transform: translateX(-50%); } }
+@media (max-width: 899px) {
+  html body.tr-home .fp { display: flex; flex-direction: column-reverse; }
+  body.tr-home .fp-buehne { margin-top: 48px; height: 380px; overflow: hidden; }
+  body.tr-home .fp-spalte.ab { display: none; }
+  body.tr-home .fp-lauf { display: flex; width: max-content; animation: fp-quer 26s linear infinite; }
+  body.tr-home .fp-buehne img { width: 230px; height: auto; margin-right: 14px; }
+}
+@media (max-width: 374px) { body.tr-home .fp-btn { padding-left: 20px; gap: 12px; font-size: 17px; } }
+@media (min-width: 900px) {
+  html body.tr-home .fp { padding: 0 !important; min-height: 680px; display: grid; align-items: center; }
+  body.tr-home .fp .wrap { width: 100%; } body.tr-home .fp-text { max-width: min(540px, 46vw); }
+  html body.tr-home .fp #freebie-h { font-size: clamp(44px, 4.3vw, 60px) !important; }
+  body.tr-home .fp-p { font-size: 20px; margin-top: 24px; } body.tr-home .fp-btn { margin-top: 40px; }
+  body.tr-home .fp-buehne { position: absolute; top: -12%; bottom: -12%; right: max(-40px, calc(50vw - 700px)); width: min(48vw, 640px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; transform: rotate(6deg); }
+  body.tr-home .fp-spalte { overflow: hidden; }
+  body.tr-home .fp-lauf { animation: fp-hoch 48s linear infinite; } body.tr-home .fp-spalte.ab .fp-lauf { animation-direction: reverse; }
+  body.tr-home .fp-buehne img { width: 100%; height: auto; margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { body.tr-home .fp-lauf { animation: none !important; } }
 
 /* ---------- Über uns: Rest auf Wunsch ---------- */
 body.tr-home .mehr { margin: 0 0 18px; text-align: left; }

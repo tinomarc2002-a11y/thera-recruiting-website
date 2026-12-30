@@ -73,4 +73,17 @@
     });
     zeige();
   }
+
+  /* 4 In 3 Schritten: am PC wird ein Schritt breit, wandert weiter, bis die Maus kommt */
+  var st = alle('.proc-steps .proc-step');
+  if (st.length) {
+    var dran = 0, fest = false, sichtbar = false;
+    var breit = function (n) { dran = n; st.forEach(function (e, i) { e.classList.toggle('an', i === n); }); };
+    st.forEach(function (e, i) { e.addEventListener('pointerenter', function () { fest = true; breit(i); }); });
+    breit(0);
+    if (!ruhig && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (x) { sichtbar = x[x.length - 1].isIntersecting; }, { threshold: .5 }).observe(st[0].parentNode);
+      setInterval(function () { if (sichtbar && !fest && innerWidth >= 900) breit((dran + 1) % st.length); }, 4500);
+    }
+  }
 })();
