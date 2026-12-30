@@ -24,12 +24,26 @@
 .kh-knopf { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
 .kh-knopf .kalle { --kb: 96px; }
 .kh-knopf:focus-visible { outline: 3px solid #0b64a4; outline-offset: 4px; border-radius: 12px; }
-.kh-fenster { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(310px, calc(100vw - 32px)); padding: 20px; border-radius: 16px; background: #fff; color: #0d2b4e; box-shadow: 0 18px 50px -12px rgba(13,43,78,.45); }
+.kh-fenster { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(380px, calc(100vw - 28px)); height: min(560px, calc(100dvh - 190px)); display: flex; flex-direction: column; border-radius: 16px; background: #fff; color: #0d2b4e; box-shadow: 0 18px 50px -12px rgba(13,43,78,.45); overflow: hidden; font-size: 16px; line-height: 1.45; }
 .kh-fenster[hidden] { display: none; }
-.kh-fenster p { margin: 0 32px 12px 0; font-size: 16px; line-height: 1.45; }
-.kh-fenster a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; margin-top: 8px; border-radius: 10px; background: #e3effa; color: #0d2b4e; font-size: 16px; font-weight: 600; text-decoration: none; }
-.kh-fenster a:hover { background: #0d2b4e; color: #fff; }
-.kh-zu { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: #0d2b4e; font-size: 24px; line-height: 1; cursor: pointer; }
+.kh-kopf { flex: none; margin: 0; padding: 16px 56px 14px 18px; border-bottom: 1px solid #d5e2ee; }
+.kh-lauf { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #f3f8fc; }
+.kh-lauf > * { flex: none; margin: 0; }
+.kh-n { max-width: 88%; padding: 10px 14px; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.kh-a { align-self: flex-start; background: #fff; border: 1px solid #d5e2ee; border-bottom-left-radius: 4px; }
+.kh-d { align-self: flex-end; background: #0d2b4e; color: #fff; border-bottom-right-radius: 4px; }
+.kh-st, .kh-quellen, .kh-hin { font-size: 14px; color: #47607c; }
+.kh-quellen { display: grid; } .kh-quellen a { padding: 6px 0; color: #0b64a4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kh-vor { display: grid; gap: 8px; }
+.kh-vor > * { display: flex; align-items: center; width: 100%; min-height: 46px; padding: 8px 14px; border: 0; border-radius: 10px; background: #e3effa; color: #0d2b4e; font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.kh-vor > a { background: #0b64a4; color: #fff; }
+.kh-vor > button:hover, .kh-vor > a:hover { background: #0d2b4e; color: #fff; }
+.kh-frage { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0; padding: 10px 12px 6px; border-top: 1px solid #d5e2ee; }
+.kh-frage textarea { flex: 1; min-width: 0; height: 46px; max-height: 120px; padding: 10px 14px; border: 1px solid #a9bfd4; border-radius: 12px; background: #fff; color: #0d2b4e; font: inherit; resize: none; }
+.kh-frage button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: #0b64a4; color: #fff; cursor: pointer; }
+.kh-fenster :focus-visible { outline: 3px solid #0b64a4; outline-offset: 2px; }
+.kh-fenster .kh-hin { flex: none; margin: 0; padding: 0 14px 12px; font-size: 13.5px; line-height: 1.4; } .kh-hin a { color: #0b64a4; }
+.kh-zu { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: #0d2b4e; font-size: 24px; line-height: 1; cursor: pointer; }
 @media (max-width: 899px) { .kh { right: 14px; bottom: 14px; } .kh-knopf .kalle { --kb: 58px; } body.k-bar-an .kh { bottom: 80px; } }
 body:has(.mob.open) .kh { display: none; }
 @media (max-width: 899px) { html body.tr-home.k-bar-an footer { padding-bottom: 176px !important; } } /* Platz, damit er die letzte Zeile nicht verdeckt */

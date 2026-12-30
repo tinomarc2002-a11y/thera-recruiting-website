@@ -245,8 +245,8 @@
   <link rel="stylesheet" href="/feinschliff.css" />
   <link rel="stylesheet" href="/ruhe.css" />
   <link rel="stylesheet" href="/physio.css" />
-  <link rel="stylesheet" href="/kalle.css" />
-  <link rel="stylesheet" href="/klar.css?v=3" />
+  <link rel="stylesheet" href="/kalle.css?v=2" />
+  <link rel="stylesheet" href="/klar.css?v=4" />
   <link rel="stylesheet" href="/geraete.css" />
 <style id="bwm-stil">
 .bwm-sec{ background:#f4f0e9; position:relative; overflow:hidden; }
@@ -970,12 +970,21 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 <div class="kh" id="kh">
   <div class="kh-fenster" id="khFenster" hidden>
     <button type="button" class="kh-zu" aria-label="Schließen">&times;</button>
-    <p><strong>Ich bin Kalle.</strong> Wo soll es hingehen?</p>
-    <a href="/kennenlernen">Kostenlosen Check machen</a>
-    <a href="#freebie">Fahrplan für 2027 holen</a>
-    <a href="#faq">Kosten und häufige Fragen</a>
+    <p class="kh-kopf"><strong>Ich bin Kalle.</strong> Fragen Sie mich etwas.</p>
+    <div class="kh-lauf" id="khLauf" role="log" aria-live="polite" tabindex="0" data-clarity-mask="true">
+      <div class="kh-vor">
+        <button type="button" data-f="0">Was kostet das?</button>
+        <button type="button" data-f="1">Wie schnell kommen Bewerbungen?</button>
+        <button type="button" data-f="2">Was ist, wenn sich niemand bewirbt?</button>
+        <button type="button" data-f="3">Passt das zu meiner Praxis?</button>
+        <a href="/kennenlernen">Kostenlosen Check machen</a>
+        <a href="#freebie">Fahrplan für 2027 holen</a>
+      </div>
+    </div>
+    <form class="kh-frage" id="khFrage"><textarea id="khText" rows="1" maxlength="500" aria-label="Ihre Frage" placeholder="Ihre Frage"></textarea><button aria-label="Abschicken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+    <p class="kh-hin">Kalle ist eine KI und kann sich irren. Bitte nichts Vertrauliches eingeben. <a href="/datenschutz#kalle">Datenschutz</a></p>
   </div>
-  <button type="button" class="kh-knopf" aria-expanded="false" aria-controls="khFenster" aria-label="Kalle fragen"><span class="kalle" role="img" aria-label="Kalle, der Roboter von Thera Recruiting, winkt"><span class="kalle-f"><img class="kalle-arm" src="/img/kalle/arm.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><img src="/img/kalle/koerper.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><span class="kalle-kopf"><img src="/img/kalle/kopf.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><svg viewBox="-20 -20 107 132" aria-hidden="true"><g transform="matrix(1.026 .021 .007 1.05 -6.380 -.190)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><g class="froh" stroke-width="2.6"><path d="M20.9 30.5q3.5 -5 7.0 0"/><path d="M36.1 30.5q3.5 -5 7.0 0"/></g><g class="offen-auge" fill="#fff" stroke="none"><rect x="21.7" y="24.4" width="5.4" height="8.8" rx="2.7"/><rect x="36.9" y="24.4" width="5.4" height="8.8" rx="2.7"/></g><path d="M28 35.6q4 4.6 8 0"/><g fill="#ff9c86" stroke="none"><ellipse cx="19.6" cy="35" rx="2.3" ry="1.6"/><ellipse cx="44.4" cy="35" rx="2.3" ry="1.6"/></g></g></svg></span></span></span></button>
+  <button type="button" class="kh-knopf" aria-expanded="false" aria-controls="khFenster" aria-label="Kalle fragen, Chat öffnen"><span class="kalle" role="img" aria-label="Kalle, der Roboter von Thera Recruiting, winkt"><span class="kalle-f"><img class="kalle-arm" src="/img/kalle/arm.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><img src="/img/kalle/koerper.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><span class="kalle-kopf"><img src="/img/kalle/kopf.webp" alt="" width="428" height="528" fetchpriority="low" decoding="async"><svg viewBox="-20 -20 107 132" aria-hidden="true"><g transform="matrix(1.026 .021 .007 1.05 -6.380 -.190)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><g class="froh" stroke-width="2.6"><path d="M20.9 30.5q3.5 -5 7.0 0"/><path d="M36.1 30.5q3.5 -5 7.0 0"/></g><g class="offen-auge" fill="#fff" stroke="none"><rect x="21.7" y="24.4" width="5.4" height="8.8" rx="2.7"/><rect x="36.9" y="24.4" width="5.4" height="8.8" rx="2.7"/></g><path d="M28 35.6q4 4.6 8 0"/><g fill="#ff9c86" stroke="none"><ellipse cx="19.6" cy="35" rx="2.3" ry="1.6"/><ellipse cx="44.4" cy="35" rx="2.3" ry="1.6"/></g></g></svg></span></span></span></button>
 </div>
 <div class="k-bar" id="k-bar" aria-hidden="true">
   <a href="/kennenlernen" class="btn btn-p" tabindex="-1" data-clarity-event="kennenlernen-leiste">Kostenlosen Check machen <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg></a>
@@ -983,7 +992,7 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 <script src="/geraete.js" defer></script>
 <script src="home.js" defer></script>
 <script src="/physio.js" defer></script>
-<script src="/kalle.js" defer></script>
+<script src="/kalle.js?v=2" defer></script>
 
 
 
