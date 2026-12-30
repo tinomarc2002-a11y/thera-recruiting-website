@@ -71,13 +71,13 @@
     st.remove(); voll = false; if (a.s) sitzung = a.s;
     antwort(a.t ? a : { t: a.viel ? 'Sie fragen schneller, als ich denken kann. Machen Sie kurz Pause oder schreiben Sie uns direkt.' : 'Frei antworten kann ich gerade nicht, mein Akku lädt. Marc hilft Ihnen direkt weiter.', k: 'HILFE' });
   }
-  lauf.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) fragen(b.textContent, b.dataset.f ? +b.dataset.f : null); });
+  lauf.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) fragen(b.textContent, +b.dataset.f); });
   form.addEventListener('submit', e => { e.preventDefault(); if (voll) return; const t = feld.value; feld.value = ''; hoch(); fragen(t); });
   feld.addEventListener('input', hoch);
   feld.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 
-  /* Superkräfte (kalle-kraft.js, dieselbe Datei wie kraft.js im CRM): nach 6 Sekunden die erste, dann alle 30, höchstens sechs je Seite. Nie über Menü, Chat, Cookie-Fenster oder einem Formular. */
-  const s = document.createElement('script'); s.src = P.kraft || '/kalle-kraft.js?v=2';
-  s.onload = () => { kraft = window.KALLEKRAFT({ ecke: () => knopf, z: 8500, bild: n => (P.bilder || '/img/kalle/') + 'kraft-' + n + '.webp', darf: () => alle.classList.contains('da') && !!knopf.getClientRects().length && fenster.hidden && !document.querySelector('.mob.open,dialog[open]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ''), erst: 6, alle: 30, max: 6 }); if (P.bereit) P.bereit(kraft); };
+  /* Superkräfte (kalle-kraft.js, dieselbe Datei wie kraft.js im CRM): nach 6 Sekunden die erste, dann ungefähr alle 30. Nie über Menü, Chat, Cookie-Fenster oder einem Formular. */
+  const s = document.createElement('script'); s.src = P.kraft || '/kalle-kraft.js?v=3';
+  s.onload = () => { kraft = window.KALLEKRAFT({ ecke: () => knopf, z: 8500, bild: n => (P.bilder || '/img/kalle/') + 'kraft-' + n + '.webp', darf: () => alle.classList.contains('da') && !!knopf.getClientRects().length && fenster.hidden && !document.querySelector('.mob.open,dialog[open]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ''), erst: 6, alle: 30 }); if (P.bereit) P.bereit(kraft); };
   document.head.append(s);
 })();

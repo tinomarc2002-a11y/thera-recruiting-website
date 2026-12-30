@@ -1,11 +1,11 @@
 // Kalles Superkräfte (Marc, 30.12.2026): Er fliegt durchs Bild, krabbelt am Rand hoch, seilt sich ab und schleppt Akten.
 // Dieselbe Datei läuft im CRM und auf beiden Websites (dort kalle-kraft.js), also nur hier ändern und kopieren. Bilder: kraft-*.webp, gebaut mit film/kalle/held.sh.
 // Er stört nie beim Arbeiten: Die Ebene lässt jeden Klick durch, er wartet, bis niemand tippt, und bricht ab, sobald ein Fenster aufgeht. Bei „wenig Bewegung“ (unter Windows heißt das „Animationseffekte aus“) kommt von selbst nichts, auf ausdrücklichen Wunsch schon.
-// ecke: Kalle unten rechts, der so lange unsichtbar ist. darf: ist gerade Platz für eine Vorführung? bild: Adresse eines Streifens. erst, alle: Sekunden bis zur ersten und bis zur nächsten, max: höchstens so viele je Besuch, merker: Name im Speicher.
+// ecke: Kalle unten rechts, der so lange unsichtbar ist. darf: ist gerade Platz für eine Vorführung? bild: Adresse eines Streifens. erst, alle: Sekunden bis zur ersten und ungefähr bis zur nächsten (mal mehr, mal weniger), max: höchstens so viele je Besuch, merker: Name im Speicher.
 self.KALLEKRAFT = ({ ecke, darf = () => true, bild = n => `kraft-${n}.webp`, wurzel = document.body, z = 60, erst = 30, alle = 600, max = 99, merker = '' }) => {
   const ALLE = ['flug', 'wand', 'seil', 'last'], ruhig = matchMedia('(prefers-reduced-motion:reduce)'), warte = ms => new Promise(r => setTimeout(r, ms));
-  let lauf = null, tat = 0, nr = 0, n = 0, dran = Date.now() + erst * 1e3;
-  try { nr = +localStorage.getItem(merker) || 0 } catch (e) {}
+  let lauf = null, tat = 0, nr = Math.random() * 4 | 0, n = 0, dran = Date.now() + erst * 1e3;
+  try { if (merker) nr = +(localStorage.getItem(merker) ?? nr) || 0 } catch (e) {}
   // Scrollen zählt nicht als Arbeit, sonst käme er bei jemandem, der liest, nie dran.
   for (const t of ['keydown', 'pointerdown']) addEventListener(t, () => { tat = Date.now() }, { passive: true, capture: true });
   const neu = (t, css, dazu) => { const e = document.createElement(t); e.style.cssText = css; dazu?.append(e); return e };
@@ -71,7 +71,7 @@ self.KALLEKRAFT = ({ ecke, darf = () => true, bild = n => `kraft-${n}.webp`, wur
     try { if (da) b.style.opacity = 0; funken(L, ex, ey, g * .7); await warte(120); await KRAFT[name]({ L, W, H, ex, ey, g, halt }) } catch (e) { if (e.name !== 'AbortError') console.warn('Kalle:', e.message) }
     clearInterval(wache); const c = ecke(); if (b) b.style.opacity = ''; if (c) c.style.opacity = '';
     if (!ich.aus) { funken(L, ex, ey, g * .7); c?.animate([{ transform: 'translateY(-26px) scale(.9)' }, { transform: 'scale(1.12,.86)', offset: .45 }, { transform: 'scale(.96,1.05)', offset: .7 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); await warte(850) }
-    L.remove(); lauf = null; dran = Date.now() + alle * 1e3; return !ich.aus;
+    L.remove(); lauf = null; dran = Date.now() + alle * (700 + Math.random() * 600); return !ich.aus;
   }
   function stopp() { if (!lauf || lauf.aus) return; lauf.aus = true; const L = lauf.L; if (!L) return; L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'both' }).finished.then(() => { for (const a of L.getAnimations({ subtree: true })) a.cancel() }, () => {}) }
   // Bittet jemand im Chat um eine Superkraft, legt er los und sagt einen Satz dazu. Sonst null, dann ist es eine normale Frage.
