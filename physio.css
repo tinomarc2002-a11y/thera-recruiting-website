@@ -155,5 +155,18 @@ body.tr-home :is(.kk-b, .kk-p, .sp-b, .mehr summary):focus-visible { outline: 3p
 @media (prefers-reduced-motion: reduce) { body.tr-home .kk-p.an i::after { animation: none; opacity: 0; } }
 body.tr-home .kk-i { scroll-margin: 90px 0 90px; }
 
-/* Ratgeber folgt direkt auf die weißen Fragen, deshalb Papierton */
-html body.tr-home .pstrip-sec { background: #f4f1ea !important; }
+/* ---------- Leitfaden: ein Blick in die echte Seite ---------- */
+html body.tr-home .fp { overflow: hidden; }
+body.tr-home .fp-r { display: grid; gap: 36px; }
+html body.tr-home .fp #freebie-h { text-align: left !important; margin: 0 !important; }
+body.tr-home .fp-p { margin: 18px 0 0; max-width: 32rem; font-size: 18px; line-height: 1.55; color: var(--p-text); text-align: left; }
+html body.tr-home .fp .fp-btn { margin: 26px 0 0 !important; min-height: 56px; }
+@media (min-width: 600px) { html body.tr-home .fp .fp-btn { width: auto !important; min-width: 0 !important; display: inline-flex !important; padding: 0 34px !important; } }
+body.tr-home .fp-klein { margin: 12px 0 0; font-size: 16px; color: var(--p-text); text-align: left; }
+body.tr-home .fp-fenster { display: block; overflow: hidden; border-radius: 14px; border: 1px solid #dcd8cf; background: #fff; box-shadow: 0 18px 50px rgba(13, 43, 78, .13); }
+body.tr-home .fp-fenster img { display: block; width: 100%; height: auto; }
+@media (min-width: 1000px) {
+  body.tr-home .fp-r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  body.tr-home .fp-fenster { width: 116%; }
+}
+@media (min-width: 1500px) { body.tr-home .fp-fenster { width: 100%; } }

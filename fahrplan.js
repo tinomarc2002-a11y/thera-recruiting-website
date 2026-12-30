@@ -8,12 +8,6 @@
 
   /* a: Antwort, w: 2 passt, 1 halb, 0 offen. t: Überschrift und Text daneben. todo: Aufgabe im Ergebnis. */
   var FRAGEN = [
-    { p: 0, f: 'Wen suchen Sie?', a: [
-      ['Physiotherapeuten', 2, '304 Tage', 'blieb eine offene Stelle für Physiotherapeuten 2025 im Schnitt unbesetzt (Quelle: IFK). Umso wichtiger ist, dass jede Bewerbung zu einem Gespräch führt.'],
-      ['Ergotherapeuten', 2, 'Vorlagen für die Ergotherapie', 'Die Stellenanzeige am Ende ist jetzt auf Ergotherapeuten eingestellt.'],
-      ['Logopäden', 2, 'Vorlagen für die Logopädie', 'Die Stellenanzeige am Ende ist jetzt auf Logopäden eingestellt.'],
-      ['Mehrere Berufe', 2, 'Eine Anzeige je Beruf', 'Schreiben Sie für jeden Beruf eine eigene Anzeige. In der Vorlage am Ende können Sie den Beruf umstellen.']
-    ] },
     { p: 1, f: 'Kennen Sie die Gehälter in Ihrer Region?', todo: 'Gehälter für Ihren Beruf und Ihre Region im Entgeltatlas nachsehen.', a: [
       ['Ja, im letzten Jahr nachgesehen', 2, 'Dann nennen Sie es auch', '79,6 Prozent bevorzugen Stellenanzeigen mit einer konkreten Gehaltsangabe (Quelle: softgarden).'],
       ['Ungefähr, aus Gesprächen', 1, 'Zehn Minuten im Entgeltatlas', 'Die Bundesagentur für Arbeit zeigt dort Gehälter nach Beruf und Region, kostenlos. Den Link finden Sie in Phase 1.'],
@@ -27,7 +21,7 @@
     { p: 2, f: 'Steht in Ihrer Stellenanzeige ein Gehalt?', todo: 'Eine Gehaltsspanne in die Anzeige schreiben.', a: [
       ['Ja, eine Spanne', 2, 'Gut so', 'Prüfen Sie einmal im Jahr, ob die Spanne noch zum Markt passt.'],
       ['Nur „nach Vereinbarung“', 1, 'Von und bis genügt', '79,6 Prozent bevorzugen Anzeigen mit konkreter Gehaltsangabe (Quelle: softgarden). Eine ehrliche Spanne lässt Ihnen Raum für Erfahrung und Fortbildungen.'],
-      ['Nein, oder es gibt keine Anzeige', 0, 'Ihre Anzeige ist gleich fertig', 'In Phase 2 füllen Sie sieben Felder aus und kopieren den fertigen Text.']
+      ['Nein, oder es gibt keine Anzeige', 0, 'Ihre Anzeige ist gleich fertig', 'In Phase 2 füllen Sie ein paar Felder aus und kopieren den fertigen Text.']
     ] },
     { p: 2, f: 'Was findet ein Bewerber, der Ihre Praxis googelt?', todo: 'Die eigene Praxis googeln und Fotos vom Team ergänzen.', a: [
       ['Fotos vom Team und aktuelle Infos', 2, '81,5 Prozent schauen nach', 'So viele suchen vor der Bewerbung bei Google nach dem Arbeitgeber (Quelle: softgarden). Bei Ihnen finden sie etwas.'],
@@ -66,8 +60,8 @@
     ] }
   ];
 
-  var stand = 0, wahl = [];
-  var quiz = $('quiz'), tipp = $('qTipp'), kasten = $('qAntworten');
+  var FARBE = ['rot', 'gelb', 'gruen'], STAND = { offen: ['Offen', 'rot'], halb: ['Fast fertig', 'gelb'], steht: ['Steht', 'gruen'] };
+  var wahl = [], aktiv = 0, tab = $('tab');
 
   function el(art, klasse, text) {
     var e = document.createElement(art);
@@ -77,108 +71,102 @@
   }
   function ruhig() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function hin(e, block) { e.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: block || 'start' }); }
+  function knopf(klasse, text, tun) { var b = el('button', klasse, text); b.type = 'button'; b.addEventListener('click', tun); return b; }
 
-  function tippZeigen() {
-    var f = FRAGEN[stand], w = wahl[stand];
-    tipp.textContent = '';
-    tipp.className = 'q-tipp' + (w === undefined ? ' leer' : '');
-    if (w === undefined) {
-      if (stand === 0) {
-        tipp.classList.add('anfang');
-        tipp.appendChild(el('h3', '', 'Das nehmen Sie mit'));
-        var ul = el('ul');
-        ['eine Reihenfolge für Ihre Praxis', 'eine Stellenanzeige zum Kopieren', 'einen Leitfaden für den ersten Anruf', 'einen Rechner für Ihre Kosten je Bewerbung'].forEach(function (t) { ul.appendChild(el('li', '', t)); });
-        tipp.appendChild(ul);
-        tipp.appendChild(el('p', 'klein', 'Etwa drei Minuten, ohne Anmeldung. Ihre Antworten werden nicht gespeichert.'));
-      } else {
-        tipp.appendChild(el('p', '', 'Wählen Sie eine Antwort. Hier steht dann, was Sie daraus machen können.'));
-      }
-      return;
-    }
-    tipp.appendChild(el('h3', '', f.a[w][2]));
-    tipp.appendChild(el('p', '', f.a[w][3]));
-    var weiter = el('button', 'btn-gold', stand === FRAGEN.length - 1 ? 'Ergebnis ansehen' : 'Weiter');
-    weiter.type = 'button'; weiter.id = 'qWeiter';
-    weiter.addEventListener('click', function () {
-      if (stand === FRAGEN.length - 1) return ergebnis();
-      stand++; frageZeigen(true);
-    });
-    tipp.appendChild(weiter);
-  }
+  /* Gesuchter Beruf stellt die Anzeige um. */
+  ['Physiotherapeuten', 'Ergotherapeuten', 'Logopäden'].forEach(function (name, i) {
+    var b = knopf('tag', name, function () { $('bBeruf').selectedIndex = i; anzeige(); beruf(); });
+    $('beruf').appendChild(b);
+  });
+  function beruf() { [].forEach.call($('beruf').children, function (b, i) { b.setAttribute('aria-pressed', String($('bBeruf').selectedIndex === i)); }); }
+  $('bBeruf').addEventListener('change', beruf);
 
-  function frageZeigen(springen) {
-    var f = FRAGEN[stand];
-    $('qPhase').textContent = f.p ? 'Phase ' + f.p + ': ' + PHASEN[f.p] : 'Zum Start';
-    $('qZahl').textContent = (stand + 1) + ' von ' + FRAGEN.length;
-    $('qBalken').style.width = ((stand + 1) / FRAGEN.length * 100) + '%';
-    $('qFrage').textContent = f.f;
-    $('qZurueck').hidden = stand === 0;
-    kasten.textContent = '';
-    f.a.forEach(function (a, i) {
-      var b = el('button', 'q-a', a[0]);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(wahl[stand] === i));
-      b.addEventListener('click', function () {
-        wahl[stand] = i;
-        [].forEach.call(kasten.children, function (k, n) { k.setAttribute('aria-pressed', String(n === i)); });
-        if (stand === 0 && i < 3) { $('bBeruf').selectedIndex = i; anzeige(); }
-        tippZeigen();
-        if (innerWidth < 900) hin(tipp, 'nearest');
+  /* Selbstcheck als Liste: eine Zeile je Frage, die nächste offene klappt von selbst auf. */
+  function zeile(i) {
+    var f = FRAGEN[i], w = wahl[i], z = el('div', 'z' + (i === aktiv ? ' auf' : ''));
+    var kopf = knopf('z-kopf', '', function () { aktiv = aktiv === i ? -1 : i; malen(); tab.children[i].firstChild.focus({ preventScroll: true }); });
+    kopf.setAttribute('aria-expanded', String(i === aktiv));
+    kopf.appendChild(el('span', 'z-frage', f.f));
+    kopf.appendChild(w === undefined ? el('span', 'tag grau', 'Offen') : el('span', 'tag ' + FARBE[f.a[w][1]], f.a[w][0]));
+    z.appendChild(kopf);
+    if (i === aktiv) {
+      var wahlen = el('div', 'z-wahl');
+      wahlen.setAttribute('role', 'group'); wahlen.setAttribute('aria-label', f.f);
+      f.a.forEach(function (a, n) {
+        var b = knopf('z-a', a[0], function () { antworten(i, n); });
+        b.setAttribute('aria-pressed', String(w === n));
+        wahlen.appendChild(b);
       });
-      kasten.appendChild(b);
-    });
-    tippZeigen();
-    if (springen) {
-      $('qFrage').focus({ preventScroll: true });
-      if (quiz.getBoundingClientRect().top < 60) hin(quiz);
+      z.appendChild(wahlen);
+    } else if (w !== undefined) {
+      var t = el('p', 'z-tipp'); t.appendChild(el('b', '', f.a[w][2] + (/[.!?“]$/.test(f.a[w][2]) ? ' ' : ': '))); t.appendChild(document.createTextNode(f.a[w][3]));
+      z.appendChild(t);
     }
+    return z;
   }
-  $('qZurueck').addEventListener('click', function () { if (stand) { stand--; frageZeigen(true); } });
+  function malen() {
+    tab.textContent = '';
+    FRAGEN.forEach(function (f, i) { tab.appendChild(zeile(i)); });
+    var n = wahl.filter(function (w) { return w !== undefined; }).length;
+    $('lCheck').textContent = n + ' von ' + FRAGEN.length;
+    if (n < FRAGEN.length) { $('eStand').textContent = n ? n + ' von ' + FRAGEN.length + ' beantwortet' : 'Selbstcheck offen'; $('eStand').className = 'tag ' + (n ? 'gelb' : 'grau'); }
+    return n;
+  }
+  function antworten(i, n) {
+    wahl[i] = n; aktiv = -1;
+    for (var k = 1; k <= FRAGEN.length; k++) { var x = (i + k) % FRAGEN.length; if (wahl[x] === undefined) { aktiv = x; break; } }
+    if (malen() === FRAGEN.length) return ergebnis();
+    var z = tab.children[aktiv], r;
+    z.firstChild.focus({ preventScroll: true });
+    r = z.getBoundingClientRect();
+    if (r.bottom > innerHeight - 20 || r.top < 80) hin(z, 'center');
+  }
 
   function ergebnis() {
-    var punkte = [0, 0, 0, 0, 0, 0], offen = [[], [], [], [], [], []];
-    FRAGEN.forEach(function (f, i) {
-      if (!f.p) return;
-      var w = f.a[wahl[i]][1];
-      punkte[f.p] += w;
-      if (w < 2) offen[f.p].push(f.todo);
-    });
-    var start = 0, i;
+    var punkte = [0, 0, 0, 0, 0, 0], offen = [[], [], [], [], [], []], start = 0, i;
+    FRAGEN.forEach(function (f, i) { var w = f.a[wahl[i]][1]; punkte[f.p] += w; if (w < 2) offen[f.p].push(f.todo); });
     for (i = 1; i < 6 && !start; i++) if (punkte[i] < 2) start = i;
     for (i = 1; i < 6 && !start; i++) if (punkte[i] < 4) start = i;
-
-    $('ergTitel').textContent = start ? 'Fangen Sie mit ' + ERSTE[start] + ' an.' : 'Bei Ihnen steht alles.';
     var n = offen.reduce(function (s, o) { return s + o.length; }, 0);
+    $('ergTitel').textContent = start ? 'Fangen Sie mit ' + ERSTE[start] + ' an.' : 'Bei Ihnen steht alles.';
     $('ergText').textContent = !start
       ? 'Sie haben in allen fünf Phasen die beste Antwort gewählt. Jetzt lohnt sich Werbung, damit mehr Therapeuten Ihre Praxis kennenlernen.'
-      : (n === 1 ? 'Eine Aufgabe ist noch offen.' : n + ' Aufgaben sind noch offen.') + ' Gehen Sie von oben nach unten vor, denn jede Phase baut auf der davor auf.';
+      : (n === 1 ? 'Eine Aufgabe ist noch offen.' : n + ' Aufgaben sind noch offen.') + ' Sie stehen jetzt unten in der passenden Phase, zum Abhaken.';
     $('ergLos').textContent = start ? 'Zur ersten Aufgabe' : 'Vorlagen ansehen';
     $('ergLos').href = '#phase-' + (start || 1);
-
-    var liste = $('ergListe'); liste.textContent = '';
     for (i = 1; i < 6; i++) {
-      var s = punkte[i] === 4 ? ['steht', 'Steht'] : punkte[i] >= 2 ? ['halb', 'Fast fertig'] : ['offen', 'Offen'];
-      var li = el('li', s[0] + (i === start ? ' erste' : '')), a = el('a');
-      a.href = '#phase-' + i;
-      a.appendChild(el('strong', '', PHASEN[i]));
-      a.appendChild(el('span', '', i === start ? 'Hier anfangen' : s[1]));
-      var balken = el('i'); balken.style.setProperty('--w', punkte[i] / 4 * 100 + '%'); a.appendChild(balken);
-      li.appendChild(a); liste.appendChild(li);
-
-      var ph = $('phase-' + i), todo = ph.querySelector('.todo'), st = ph.querySelector('.ph-stand');
-      st.textContent = s[1]; st.className = 'ph-stand ' + s[0];
+      var ph = $('phase-' + i), todo = ph.querySelector('.todo');
+      ph.dataset.stand = punkte[i] === 4 ? 'steht' : punkte[i] >= 2 ? 'halb' : 'offen';
       todo.textContent = ''; todo.hidden = !offen[i].length;
-      offen[i].forEach(function (t) { todo.appendChild(el('li', '', t)); });
+      offen[i].forEach(function (t) {
+        var li = el('li'), l = el('label'), c = el('input'); c.type = 'checkbox';
+        c.addEventListener('change', staende);
+        l.appendChild(c); l.appendChild(el('span', '', t)); li.appendChild(l); todo.appendChild(li);
+      });
       ph.open = i === (start || 1);
     }
-    $('planTitel').textContent = 'Ihr Fahrplan';
-    $('planSub').textContent = 'In jeder Phase stehen oben Ihre offenen Aufgaben und darunter die passende Vorlage.';
-    quiz.hidden = true; $('ergebnis').hidden = false; $('check').classList.add('hat-ergebnis');
-    $('ergTitel').focus({ preventScroll: true });
-    hin($('check'));
+    $('ergebnis').hidden = false;
+    staende();
+    $('ergebnis').focus({ preventScroll: true });
+    hin($('ergebnis'), 'center');
+  }
+  /* Abgehakte Aufgaben ändern den Stand der Phase und oben den Gesamtstand. */
+  function staende() {
+    var zu = 0, alle = 0;
+    for (var i = 1; i < 6; i++) {
+      var ph = $('phase-' + i), c = [].slice.call(ph.querySelectorAll('.todo input')), f = c.filter(function (x) { return x.checked; }).length;
+      var s = STAND[f === c.length ? 'steht' : f ? 'halb' : ph.dataset.stand], em = ph.querySelector('.ph-stand'), l = document.querySelector('[data-l="' + i + '"]');
+      em.textContent = l.textContent = s[0]; em.className = 'ph-stand tag ' + s[1]; l.className = s[1];
+      zu += f; alle += c.length;
+    }
+    $('eStand').textContent = alle === zu ? 'Alles erledigt' : zu + ' von ' + alle + ' Aufgaben erledigt';
+    $('eStand').className = 'tag ' + (alle === zu ? 'gruen' : 'gelb');
   }
   $('ergNeu').addEventListener('click', function () {
-    stand = 0; wahl = []; $('ergebnis').hidden = true; $('check').classList.remove('hat-ergebnis'); quiz.hidden = false; frageZeigen(true);
+    wahl = []; aktiv = 0; $('ergebnis').hidden = true;
+    document.querySelectorAll('.todo').forEach(function (t) { t.textContent = ''; t.hidden = true; });
+    document.querySelectorAll('.ph-stand, [data-l]').forEach(function (e) { e.textContent = ''; });
+    malen(); hin($('check'));
   });
   $('ergDruck').addEventListener('click', function () { print(); });
 
@@ -245,8 +233,6 @@
     });
   });
 
-  anzeige();
-  quiz.hidden = false;
-  frageZeigen(false);
+  anzeige(); beruf(); malen();
   if (/^#phase-[1-5]$/.test(location.hash)) $(location.hash.slice(1)).open = true;
 })();
