@@ -816,7 +816,7 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
 
 <!-- ════ GRATIS-LEITFADEN ════ -->
 <section class="sec freebie-sec fp" id="freebie" aria-labelledby="freebie-h">
-  <div class="fp-foto"><img src="/img/fahrplan-foto-1920.webp" srcset="/img/fahrplan-foto-1920.webp 1920w, /img/fahrplan-foto-3840.webp 3840w" sizes="(max-width: 999px) 640px, max(100vw, 1200px)" alt="" width="3840" height="2560" loading="lazy" decoding="async"></div>
+  <picture class="fp-foto"><source media="(max-width: 999px)" srcset="/img/fahrplan-foto-handy.webp"><img src="/img/fahrplan-foto-1920.webp" srcset="/img/fahrplan-foto-1920.webp 1920w, /img/fahrplan-foto-3840.webp 3840w" sizes="max(100vw, 1290px)" alt="" width="3840" height="2560" loading="lazy" decoding="async"></picture>
   <div class="wrap fp-r">
     <div class="fp-karte r">
     <h2 class="title" id="freebie-h">Ihr Recruiting-Fahrplan für 2026</h2>
@@ -825,8 +825,8 @@ body .bwm .sh{ text-align:left !important; margin:0 0 34px !important; max-width
       <button type="button" class="btn btn-p fp-btn fp-auf" id="fpAuf" aria-haspopup="dialog" data-clarity-event="fahrplan-anfordern">Fahrplan anfordern</button>
       <p class="fp-klein">Kostenlos per E-Mail.</p>
     </div>
-    <div class="fp-box"><img src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit Thera-Logo und einem Foto von Marc Richter" width="1187" height="1266" loading="lazy" decoding="async"></div>
     </div>
+    <div class="fp-box"><img src="/img/fahrplan-box.webp" alt="Verpackung des Recruiting-Fahrplans mit Thera-Logo und einem Foto von Marc Richter" width="1187" height="1266" loading="lazy" decoding="async"></div>
         <dialog class="fp-dialog" id="fpDialog" aria-labelledby="fpTitel">
       <button type="button" class="fp-zu" id="fpZu" aria-label="Fenster schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <h3 id="fpTitel">Recruiting-Fahrplan per <span style="white-space:nowrap">E-Mail</span></h3>
