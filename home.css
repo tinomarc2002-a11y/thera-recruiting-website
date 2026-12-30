@@ -73,7 +73,7 @@
     .hbg span { display:block; width:24px; height:2px; background:var(--text); border-radius:2px; transition:.3s; }
     #nav:not(.sc) .hbg span { background: #fff; }
     /* Mobile menu */
-    .mob { position:fixed; inset:0; background:rgba(255,255,255,.97); z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; opacity:0; pointer-events:none; visibility:hidden; transition:opacity .3s, visibility .3s; }
+    .mob { position:fixed; inset:0; background:rgba(255,255,255,.97); z-index:8600; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; opacity:0; pointer-events:none; visibility:hidden; transition:opacity .3s, visibility .3s; }
     .mob.open { opacity:1; pointer-events:all; visibility:visible; backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
     .mob a { font-size:26px; font-weight:700; color:var(--muted); transition:color .22s; }
     .mob a:hover { color:var(--navy); }
