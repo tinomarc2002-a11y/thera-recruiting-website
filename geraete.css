@@ -1,0 +1,24 @@
+/* Laptop und Handy bei „Nach der Bewerbung“. Beide Geräte sind 3D-Bilder, geraete.js legt die Clips genau auf die Bildschirme. */
+.ger { position: relative; margin: 0; }
+.ger-b { position: relative; display: block; }
+.ger-l, .ger-h { position: absolute; display: block; }
+.ger-l { inset: 0 auto auto 0; width: 100%; aspect-ratio: 1680 / 1190; }
+.ger-h { aspect-ratio: 500 / 950; filter: drop-shadow(0 34px 34px rgba(10, 37, 64, .32)) drop-shadow(0 8px 12px rgba(10, 37, 64, .2)); }
+.ger-b img { display: block; width: 100%; height: 100%; }
+html body .ger-b video { position: absolute; left: 0; top: 0; max-width: none; margin: 0; transform-origin: 0 0; opacity: 0; background: none; box-shadow: none; }
+html body .ger-b video.da { opacity: 1; }
+html body .ger-l video { width: 1440px !important; height: 900px !important; border-radius: 17px !important; }
+html body .ger-h video { width: 640px !important; height: 1280px !important; border-radius: 86px !important; }
+.ger figcaption { position: relative; margin-top: 16px; font-size: .86rem; color: #525c6e; text-align: center; }
+
+.ger-b { width: 150%; margin-left: -9%; aspect-ratio: 1680 / 1745; }
+.ger-h { left: 7.5%; top: 37%; width: 34.5%; }
+.ger-solo .ger-h { display: none; } .ger-solo .ger-b { aspect-ratio: 1680 / 1190; }
+@media (min-width: 600px) and (max-width: 860px) { .ger-b { width: 100%; margin-left: 0; aspect-ratio: 1680 / 1400; } .ger-h { left: 0; top: 34%; width: 28%; } }
+@media (min-width: 861px) {
+  html body .bwm:has(.ger) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 3vw, 52px); }
+  .ger-b { width: 113%; margin-left: 0; aspect-ratio: 1680 / 1330; }
+  .ger-h { left: -1.5%; top: 34%; width: 25.5%; }
+  .ger-solo .ger-b { margin-left: -4%; }
+  .ger figcaption { padding-left: 6%; }
+}
