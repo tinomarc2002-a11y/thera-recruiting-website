@@ -96,6 +96,7 @@ body.tr-home .zr-k h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; fon
 body.tr-home .zr-k p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--p-text); text-wrap: pretty; }
 body.tr-home .zr-g { background: var(--p-navy); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 body.tr-home .zr-g h3 { color: #fff; font-size: 28px; letter-spacing: -.02em; } body.tr-home .zr-g p { color: #d3deea; }
+html body.tr-home .zr-g .zg-siegel { display: block !important; width: 150px !important; height: auto; margin: 0 !important; }
 body.tr-home .zr-n { background: #cfe8f3; }
 html body.tr-home .zr-n .zg-ic { background: #fff !important; }
 @media (min-width: 560px) and (max-width: 999px) { body.tr-home .zr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.tr-home .zr-g, body.tr-home .zr-n { grid-column: 1 / -1; } }
@@ -112,8 +113,8 @@ html body.tr-home .zr-n .zg-ic { background: #fff !important; }
   body.tr-home .zr-g h3 { font-size: 34px; } body.tr-home .zr-g p { font-size: 18px; max-width: 30rem; }
 }
 
-/* Bewerbergarantie: Marc steht mit Foto dafür ein */
-@media (min-width: 1000px) { body.tr-home .zr-g { justify-content: center; } html body.tr-home .zr-g h3 { font-size: 46px; line-height: 1.1; margin-bottom: 18px; } body.tr-home .zr-g p { font-size: 21px; } }
+/* Bewerbergarantie: Siegel am PC groesser (Marcs Wunsch 30.12.) */
+@media (min-width: 1000px) { html body.tr-home .zr-g .zg-siegel { width: 190px !important; } }
 
 @media (max-width: 359px) { body.tr-home .zr-l { grid-template-columns: minmax(0, 1fr); } }
 
