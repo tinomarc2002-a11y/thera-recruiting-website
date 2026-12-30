@@ -192,24 +192,25 @@ body.tr-home .fp-form[hidden], body.tr-home .fp-danke[hidden], body.tr-home .fp-
   body.tr-home .fp-box img { width: 100%; max-width: 680px; }
 }
 
-/* Ein festes Foto ueber die ganze Breite: Text auf der Karte links, Box frei rechts daneben */
-html body.tr-home .sec.freebie-sec.fp { position: relative; padding: 210px 0 56px !important; }
-body.tr-home .fp-foto { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 330px; overflow: hidden; }
-body.tr-home .fp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 0; }
+/* Strasse mit der "Haltungsstelle" hell und weich im Hintergrund, die Box gross davor (Marcs Wunsch 30.12.) */
+html body.tr-home .sec.freebie-sec.fp { position: relative; overflow: hidden; padding: 200px 0 56px !important; }
+body.tr-home .fp-foto { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 500px; overflow: hidden; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+body.tr-home .fp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+body.tr-home .fp-foto::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .2); }
 html body.tr-home .fp .fp-r { position: relative; z-index: 1; gap: 0; }
 body.tr-home .fp-karte { order: 2; padding: 26px 22px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(7, 26, 48, .2); }
 html body.tr-home .fp #freebie-h { margin: 0 0 14px !important; }
 html body.tr-home .fp .fp-box { order: 1; z-index: 1; margin: 0 0 -20px; }
-body.tr-home .fp-box img { width: min(66%, 270px); }
+body.tr-home .fp-box img { width: min(92%, 380px); }
 @media (min-width: 1000px) {
-  /* --fw/--fh: Groesse des Fotos, --bw: Breite der Box. Die Box steht damit bei jeder Breite auf der Liege. */
-  html body.tr-home .sec.freebie-sec.fp { --h: clamp(780px, 50vw, 1280px); --fw: max(100vw, calc(var(--h) * 1.5)); --fh: calc(var(--fw) / 1.5); --bw: clamp(370px, 33vw, 720px); display: grid; align-items: center; height: var(--h); padding: 0 !important; }
-  body.tr-home .fp-foto { height: 100%; }
-  body.tr-home .fp-foto img { object-position: 0 20%; }
+  html body.tr-home .sec.freebie-sec.fp { --h: clamp(760px, 50vw, 1180px); --bw: clamp(560px, 49vw, 1120px); display: grid; align-items: center; height: var(--h); padding: 0 !important; }
+  body.tr-home .fp-foto { height: 100%; -webkit-mask: none; mask: none; }
+  body.tr-home .fp-foto img { object-position: 50% 45%; }
+  body.tr-home .fp-foto::after { background: rgba(255, 255, 255, .26); }
   html body.tr-home .fp .fp-r { position: static; display: block; box-sizing: border-box; width: 100%; min-height: 0; }
   body.tr-home .fp-karte { position: relative; z-index: 2; width: 440px; box-sizing: border-box; padding: 40px 38px 34px; border-radius: 24px; }
   html body.tr-home .fp #freebie-h { font-size: 36px !important; line-height: 1.15 !important; }
-  html body.tr-home .fp .fp-box { position: absolute; right: -1vw; top: calc(var(--fh) * .775 - (var(--fh) - var(--h)) * .2 - var(--bw) * .91); width: var(--bw); margin: 0; }
+  html body.tr-home .fp .fp-box { position: absolute; right: -2vw; top: calc(50% - var(--bw) * .5); width: var(--bw); margin: 0; }
   body.tr-home .fp-box img { width: 100%; max-width: none; }
 }
 @media (min-width: 1000px) and (max-width: 1239px) { body.tr-home .fp-karte { width: 380px; padding: 32px 28px 28px; } html body.tr-home .fp #freebie-h { font-size: 30px !important; } html body.tr-home .fp .fp-auf { width: 100% !important; min-width: 0 !important; padding: 0 !important; } }
