@@ -74,25 +74,6 @@ html body.tr-home .tp .wie-schritt .wie-n { background: #fff !important; color: 
   html body.tr-home .tp .wie-schritt .wie-n { margin: 10px 0 34px 12px !important; }
 }
 
-/* ---------- 3 Zahlen: nur Schrift, eine große und zwei kleinere ---------- */
-body.tr-home .bz { color: #fff; }
-html body.tr-home .bz .title { color: #fff !important; text-align: left !important; margin: 0 !important; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
-body.tr-home .bz-l { display: grid; margin: 36px 0 0; }
-body.tr-home .bz-l > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, .22); }
-body.tr-home .bz-l > .bz-g { border: 0; padding-top: 0; }
-body.tr-home .bz-l dd { margin: 0; font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: 0; white-space: nowrap; font-variant-numeric: lining-nums; }
-body.tr-home .bz-l small { font-size: .42em; font-weight: 500; letter-spacing: -.01em; margin-left: .1em; }
-body.tr-home .bz-l dt { margin-top: 12px; font-size: 17px; line-height: 1.4; color: #c9d6e4; }
-body.tr-home .bz-g dd { font-size: 128px; line-height: .86; color: #f5aa1c; }
-@media (min-width: 900px) {
-  html body.tr-home .bz .title { font-size: 44px; }
-  body.tr-home .bz-l { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 80px; margin-top: 64px; }
-  body.tr-home .bz-l > .bz-g { grid-row: 1 / 3; justify-content: flex-end; padding: 0; }
-  body.tr-home .bz-g dd { font-size: clamp(200px, 21vw, 300px); margin-left: -.04em; }
-  body.tr-home .bz-g dt { font-size: 20px; margin-top: 28px; }
-  body.tr-home .bz-l > div:not(.bz-g) { padding: 32px 0; } body.tr-home .bz-l > div:not(.bz-g) dd { font-size: 76px; }
-}
-
 /* ---------- 4 Schritte laufen mit dem Clip ---------- */
 body.tr-home .sp { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 6px; }
 body.tr-home .sp-b { position: relative; display: block; width: 100%; padding: 16px 18px; border: 0; border-radius: 12px; overflow: hidden; background: none; font: inherit; text-align: left; cursor: pointer; transition: background-color .3s; }
@@ -132,17 +113,7 @@ html body.tr-home .zr-n .zg-ic { background: #fff !important; }
 }
 
 /* Bewerbergarantie: Marc steht mit Foto dafür ein */
-body.tr-home .zr-g { position: relative; overflow: hidden; background: #171410; justify-content: flex-end; min-height: 580px; }
-body.tr-home .zr-foto { position: absolute; top: 0; right: 0; width: 100%; height: 70%; object-fit: cover; object-position: 50% 8%; -webkit-mask: linear-gradient(#000 60%, transparent 96%); mask: linear-gradient(#000 60%, transparent 96%); }
-body.tr-home .zr-g > div { position: relative; }
-body.tr-home .zr-g p { color: #ded8ce; }
-body.tr-home .zr-wer { display: block; margin-top: 18px; font-size: 15px; line-height: 1.4; color: #b9b1a4; }
-body.tr-home .zr-wer b { display: block; font-weight: 650; color: #fff; }
-@media (min-width: 560px) {
-  body.tr-home .zr-g { min-height: 440px; }
-  body.tr-home .zr-foto { width: 58%; height: 100%; object-position: 50% 0; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
-  body.tr-home .zr-g > div { max-width: 52%; }
-}
+@media (min-width: 1000px) { body.tr-home .zr-g { justify-content: center; } html body.tr-home .zr-g h3 { font-size: 46px; line-height: 1.1; margin-bottom: 18px; } body.tr-home .zr-g p { font-size: 21px; } }
 
 @media (max-width: 359px) { body.tr-home .zr-l { grid-template-columns: minmax(0, 1fr); } }
 
