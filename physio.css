@@ -1,0 +1,147 @@
+/* ============================================================
+   physio.css: vier Elemente aus der Physiotherapie, weniger Text
+   ------------------------------------------------------------
+   1  Körperkarte   Befund mit vier Schmerzpunkten zum Antippen
+   2  Tape          verbindet die vier Schritte der Methode
+   3  Winkelmesser  zeigt die Wochen bis zur Besetzung
+   4  Clip-Schritte laufen mit der Handy-Aufnahme mit
+   dazu das Raster der Zusagen. Verhalten steht in physio.js.
+   Es gelten weiter die Regeln aus ruhe.css.
+   ============================================================ */
+body.tr-home { --p-navy: #0d2b4e; --p-himmel: #e3effa; --p-tape: #1fa3c8; --p-text: #4b566a; }
+
+/* ---------- 1 Körperkarte ---------- */
+body.tr-home .kk { display: grid; gap: 28px; margin-top: 32px; }
+body.tr-home .kk-fig { position: relative; width: 180px; aspect-ratio: 240 / 460; margin: 0 auto; }
+body.tr-home .kk-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+body.tr-home .kk-p { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+body.tr-home .kk-p i { position: relative; width: 18px; height: 18px; border-radius: 50%; background: #f5aa1c; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #f5aa1c; transition: transform .25s, background-color .25s, box-shadow .25s; }
+body.tr-home .kk-p.an i { transform: scale(1.35); background: var(--p-navy); box-shadow: 0 0 0 1.5px var(--p-navy); }
+body.tr-home .kk-p.an i::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--p-navy); animation: kk-welle 2s ease-out infinite; }
+@keyframes kk-welle { from { transform: scale(1); opacity: .7; } to { transform: scale(2.7); opacity: 0; } }
+body.tr-home .kk-l { list-style: none; margin: 0; padding: 0; }
+body.tr-home .kk-i + .kk-i { border-top: 1px solid #dfe5ec; }
+body.tr-home .kk-i h3 { margin: 0; font: inherit; }
+body.tr-home .kk-b { display: grid; grid-template-columns: 78px minmax(0, 1fr) 18px; gap: 14px; align-items: center; width: 100%; min-height: 60px; padding: 14px 0; border: 0; background: none; font: inherit; text-align: left; color: var(--d-ink); cursor: pointer; }
+body.tr-home .kk-b::after { content: ""; width: 9px; height: 9px; margin: -4px auto 0; border: solid var(--p-navy); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s; }
+body.tr-home .kk-i.an .kk-b::after { transform: rotate(225deg); margin-top: 5px; }
+body.tr-home .kk-o { font-size: 14px; color: #5b6679; }
+body.tr-home .kk-t { font-size: 18px; line-height: 1.3; font-weight: 650; text-wrap: balance; }
+body.tr-home .kk-i.an .kk-o { color: #0b64a4; font-weight: 650; }
+body.tr-home .kk-x p { margin: 0; padding: 0 32px 20px 92px; font-size: 16px; line-height: 1.55; color: var(--p-text); }
+body.tr-home .kk-q { font-size: 14px; }
+.js body.tr-home .kk-x { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.js body.tr-home .kk-x > p { overflow: hidden; min-height: 0; padding-bottom: 0; }
+.js body.tr-home .kk-i.an .kk-x { grid-template-rows: 1fr; visibility: visible; }
+.js body.tr-home .kk-i.an .kk-x > p { padding-bottom: 20px; }
+@media (max-width: 599px) {
+  body.tr-home .kk-b { grid-template-columns: minmax(0, 1fr) 18px; row-gap: 2px; }
+  body.tr-home .kk-o { grid-column: 1; grid-row: 1; } body.tr-home .kk-t { grid-column: 1; grid-row: 2; }
+  body.tr-home .kk-b::after { grid-column: 2; grid-row: 1 / span 2; }
+  body.tr-home .kk-x p { padding-left: 0; }
+}
+@media (min-width: 800px) {
+  body.tr-home .kk { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; margin-top: 64px; }
+  body.tr-home .kk-fig { width: min(100%, 270px); }
+  body.tr-home .kk-l { min-height: 400px; align-content: center; display: grid; }
+  body.tr-home .kk-t { font-size: 20px; }
+}
+
+html body.tr-home .prob-sec .preis-hinweis { margin: 48px 0 0 !important; }
+@media (min-width: 900px) { html body.tr-home .prob-sec .preis-hinweis { margin-top: 72px !important; } }
+
+/* ---------- 2 Tape ---------- */
+body.tr-home .tp { position: relative; --t: 100%; }
+body.tr-home .tp-band {
+  position: absolute; z-index: 0; background-color: var(--p-tape); border-radius: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12' fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='1.6'%3E%3Cpath d='M0 3c6 0 6 5 12 5s6-5 12-5'/%3E%3C/svg%3E");
+}
+html body.tr-home .tp .wie-schritt:nth-child(n) { position: relative; z-index: 1; }
+html body.tr-home .tp .wie-schritt .wie-n { background: #fff !important; color: var(--p-navy) !important; width: 40px !important; height: 40px !important; }
+@media (max-width: 899px) {
+  body.tr-home .tp-band { left: 0; top: 0; bottom: 0; width: 56px; clip-path: inset(0 0 calc(100% - var(--t)) 0 round 14px); }
+  html body.tr-home .tp { padding: 24px 0 !important; gap: 40px !important; }
+  html body.tr-home .tp .wie-schritt:nth-child(n) { grid-template-columns: 56px minmax(0, 1fr) !important; column-gap: 20px !important; }
+  html body.tr-home .tp .wie-schritt .wie-n { justify-self: center; }
+  html body.tr-home .tp .wie-schritt h3 { margin-top: 6px !important; }
+}
+@media (min-width: 900px) {
+  html body.tr-home .tp { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 36px !important; }
+  body.tr-home .tp-band { left: 0; right: 0; top: 112px; height: 60px; clip-path: inset(0 calc(100% - var(--t)) 0 0 round 14px); }
+  html body.tr-home .tp .wie-schritt .wie-ill { display: block !important; order: -1; height: 96px; margin: 0 0 16px !important; padding: 0 !important; width: auto !important; background: none !important; }
+  html body.tr-home .tp .wie-schritt .wie-ill svg { display: block; width: 92px !important; height: 92px !important; margin: 0 0 0 -14px !important; max-width: none; }
+  html body.tr-home .tp .wie-schritt:nth-child(n) { display: flex !important; flex-direction: column; align-items: flex-start; }
+  html body.tr-home .tp .wie-schritt .wie-n { margin: 10px 0 34px 12px !important; }
+}
+
+/* ---------- 3 Winkelmesser ---------- */
+body.tr-home .wm { display: grid; gap: 40px; color: #fff; }
+html body.tr-home .wm .title { color: #fff !important; text-align: left !important; margin: 0 !important; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+body.tr-home .wm-z { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; }
+body.tr-home .wm-z div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+body.tr-home .wm-z dd { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+body.tr-home .wm-z dt { margin-top: 6px; font-size: 16px; line-height: 1.4; color: #c9d6e4; }
+body.tr-home .wm-svg { display: block; width: 100%; height: auto; }
+body.tr-home .wm-svg text { font-family: inherit; }
+body.tr-home .wm-arm { transform-origin: 320px 318px; transition: transform 1.8s cubic-bezier(.3, .8, .3, 1); }
+body.tr-home .wm.warte .wm-arm { transform: rotate(-90deg); }
+body.tr-home .wm-leg { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+body.tr-home .wm-leg li { padding: 12px 0 0; border-top: 4px solid #f5aa1c; font-size: 15px; line-height: 1.4; color: #c9d6e4; }
+body.tr-home .wm-leg li.b { border-color: #3fa9dc; }
+body.tr-home .wm-leg b { display: block; margin-bottom: 2px; font-size: 20px; color: #fff; }
+@media (min-width: 900px) {
+  body.tr-home .wm { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 80px; align-items: center; }
+  html body.tr-home .wm .title { font-size: 44px; }
+  body.tr-home .wm-z { margin-top: 48px; } body.tr-home .wm-z dd { font-size: 64px; }
+  body.tr-home .wm-r { max-width: 620px; justify-self: end; width: 100%; }
+}
+
+/* ---------- 4 Schritte laufen mit dem Clip ---------- */
+body.tr-home .sp { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 6px; }
+body.tr-home .sp-b { position: relative; display: block; width: 100%; padding: 16px 18px; border: 0; border-radius: 12px; overflow: hidden; background: none; font: inherit; text-align: left; cursor: pointer; transition: background-color .3s; }
+body.tr-home .sp-b b { display: block; font-size: 18px; font-weight: 650; color: var(--d-ink); }
+body.tr-home .sp-b span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.5; color: var(--p-text); }
+body.tr-home .sp-b i { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #0f7bc8; transform: scaleX(var(--f, 0)); transform-origin: left; }
+body.tr-home .sp-b.an { background: var(--p-himmel); }
+body.tr-home .sp-fuss { margin: 0 0 24px; padding: 0 18px; font-size: 16px; line-height: 1.5; color: var(--p-text); }
+html body.tr-home .bwm-text > .btn { margin-left: 18px !important; }
+@media (max-width: 860px) {
+  body.tr-home .sp { margin-inline: -4px; }
+  body.tr-home .sp-b { padding-inline: 14px; } body.tr-home .sp-fuss { padding: 0 10px; } html body.tr-home .bwm-text > .btn { margin-left: 10px !important; }
+}
+
+/* ---------- Zusagen als Raster ---------- */
+body.tr-home .zr-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+body.tr-home .zr-k { padding: 24px; border-radius: 14px; background: #fff; }
+body.tr-home .zr-k .zg-ic { display: block; width: 52px; height: 52px; padding: 7px; box-sizing: border-box; margin: 0 0 18px; border-radius: 50%; background: var(--p-himmel) !important; }
+body.tr-home .zr-k h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; font-weight: 650; color: var(--d-ink); }
+body.tr-home .zr-k p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--p-text); text-wrap: pretty; }
+body.tr-home .zr-g { background: var(--p-navy); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+body.tr-home .zr-g h3 { color: #fff; font-size: 28px; letter-spacing: -.02em; } body.tr-home .zr-g p { color: #d3deea; }
+html body.tr-home .zr-g .zg-siegel { display: block !important; width: 150px !important; height: auto; margin: 0 !important; }
+body.tr-home .zr-n { background: #cfe8f3; }
+html body.tr-home .zr-n .zg-ic { background: #fff !important; }
+@media (min-width: 560px) and (max-width: 999px) { body.tr-home .zr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.tr-home .zr-g, body.tr-home .zr-n { grid-column: 1 / -1; } }
+@media (max-width: 559px) {
+  body.tr-home .zr-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.tr-home .zr-g, body.tr-home .zr-n, body.tr-home .zr-u, body.tr-home .zr-b { grid-column: 1 / -1; }
+  body.tr-home .zr-f, body.tr-home .zr-h { padding: 20px 16px; } body.tr-home .zr-f h3, body.tr-home .zr-h h3 { font-size: 17px; }
+}
+@media (min-width: 1000px) {
+  body.tr-home .zr-l { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  body.tr-home .zr-k { padding: 30px; }
+  body.tr-home .zr-g { grid-area: 1 / 1 / 3 / 3; padding: 40px; } body.tr-home .zr-n { grid-area: 1 / 3 / 2 / 5; }
+  body.tr-home .zr-u, body.tr-home .zr-b { grid-column: span 2; }
+  body.tr-home .zr-g h3 { font-size: 34px; } body.tr-home .zr-g p { font-size: 18px; max-width: 30rem; }
+  html body.tr-home .zr-g .zg-siegel { width: 190px !important; }
+}
+
+/* ---------- Über uns: Rest auf Wunsch ---------- */
+body.tr-home .mehr { margin: 0 0 18px; text-align: left; }
+body.tr-home .mehr summary { display: inline-block; padding: 10px 0; font-size: 16px; font-weight: 650; color: #0b64a4; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; list-style: none; }
+body.tr-home .mehr summary::-webkit-details-marker { display: none; }
+body.tr-home .mehr[open] summary { margin-bottom: 6px; }
+
+body.tr-home :is(.kk-b, .kk-p, .sp-b, .mehr summary):focus-visible { outline: 3px solid #f5aa1c; outline-offset: 2px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { body.tr-home .kk-p.an i::after { animation: none; opacity: 0; } }
+body.tr-home .kk-i { scroll-margin: 90px 0 90px; }

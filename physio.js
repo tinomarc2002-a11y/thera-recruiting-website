@@ -1,0 +1,86 @@
+/* physio.js: Körperkarte, Tape, Winkelmesser und Clip-Schritte der Startseite.
+   Gestaltung in physio.css. Ohne JavaScript bleiben alle Texte sichtbar. */
+(function () {
+  var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alle = function (s, w) { return [].slice.call((w || document).querySelectorAll(s)); };
+
+  /* 1 Körperkarte: Punkt und Zeile gehören zusammen, eine ist offen */
+  var karte = document.querySelector('.kk');
+  if (karte) {
+    var waehle = function (k) {
+      alle('.kk-i', karte).forEach(function (li) {
+        var an = li.dataset.kk === k;
+        li.classList.toggle('an', an);
+        li.querySelector('.kk-b').setAttribute('aria-expanded', an);
+      });
+      alle('.kk-p', karte).forEach(function (p) { p.classList.toggle('an', p.dataset.kk === k); });
+    };
+    alle('.kk-p', karte).forEach(function (p) { p.addEventListener('click', function () {
+      waehle(p.dataset.kk);
+      /* auf dem Handy liegt die Zeile unter der Figur: nach dem Aufklappen ins Bild holen */
+      setTimeout(function () { karte.querySelector('.kk-i.an').scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); }, 320);
+    }); });
+    alle('.kk-b', karte).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var li = b.closest('.kk-i');
+        waehle(li.classList.contains('an') ? '' : li.dataset.kk);
+      });
+    });
+    waehle('schulter');
+  }
+
+  /* 2 Tape klebt sich beim Scrollen auf und bleibt dann kleben */
+  var tape = document.querySelector('.tp');
+  if (tape && !ruhig) {
+    var weit = 0, geplant = false;
+    var kleben = function () {
+      geplant = false;
+      var r = tape.getBoundingClientRect(), h = innerHeight;
+      var quer = innerWidth >= 900;
+      var t = quer ? (h * .85 - r.top) / (h * .5) : (h * .7 - r.top) / r.height;
+      weit = Math.max(weit, Math.min(1, t));
+      tape.style.setProperty('--t', (weit * 100).toFixed(1) + '%');
+      if (weit >= 1) removeEventListener('scroll', plan);
+    };
+    var plan = function () { if (!geplant) { geplant = true; requestAnimationFrame(kleben); } };
+    addEventListener('scroll', plan, { passive: true });
+    kleben();
+  }
+
+  /* 3 Winkelmesser: Schenkel schwenkt einmal bis Woche 4 */
+  var wm = document.querySelector('.wm');
+  if (wm && !ruhig && 'IntersectionObserver' in window) {
+    wm.classList.add('warte');
+    var io = new IntersectionObserver(function (e) {
+      if (e[e.length - 1].isIntersecting) { wm.classList.remove('warte'); io.disconnect(); }
+    }, { threshold: .6 });
+    io.observe(wm.querySelector('.wm-svg'));
+  }
+
+  /* 4 Schritte folgen dem Clip, ein Klick springt an die Stelle */
+  var clip = document.querySelector('.bwm-tel video'), sp = alle('.sp-b');
+  if (clip && sp.length) {
+    var zeige = function () {
+      var t = clip.currentTime;
+      sp.forEach(function (b) {
+        var v = +b.dataset.von, z = +b.dataset.bis, an = t >= v && t < z;
+        b.classList.toggle('an', an);
+        b.style.setProperty('--f', an ? ((t - v) / (z - v)).toFixed(3) : 0);
+      });
+    };
+    clip.addEventListener('timeupdate', zeige);
+    clip.addEventListener('seeked', zeige);
+    sp.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (innerWidth <= 860) clip.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' });
+        if (!clip.src) clip.src = clip.getAttribute('data-v');
+        var los = function () {
+          clip.currentTime = +b.dataset.von + .05;
+          var p = clip.play(); if (p && p.catch) p.catch(function () {});
+        };
+        if (clip.readyState) los(); else { clip.addEventListener('loadedmetadata', los, { once: true }); clip.load(); }
+      });
+    });
+    zeige();
+  }
+})();
