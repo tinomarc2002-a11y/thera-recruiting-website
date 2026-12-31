@@ -5,164 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0d2b4e" />
 <title>Recruiting-Check: Anmeldung zum Erstgespräch | Thera Recruiting</title>
-<meta name="description" content="In acht kurzen Fragen klären wir, ob sich eine Recruiting-Kampagne für Ihre Praxis rechnet. Kostenlos und unverbindlich." />
+<meta name="description" content="In neun kurzen Fragen klären wir, ob sich eine Recruiting-Kampagne für Ihre Praxis rechnet. Kostenlos und unverbindlich." />
 <meta name="robots" content="noindex, follow" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230d2b4e'/%3E%3Cg transform='translate(-14,10)'%3E%3Cg fill='%23f5aa1c'%3E%3Ccircle cx='30' cy='40' r='2.4'/%3E%3Ccircle cx='40' cy='28' r='2.8'/%3E%3Ccircle cx='54' cy='18' r='3.1'/%3E%3Ccircle cx='70' cy='13' r='3.4'/%3E%3Ccircle cx='87' cy='13' r='3.4'/%3E%3Ccircle cx='103' cy='18' r='3.1'/%3E%3Ccircle cx='117' cy='28' r='2.8'/%3E%3C/g%3E%3Ccircle cx='44' cy='58' r='13' fill='%23f5aa1c'/%3E%3Cpath d='M28 96 C 34 54, 78 50, 132 78 C 110 64, 70 70, 50 100 C 38 102, 26 100, 28 96 Z' fill='%230d6d8a'/%3E%3Cpath d='M38 98 C 44 62, 78 60, 122 86 C 104 72, 72 78, 58 100 C 48 102, 36 100, 38 98 Z' fill='%23168cb0'/%3E%3Cpath d='M14 106 C 42 90, 86 90, 130 104 L 142 108 C 104 100, 70 100, 26 110 Z' fill='%23f5aa1c'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#0d2b4e; --navy2:#163d6b;
-  --teal:#0f7bc8; --teal2:#0762b0; --hell:#5fcde3;
-  --gold:#e8860f; --gold2:#f5aa1c;
-  --bg:#f4f8fc; --card:#fff;
-  --text:#0d1f3c; --muted:#4e5a70;
-  --line:rgba(13,43,78,.12);
-  --spring:cubic-bezier(.34,1.42,.64,1); --ease:cubic-bezier(.25,.46,.45,.94);
-}
-html{background:var(--bg);color-scheme:light}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;pointer-events:none}
-body::before{width:420px;height:420px;background:rgba(15,123,200,.12);top:-170px;left:-140px}
-body::after{width:340px;height:340px;background:rgba(232,134,15,.09);bottom:-150px;right:-130px}
-
-.prog{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(13,43,78,.10);z-index:50}
-.prog i{position:relative;display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--hell));border-radius:0 4px 4px 0;transition:width .55s var(--spring)}
-.prog i::after{content:'';position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px rgba(245,170,28,.28)}
-
-.kopf{padding:22px 20px 2px;text-align:center}
-.kopf svg{height:36px;width:auto}
-.buehne{max-width:620px;margin:0 auto;padding:14px 20px 64px}
-.schritt{animation:auf .38s var(--spring) both}
-@keyframes auf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-.zaehler{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);text-align:center;margin-bottom:9px}
-.intro{font-size:15.5px;color:var(--muted);text-align:center;margin:0 auto 18px;max-width:48ch}
-.frage{font-size:clamp(22px,5vw,31px);font-weight:850;letter-spacing:-.03em;line-height:1.18;text-align:center;margin-bottom:20px;text-wrap:balance}
-
-/* Antwortkarten: Illustration oben, Beschriftungsbalken unten */
-.opts{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-.opts[data-n="2"]{grid-template-columns:repeat(2,1fr)}
-.opts[data-n="3"]{grid-template-columns:repeat(3,1fr)}
-@media(max-width:519px){.opts[data-n="3"]{grid-template-columns:repeat(2,1fr)}
-  .karten{grid-template-columns:repeat(2,1fr);gap:8px}
-  .karte{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 11px}
-  .karte b{font-size:19px}
-  .karte p{font-size:13.5px;line-height:1.35}
-  .nachsatz{margin-bottom:13px}
-}
-.opt{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;
-  font-family:inherit;border:none;border-radius:14px;cursor:pointer;background:#e4f1fa;
-  box-shadow:0 3px 14px rgba(13,43,78,.10);
-  transition:transform .2s var(--spring),box-shadow .22s;
-  animation:reinRutschen .4s var(--spring) both}
-@keyframes reinRutschen{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-.opt:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(13,43,78,.16)}
-.opt:active{transform:translateY(-1px) scale(.99)}
-.opt:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-
-.opt-i{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 10px 14px;min-height:104px}
-.opt-i svg{width:66px;height:66px;transition:transform .28s var(--spring)}
-.opt:hover .opt-i svg{transform:scale(1.09) rotate(-3deg)}
-
-.opt-t{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:12px 10px;
-  background:var(--teal);color:#fff;font-size:15px;font-weight:750;letter-spacing:-.012em;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;
-  transition:background .18s}
-.opt:hover .opt-t{background:var(--teal2)}
-
-.opt.gewaehlt{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 4px rgba(245,170,28,.34),0 12px 28px rgba(13,43,78,.16)}
-.opt.gewaehlt .opt-t{background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.opt.gewaehlt .opt-i{background:rgba(245,170,28,.10)}
-
-@media(min-width:620px){
-  .opts[data-n="4"]{grid-template-columns:repeat(4,1fr)}
-  .opt-i svg{width:72px;height:72px}
-}
-
-/* Hinweiskarten */
-.karten{display:grid;gap:9px;margin-bottom:18px}
-.karte{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;
-  box-shadow:0 2px 10px rgba(13,43,78,.05);animation:reinRutschen .45s var(--spring) both}
-.karte b{font-size:22px;line-height:1;flex:0 0 auto}
-.karte p{font-size:15px;font-weight:650}
-.nachsatz{font-size:clamp(18px,3.7vw,22px);font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:16px;text-wrap:balance}
-
-.warum{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
-.warum summary{font-size:14px;font-weight:750;color:var(--teal);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
-.warum summary::-webkit-details-marker{display:none}
-.warum summary::before{content:'?';flex:0 0 19px;height:19px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.warum[open] summary::before{background:var(--gold)}
-.warum p{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.55}
-.warum strong{color:var(--text);font-weight:750}
-
-.zurueck{display:block;margin:16px auto 0;background:none;border:none;font-family:inherit;font-size:14px;font-weight:650;color:var(--muted);cursor:pointer;padding:9px 14px;border-radius:8px}
-.zurueck:hover{color:var(--text);background:rgba(13,43,78,.05)}
-
-/* Abschluss */
-.fin-h{font-size:clamp(22px,4.9vw,31px);font-weight:900;letter-spacing:-.032em;line-height:1.14;text-align:center;margin-bottom:10px;text-wrap:balance}
-.fin-p{font-size:16px;color:var(--muted);text-align:center;margin-bottom:4px}
-.fin-k{font-size:13.5px;color:var(--muted);text-align:center;margin-bottom:20px}
-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 26px rgba(13,43,78,.09)}
-.feld{position:relative;margin-bottom:11px}
-.feld i{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;font-style:normal;pointer-events:none}
-.feld input{width:100%;font-family:inherit;font-size:16px;padding:15px 15px 15px 47px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);transition:border-color .18s,box-shadow .18s}
-.feld input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,123,200,.14)}
-.feld input::placeholder{color:#93a0b4}
-.senden{width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:16.5px;font-weight:800;color:#fff;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:11px;cursor:pointer;margin-top:5px;
-  box-shadow:0 5px 18px rgba(232,134,15,.34);transition:transform .18s var(--spring),box-shadow .2s,filter .18s}
-.senden:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(232,134,15,.42);filter:brightness(1.05)}
-.senden:disabled{background:#c2cbd8;box-shadow:none;transform:none;cursor:not-allowed}
-.hinweis{font-size:12.5px;color:var(--muted);text-align:center;margin-top:13px;line-height:1.5}
-.hinweis a{color:var(--teal)}
-
-/* Gruende, das Formular auch abzuschicken */
-.gruende{margin-top:24px}
-.gruende h2{font-size:15px;font-weight:800;text-align:center;margin-bottom:13px}
-.grund{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
-  box-shadow:0 2px 10px rgba(13,43,78,.05)}
-.grund-i{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(15,123,200,.08);display:flex;align-items:center;justify-content:center}
-.grund-i svg{width:34px;height:34px}
-.grund b{display:block;font-size:15px;font-weight:780;letter-spacing:-.012em;margin-bottom:2px}
-.grund span{font-size:14px;color:var(--muted);line-height:1.5}
-
-.fuss{text-align:center;font-size:12.5px;color:var(--muted);padding:20px 20px 32px}
-.fuss a{color:var(--muted);text-decoration:underline}
-
-@media(max-width:519px){
-  /* Weniger konkurrierende Schriftgroessen, mehr Luft */
-  .buehne{padding:10px 16px 56px}
-  .kopf{padding:16px 20px 0} .kopf svg{height:28px}
-  .zaehler{font-size:11.5px;margin-bottom:7px}
-  .frage{font-size:23px;margin-bottom:18px}
-  .intro{font-size:15px;margin-bottom:16px}
-  .opt-i{min-height:92px;padding:16px 8px 10px}
-  .opt-i svg{width:58px;height:58px}
-  .opt-t{min-height:50px;font-size:14.5px;padding:11px 9px}
-  .karte p{font-size:14.5px}
-  .karte b{font-size:20px}
-  .nachsatz{font-size:17px}
-  .warum{margin-top:14px;padding:13px 14px}
-  .warum p{font-size:14px}
-  .fuss{padding:16px 20px 26px}
-}
-@media(max-height:700px){
-  .kopf{padding-top:12px} .kopf svg{height:26px}
-  .frage{font-size:21px;margin-bottom:14px}
-  .opt-i{min-height:78px;padding:12px 8px 8px}
-  .opt-i svg{width:50px;height:50px}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-  <link rel="stylesheet" href="/design.css" />
-  <link rel="stylesheet" href="/unterseiten.css" />
+<link rel="stylesheet" href="/klick.css" />
 </head>
-<body class="tr tr-funnel klar-seite">
+<body class="klick">
 
-<div class="prog"><i id="progFill"></i></div>
+<div class="tape" aria-hidden="true"><img src="/img/tape-hinten-gold.webp" alt="" /></div>
 
 <div class="kopf">
   <a href="/" aria-label="Thera Recruiting – Startseite">
@@ -180,7 +32,9 @@ form{background:var(--card);border:1px solid var(--line);border-radius:16px;padd
       <text x="152" y="96" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="700" font-style="italic" fill="#e8860f" letter-spacing="-.6">Recruiting</text>
     </svg>
   </a>
+  <div class="zaehler" id="zaehler" aria-live="polite"></div>
 </div>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <main class="buehne" id="buehne"></main>
 
@@ -188,159 +42,46 @@ form{background:var(--card);border:1px solid var(--line);border-radius:16px;padd
 
 <script>
 /* ============================================================
-   Kennenlern-Funnel. Acht Fragen. Jede Antwort ist ein breiter
-   Balken mit eigenem Symbol, Beschriftung und Pfeil.
+   Kennenlern-Funnel. Neun Fragen. Aussehen steht in klick.css,
+   die Bilder zu den Antworten liegen in img/klick/.
    ============================================================ */
-
-/* Farbige Illustrationen, 64x64. Jede Antwort hat ihre eigene. */
-var N='#0d2b4e', T='#0f7bc8', H='#5fcde3', G='#e8860f', G2='#f5aa1c', W='#fff';
-
-function halo(f){ return '<circle cx="32" cy="31" r="22" fill="' + (f || 'rgba(15,123,200,.14)') + '"/>'; }
-function punkte(){
-  return '<circle cx="9" cy="14" r="2.2" fill="' + G2 + '"/>' +
-         '<circle cx="55" cy="12" r="1.7" fill="' + H + '"/>' +
-         '<circle cx="57" cy="47" r="2.4" fill="' + T + '" opacity=".55"/>' +
-         '<circle cx="7" cy="45" r="1.6" fill="' + G + '"/>';
-}
-function pers(x, y, r, f){
-  var b = r * 1.55;
-  return '<path d="M' + (x-b) + ' ' + (y+r*2.5) + ' a' + b + ' ' + (b*1.15) + ' 0 0 1 ' + (b*2) + ' 0 z" fill="' + f + '"/>' +
-         '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>';
-}
-function bild(inhalt, haloFarbe){
-  return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-         halo(haloFarbe) + inhalt + punkte() + '</svg>';
-}
-function nadel(x, y, s, f){
-  return '<path d="M' + x + ' ' + (y+13*s) + ' c0 0 ' + (8*s) + '-' + (8.5*s) + ' ' + (8*s) + '-' + (13.5*s) +
-         ' a' + (8*s) + ' ' + (8*s) + ' 0 0 0 ' + (-16*s) + ' 0 c0 ' + (5*s) + ' ' + (8*s) + ' ' + (13.5*s) + ' ' + (8*s) + ' ' + (13.5*s) + 'z" fill="' + f + '"/>' +
-         '<circle cx="' + x + '" cy="' + (y-0.5*s) + '" r="' + (3.1*s) + '" fill="' + W + '"/>';
-}
-function uhr(stufe, f){
-  var zeiger = { klein:'M32 24v8l5 3', halb:'M32 22v10l7 4', voll:'M32 21v11l-8 5' }[stufe];
-  return '<circle cx="32" cy="32" r="14" fill="' + f + '"/><circle cx="32" cy="32" r="10.5" fill="' + W + '"/>' +
-         '<path d="' + zeiger + '" stroke="' + N + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-}
-
-var BILD = {
-  person1: bild(pers(32, 26, 8, T)),
-  person2: bild(pers(24, 27, 7, T) + pers(40, 27, 7, G2)),
-  person3: bild(pers(20, 28, 6, T) + pers(32, 25, 6.6, N) + pers(44, 28, 6, G2)),
-  personGruppe: bild(pers(18, 29, 5.4, H) + pers(28, 26, 6, T) + pers(38, 26, 6, N) + pers(48, 29, 5.4, G2)),
-
-  pin1: bild(nadel(32, 24, 1.15, T)),
-  pin2: bild(nadel(23, 25, .95, T) + nadel(41, 28, .8, G)),
-  pin3: bild(nadel(20, 24, .78, T) + nadel(32, 27, .78, N) + nadel(44, 24, .78, G)),
-
-  suche1: bild(pers(27, 26, 8, T) +
-    '<circle cx="45" cy="36" r="8" fill="' + G2 + '"/><path d="M45 32v8M41 36h8" stroke="' + W + '" stroke-width="2.6" stroke-linecap="round"/>'),
-  suche2: bild(pers(21, 27, 6.6, T) + pers(34, 27, 6.6, N) +
-    '<circle cx="48" cy="37" r="7.4" fill="' + G2 + '"/><path d="M48 33.4v7.2M44.4 37h7.2" stroke="' + W + '" stroke-width="2.4" stroke-linecap="round"/>'),
-  suche3: bild(pers(18, 28, 5.8, H) + pers(29, 26, 6.2, T) + pers(40, 28, 5.8, N) +
-    '<circle cx="52" cy="38" r="6.8" fill="' + G2 + '"/><path d="M52 34.6v6.8M48.6 38h6.8" stroke="' + W + '" stroke-width="2.3" stroke-linecap="round"/>'),
-
-  krone: bild('<path d="M16 40l-3-16 8.5 6L32 18l10.5 12L51 24l-3 16z" fill="' + G2 + '"/>' +
-    '<rect x="15" y="40" width="34" height="6" rx="2.4" fill="' + G + '"/>' +
-    '<circle cx="32" cy="27" r="2.6" fill="' + W + '"/>', 'rgba(245,170,28,.18)'),
-  ausweis: bild('<rect x="13" y="19" width="38" height="26" rx="4.5" fill="' + T + '"/>' +
-    '<rect x="13" y="19" width="38" height="7.5" rx="4.5" fill="' + N + '"/>' + pers(25, 33, 4.2, W) +
-    '<rect x="35" y="31" width="12" height="2.6" rx="1.3" fill="' + W + '" opacity=".85"/>' +
-    '<rect x="35" y="37" width="9" height="2.6" rx="1.3" fill="' + W + '" opacity=".6"/>'),
-  klemmbrett: bild('<rect x="18" y="16" width="28" height="33" rx="4" fill="' + T + '"/>' +
-    '<rect x="26" y="12" width="12" height="7" rx="2.6" fill="' + N + '"/>' +
-    '<rect x="23" y="26" width="18" height="3" rx="1.5" fill="' + W + '"/>' +
-    '<rect x="23" y="33" width="18" height="3" rx="1.5" fill="' + W + '" opacity=".8"/>' +
-    '<rect x="23" y="40" width="11" height="3" rx="1.5" fill="' + W + '" opacity=".6"/>'),
-
-  hakenKreis: bild('<circle cx="32" cy="32" r="14" fill="#1e7a4d"/>' +
-    '<path d="M25 32.5l5 5 10-11" stroke="' + W + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    'rgba(30,122,77,.15)'),
-  uhrKlein: bild(uhr('klein', H)),
-  uhrHalb: bild(uhr('halb', G2), 'rgba(245,170,28,.16)'),
-  alarm: bild(uhr('voll', G) +
-    '<path d="M20 17l-4-3M44 17l4-3" stroke="' + G + '" stroke-width="2.6" stroke-linecap="round"/>', 'rgba(232,134,15,.18)'),
-
-  land: bild('<path d="M10 44c7-11 12-5 17-13 4-6 9-4 12 1.4 3 5 6 3 15 11.6z" fill="#4aa87a"/>' +
-    '<circle cx="45" cy="20" r="6" fill="' + G2 + '"/>' +
-    '<path d="M8 44h48" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/>', 'rgba(74,168,122,.16)'),
-  stadt: bild('<rect x="14" y="28" width="13" height="18" rx="2" fill="' + H + '"/>' +
-    '<rect x="29" y="16" width="15" height="30" rx="2" fill="' + T + '"/>' +
-    '<rect x="46" y="24" width="9" height="22" rx="2" fill="' + N + '"/>' +
-    '<g fill="' + G2 + '"><rect x="18" y="32" width="3" height="3"/><rect x="18" y="38" width="3" height="3"/>' +
-    '<rect x="33" y="21" width="3" height="3"/><rect x="38" y="21" width="3" height="3"/>' +
-    '<rect x="33" y="28" width="3" height="3"/><rect x="38" y="28" width="3" height="3"/>' +
-    '<rect x="49" y="29" width="3" height="3"/><rect x="49" y="35" width="3" height="3"/></g>' +
-    '<path d="M8 46h48" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/>'),
-
-  ja: bild('<circle cx="32" cy="32" r="15" fill="#1e7a4d"/>' +
-    '<path d="M24.5 32.5l5.5 5.5L40 27" stroke="' + W + '" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    'rgba(30,122,77,.15)'),
-  nein: bild('<circle cx="32" cy="32" r="15" fill="#b0483c"/>' +
-    '<path d="M26 26l12 12M38 26L26 38" stroke="' + W + '" stroke-width="3.6" stroke-linecap="round"/>',
-    'rgba(176,72,60,.13)'),
-
-  handschlag: bild('<path d="M8 30l9-8 8 6 6-4 8 6" stroke="' + T + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="M56 30l-9-8-7 5" stroke="' + N + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="M25 28l-6 6a4 4 0 0 0 5.6 5.7l2.4-2.2 4 3.7a3.8 3.8 0 0 0 5.3-5.4" stroke="' + G + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-  stethoskop: bild('<path d="M20 14v10a8 8 0 0 0 16 0V14" stroke="' + T + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-    '<path d="M16 14h7M33 14h7" stroke="' + N + '" stroke-width="3.4" stroke-linecap="round"/>' +
-    '<path d="M28 32v6a9 9 0 0 0 18 0v-3" stroke="' + T + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-    '<circle cx="46" cy="31" r="5" fill="' + G2 + '"/>'),
-  physio: bild('<circle cx="26" cy="17" r="6" fill="' + T + '"/>' +
-    '<path d="M26 24c-5 0-8 3-8 7v9h16v-9c0-4-3-7-8-7z" fill="' + T + '"/>' +
-    '<path d="M18 32l-7 8M34 32l7 8" stroke="' + T + '" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M44 20a16 16 0 0 1 0 24" stroke="' + G2 + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
-    '<path d="M41 41l3 4 4-2" stroke="' + G2 + '" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-  ergo: bild('<path d="M18 44V26a3.4 3.4 0 0 1 6.8 0v-4a3.4 3.4 0 0 1 6.8 0v2a3.4 3.4 0 0 1 6.8 0v3a3.4 3.4 0 0 1 6.6 1v10a10 10 0 0 1-10 10H27a9 9 0 0 1-9-8z" fill="' + T + '"/>' +
-    '<rect x="24" y="10" width="13" height="13" rx="3" fill="' + G2 + '" transform="rotate(-12 30 16)"/>'),
-  logo: bild('<path d="M12 18h28a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H26l-9 7v-7h-5a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5z" fill="' + T + '"/>' +
-    '<circle cx="20" cy="29" r="2.6" fill="' + W + '"/><circle cx="27.5" cy="29" r="2.6" fill="' + W + '"/><circle cx="35" cy="29" r="2.6" fill="' + W + '"/>' +
-    '<path d="M50 22a11 11 0 0 1 0 14M55 18a17 17 0 0 1 0 22" stroke="' + G2 + '" stroke-width="3" fill="none" stroke-linecap="round"/>'),
-  mehrere: bild('<circle cx="25" cy="25" r="11" fill="' + T + '" opacity=".9"/>' +
-    '<circle cx="39" cy="25" r="11" fill="' + G2 + '" opacity=".85"/>' +
-    '<circle cx="32" cy="38" r="11" fill="' + N + '" opacity=".85"/>'),
-  fokus: bild('<circle cx="32" cy="32" r="15" fill="none" stroke="' + T + '" stroke-width="3.2"/>' +
-    '<circle cx="32" cy="32" r="8" fill="none" stroke="' + H + '" stroke-width="3.2"/>' +
-    '<circle cx="32" cy="32" r="3" fill="' + G + '"/>')
-};
-
-function ikon(k){ return '<span class="opt-i">' + (BILD[k] || BILD.person1) + '</span>'; }
+function foto(k, g){ return '<img src="/img/klick/' + k + '.webp" alt="" width="' + (g || 214) + '" height="' + (g || 214) + '" />'; }
 
 var FRAGEN = [
   { id:'teamgroesse',
-    intro:'Acht kurze Fragen. Danach wissen Sie, ob sich Werbung für Ihre Praxis lohnt.',
+    intro:'Neun kurze Fragen. Danach wissen Sie, ob sich Werbung für Ihre Praxis lohnt.',
     frage:'Wie viele Therapeuten sind zurzeit in Ihrer Praxis beschäftigt?',
-    opts:[['1 bis 5','person1'],['6 bis 10','person2'],['11 bis 20','person3'],['Mehr als 20','personGruppe']] },
+    opts:[['1 bis 5','t1'],['6 bis 10','t2'],['11 bis 20','t3'],['Mehr als 20','t4']] },
   { id:'standorte',
     frage:'Für wie viele Standorte suchen Sie Therapeuten?',
-    opts:[['Einen','pin1','Ein Standort'],['Zwei bis drei','pin2'],['Mehr als drei','pin3']] },
+    opts:[['Einen','p1','Ein Standort'],['Zwei bis drei','p2'],['Mehr als drei','p3']] },
   { id:'bereich',
     frage:'Für welchen Bereich suchen Sie?',
     opts:[['Physiotherapie','physio'],['Ergotherapie','ergo'],['Logopädie','logo'],['Mehrere Bereiche','mehrere']] },
   { id:'anzahl',
     frage:'Wie viele Therapeuten suchen Sie aktuell?',
-    opts:[['Eine Stelle','suche1'],['Zwei bis drei','suche2'],['Mehr als drei','suche3']] },
+    opts:[['Eine Stelle','s1'],['Zwei bis drei','s2'],['Mehr als drei','s3']] },
   { id:'rolle',
     frage:'Was ist Ihre Rolle in der Praxis?',
-    opts:[['Inhaber/in','krone','Inhaberin oder Inhaber'],['Angestellt','ausweis'],['Personalverantwortlich','klemmbrett']] },
+    opts:[['Inhaber/in','schluessel','Inhaberin oder Inhaber'],['Angestellt','ausweis'],['Personal\u00adverantwortlich','mappe','Personalverantwortlich']] },
   { id:'vakanz',
     frage:'Wie lange ist die Stelle schon unbesetzt?',
-    opts:[['Noch besetzt','hakenKreis','Stelle ist noch besetzt'],['Unter 4 Wochen','uhrKlein','Weniger als 4 Wochen'],['4 bis 12 Wochen','uhrHalb'],['Über 12 Wochen','alarm','Länger als 12 Wochen']] },
+    opts:[['Noch besetzt','besetzt','Stelle ist noch besetzt'],['Unter 4 Wochen','k1','Weniger als 4 Wochen'],['4 bis 12 Wochen','k2'],['Über 12 Wochen','k3','Länger als 12 Wochen']] },
   { id:'lage',
     frage:'Wo befindet sich Ihre Praxis?',
     opts:[['Ländliche Region','land','Auf dem Land oder in ländlicher Region'],['Stadt oder Umland','stadt','In einer größeren Stadt oder in deren Nähe']] },
   { id:'vorteile',
     karten:[
-      {e:'💶', t:'Ein gutes Gehalt'},
-      {e:'⏱️', t:'Flexible Arbeitszeiten'},
-      {e:'🏝️', t:'Zeit fürs Privatleben'},
-      {e:'❤️', t:'Wertschätzung im Team'}
+      {e:'geld', t:'Ein gutes Gehalt'},
+      {e:'uhr', t:'Flexible Arbeitszeiten'},
+      {e:'frei', t:'Zeit fürs Privatleben'},
+      {e:'herz', t:'Wertschätzung im Team'}
     ],
     frage:'Therapeuten wünschen sich von ihren Arbeitgebern vor allem …',
     nachsatz:'… sind Sie bereit, in diesen Bereichen etwas zu bieten?',
     opts:[['Ja','ja','Ja, daran können wir arbeiten'],['Nein','nein','Nein, das kommt nicht infrage']],
     warum:['Gute Therapeuten können sich aussuchen, wo sie arbeiten. Wer sie zum Wechsel bewegen will, muss beim Angebot mithalten. Mehr Reichweite allein hilft da nicht.'] },
-  { id:'investition', zaehler:'Letzte Frage',
+  { id:'investition', zaehler:'Letzte Frage', bild:'megafon',
     frage:'Sind Sie bereit, aktiv in die Gewinnung von Therapeuten zu investieren?',
     opts:[['Ja','ja','Ja, wenn es sich rechnet'],['Nein','nein','Nein, im Moment nicht']],
     warum:[
@@ -350,94 +91,104 @@ var FRAGEN = [
 ];
 
 var GRUENDE = [
-  { i:'handschlag', b:'Bewerbergarantie',
+  { i:'klick/siegel', b:'Bewerbergarantie',
     t:'Bekommen Sie keine Bewerbungen, erhalten Sie Ihre Zahlung an uns zurück. Das Werbebudget ist davon ausgenommen. Zu Beginn zahlen Sie einmalig die Einrichtung, danach ein Honorar je Einstellung.' },
-  { i:'stethoskop', b:'Von einem Physiotherapeuten geführt',
+  { i:'founder-avatar', b:'Von einem Physiotherapeuten geführt',
     t:'Marc Richter ist ausgebildeter Physiotherapeut. Wie eine Praxis tickt, müssen Sie ihm nicht erklären.' },
-  { i:'fokus', b:'Nur Physio, Ergo und Logo',
+  { i:'klick/mehrere', b:'Nur Physio, Ergo und Logo',
     t:'Wir arbeiten für keine andere Branche. Jede Kampagne dreht sich um Therapieberufe.' }
 ];
 
 var antworten = {}, schritt = 0;
 var buehne = document.getElementById('buehne');
-var progFill = document.getElementById('progFill');
+var prog = document.getElementById('prog');
+prog.innerHTML = FRAGEN.map(function(){ return '<i></i>'; }).join('');
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function zeichne(){
-  progFill.style.width = Math.round(schritt / FRAGEN.length * 100) + '%';
+  Array.prototype.forEach.call(prog.children, function(b, i){ b.classList.toggle('voll', i < schritt); });
+  var f = FRAGEN[schritt];
+  document.getElementById('zaehler').textContent = !f ? 'Geschafft' : f.zaehler || 'Frage ' + (schritt+1) + ' von ' + FRAGEN.length;
   window.scrollTo(0, 0);
-  if (schritt < FRAGEN.length) zeichneFrage(FRAGEN[schritt]);
-  else zeichneAbschluss();
+  if (f) zeichneFrage(f); else zeichneAbschluss();
+  vorladen(FRAGEN[schritt+1]);
   antwortenFreiRuecken();
 }
 
+function weiter(){ schritt++; buehne.classList.remove('zurueckwaerts'); zeichne(); }
+function zurueck(){ schritt--; buehne.classList.add('zurueckwaerts'); zeichne(); }
+
+/* Bilder der nächsten Frage schon holen, damit nichts nachploppt. */
+function vorladen(f){
+  var namen = !f ? ['siegel','mehrere'] : f.karten ? f.karten.map(function(k){ return k.e; }) : f.bild ? [f.bild] : f.opts.map(function(o){ return o[1]; });
+  namen.forEach(function(n){ new Image().src = '/img/klick/' + n + '.webp'; });
+}
+
 function zeichneFrage(f){
+  var jaNein = f.opts[0][0] === 'Ja';
   var h = '<div class="schritt">';
-  h += '<div class="zaehler">' + (f.zaehler ? esc(f.zaehler) : 'Frage ' + (schritt+1) + ' von ' + FRAGEN.length) + '</div>';
   if (f.intro) h += '<p class="intro">' + esc(f.intro) + '</p>';
+  if (f.bild) h += foto(f.bild, 210).replace('<img', '<img class="gross"');
   h += '<h1 class="frage">' + esc(f.frage) + '</h1>';
   if (f.karten){
-    h += '<div class="karten">';
-    f.karten.forEach(function(k,i){
-      h += '<div class="karte" style="animation-delay:' + (i*65) + 'ms"><b aria-hidden="true">' + k.e + '</b><p>' + esc(k.t) + '</p></div>';
-    });
-    h += '</div><p class="nachsatz">' + esc(f.nachsatz) + '</p>';
+    h += '<ul class="wuensche">' + f.karten.map(function(k){ return '<li>' + foto(k.e, 150) + esc(k.t) + '</li>'; }).join('') + '</ul>';
+    h += '<p class="nachsatz">' + esc(f.nachsatz) + '</p>';
   }
-  h += '<div class="opts" data-n="' + f.opts.length + '">';
+  h += '<div class="' + (jaNein ? 'janein' : 'opts') + '" data-n="' + f.opts.length + '" style="--n:' + f.opts.length + '">';
   f.opts.forEach(function(o,i){
-    h += '<button class="opt" data-i="' + i + '" style="animation-delay:' + (i*70 + (f.karten?280:50)) + 'ms">' +
-         ikon(o[1]) + '<span class="opt-t">' + esc(o[0]) + '</span></button>';
+    var an = antworten[f.id] === (o[2] || o[0]) ? ' gewaehlt' : '';
+    h += '<button type="button" class="' + (jaNein ? 'wahl' : 'opt') + an + '" data-i="' + i + '">' +
+         (jaNein ? esc(o[0]) : foto(o[1]) + '<span>' + esc(o[0]) + '</span>') + '</button>';
   });
   h += '</div>';
   if (f.warum){
-    h += '<details class="warum" open><summary>Warum wird diese Frage gestellt?</summary>' +
-         f.warum.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</details>';
+    h += '<details class="warum" open><summary>Warum wird diese Frage gestellt?</summary><div>' +
+         f.warum.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div></details>';
   }
-  if (schritt > 0) h += '<button class="zurueck" id="zurueck">← Zurück</button>';
+  if (schritt > 0) h += '<button type="button" class="zurueck" id="zurueck">Zurück</button>';
   h += '</div>';
   buehne.innerHTML = h;
 
-  buehne.querySelectorAll('.opt').forEach(function(b){
+  var fertig = false;
+  buehne.querySelectorAll('.opt,.wahl').forEach(function(b){
     b.addEventListener('click', function(){
-      if (b.classList.contains('gewaehlt')) return;
+      if (fertig) return;
+      fertig = true;
+      buehne.querySelectorAll('.gewaehlt').forEach(function(x){ x.classList.remove('gewaehlt'); });
       b.classList.add('gewaehlt');
       var gewaehlt = f.opts[parseInt(b.dataset.i,10)];
       antworten[f.id] = gewaehlt[2] || gewaehlt[0];
       var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(function(){ schritt++; zeichne(); }, ruhig ? 0 : 250);
+      setTimeout(weiter, ruhig ? 0 : 320);
     });
   });
   var z = document.getElementById('zurueck');
-  if (z) z.addEventListener('click', function(){ schritt--; zeichne(); });
+  if (z) z.addEventListener('click', function(){ if (!fertig){ fertig = true; zurueck(); } });
 }
 
 function zeichneAbschluss(){
-  var gruende = GRUENDE.map(function(g){
-    return '<div class="grund">' +
-      '<span class="grund-i">' + BILD[g.i] + '</span>' +
-      '<div><b>' + esc(g.b) + '</b><span>' + esc(g.t) + '</span></div></div>';
-  }).join('');
-
   buehne.innerHTML =
-    '<div class="schritt">' +
+    '<div class="schritt ende">' +
       '<h1 class="fin-h">Danke. Jetzt können wir Ihnen sagen, ob sich eine Kampagne für Sie rechnet.</h1>' +
-      '<p class="fin-p">Tragen Sie sich für das Erstgespräch ein:</p>' +
-      '<p class="fin-k">kostenlos und unverbindlich</p>' +
       '<form id="anmeldung" novalidate>' +
-        '<div class="feld"><i aria-hidden="true">👋</i><input type="text" id="fName" name="name" placeholder="Ihr Name" autocomplete="name" required></div>' +
-        '<div class="feld"><i aria-hidden="true">✉️</i><input type="email" id="fMail" name="email" placeholder="Ihre E-Mail-Adresse" autocomplete="email" required></div>' +
-        '<div class="feld"><i aria-hidden="true">📞</i><input type="tel" id="fTel" name="telefon" placeholder="Ihre Telefonnummer" autocomplete="tel" required></div>' +
-        '<button type="submit" class="senden" id="btnSenden">Weiter zur Terminauswahl' +
-          '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="9" x2="14" y2="9"/><polyline points="9,4 14,9 9,14"/></svg>' +
-        '</button>' +
+        '<p class="fin-p">Tragen Sie sich für das Erstgespräch ein:</p>' +
+        '<p class="fin-k">kostenlos und unverbindlich</p>' +
+        '<label class="feld">Ihr Name<input type="text" id="fName" name="name" autocomplete="name" required></label>' +
+        '<label class="feld">Ihre E-Mail-Adresse<input type="email" id="fMail" name="email" autocomplete="email" required></label>' +
+        '<label class="feld">Ihre Telefonnummer<input type="tel" id="fTel" name="telefon" autocomplete="tel" required></label>' +
+        '<p class="meldung" id="meldung" role="alert"></p>' +
+        '<button type="submit" class="senden" id="btnSenden">Weiter zur Terminauswahl</button>' +
         '<p class="hinweis">Wir melden uns innerhalb von 24 Stunden. Mit dem Absenden stimmen Sie unserer <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> zu.</p>' +
       '</form>' +
-      '<button class="zurueck" id="zurueck">← Zurück</button>' +
-      '<section class="gruende"><h2>Was Sie von uns erwarten können</h2>' + gruende + '</section>' +
+      '<h2 class="gruende-h">Was Sie von uns erwarten können</h2>' +
+      '<ul class="gruende">' + GRUENDE.map(function(g){
+        return '<li><span><img src="/img/' + g.i + '.webp" alt="" width="76" height="76" /></span><div><b>' + esc(g.b) + '</b>' + esc(g.t) + '</div></li>';
+      }).join('') + '</ul>' +
+      '<button type="button" class="zurueck" id="zurueck">Zurück</button>' +
     '</div>';
 
-  document.getElementById('zurueck').addEventListener('click', function(){ schritt--; zeichne(); });
+  document.getElementById('zurueck').addEventListener('click', zurueck);
   document.getElementById('anmeldung').addEventListener('submit', absenden);
 }
 
@@ -455,16 +206,14 @@ function antwortenFreiRuecken(){
   }, 260);
 }
 function ruecken(){
-  var kasten = document.querySelector('.opts') || document.querySelector('form');
+  var kasten = document.querySelector('.opts,.janein') || document.querySelector('form');
   if (!kasten) return;
-  // Der aufgeklappte Hinweis soll mit ins Bild, deshalb ist er das Ziel.
-  var ziel = document.querySelector('.warum') || kasten;
   var banner = document.querySelector('.tr-cc .tr-cc-box');
   var frei = innerHeight - (banner ? banner.getBoundingClientRect().height + 18 : 10);
-  var fehlt = Math.ceil(ziel.getBoundingClientRect().bottom - frei);
+  var fehlt = Math.ceil(kasten.getBoundingClientRect().bottom - frei);
   if (fehlt <= 2) return;
-  // Nur so weit, dass die Antwortkarten oben nicht verschwinden.
-  var spielraum = Math.max(0, Math.floor(kasten.getBoundingClientRect().top - 8));
+  // Nur so weit, dass die Frage oben stehen bleibt.
+  var spielraum = Math.max(0, Math.floor((document.querySelector('.frage') || kasten).getBoundingClientRect().top - 8));
   var weg = Math.min(fehlt, spielraum);
   if (weg > 2) window.scrollTo(0, window.scrollY + weg);
 }
@@ -484,8 +233,10 @@ function absenden(e){
   var tel  = document.getElementById('fTel').value.trim();
   var btn  = document.getElementById('btnSenden');
 
-  if (!name || !mail || !tel){ alert('Bitte füllen Sie alle drei Felder aus.'); return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail)){ alert('Bitte prüfen Sie die E-Mail-Adresse.'); return; }
+  melden('');
+  ['fName','fMail','fTel'].forEach(function(id){ var x = document.getElementById(id); x.setAttribute('aria-invalid', x.value.trim() ? 'false' : 'true'); });
+  if (!name || !mail || !tel){ melden('Bitte füllen Sie alle drei Felder aus.'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail)){ document.getElementById('fMail').setAttribute('aria-invalid','true'); melden('Bitte prüfen Sie die E-Mail-Adresse.'); return; }
 
   btn.disabled = true;
   btn.textContent = 'Wird gesendet …';
@@ -505,10 +256,12 @@ function absenden(e){
   .catch(function(){ fehler(btn); });
 }
 
+function melden(t){ document.getElementById('meldung').textContent = t; }
+
 function fehler(btn){
   btn.disabled = false;
   btn.textContent = 'Weiter zur Terminauswahl';
-  alert('Beim Senden ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@thera-recruiting.de');
+  melden('Beim Senden ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@thera-recruiting.de');
 }
 
 zeichne();
