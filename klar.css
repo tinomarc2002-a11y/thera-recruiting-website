@@ -153,23 +153,34 @@ html body.tr-home.klar.klar.klar.klar .hero-hl .gt { white-space: nowrap; }
 html body.tr-home.klar.klar.klar.klar .mob .btn { width: auto !important; min-height: 54px !important; padding: 0 32px !important; border-radius: 99px !important; background: var(--k-blau) !important; font-weight: 600 !important; }
 html body.tr-home.klar.klar.klar.klar .faq-a { border-left: 0 !important; } html body.tr-home.klar.klar.klar.klar .faq-a strong { background: none !important; box-shadow: none !important; text-decoration: none !important; }
 
-/* ---------- Fahrplan: Karte links, Haltestelle in der Mitte, Box rechts (Marcs Wunsch 30.12.) ----------
-   Schild und Box sind ein Bild. Am PC richtet sich die Höhe auch nach dem Fenster, damit die Box nie abgeschnitten ist. */
-html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { padding: 40px 0 72px !important; overflow: hidden; background: linear-gradient(#f6f9fc, #dcebf5) !important; }
-html body.tr-home.klar.klar.klar.klar .fp-karte { padding: 34px 26px 30px; border-radius: 34px; background: #fff; box-shadow: 0 40px 90px -30px rgba(10,60,110,.22), 0 4px 18px rgba(10,60,110,.05); }
+/* ---------- Fahrplan: Karte links, 3D-Szene mit Haltestelle und Box füllt den ganzen Abschnitt (Marc 31.12.) ----------
+   Am PC richtet sich die Höhe auch nach dem Fenster, damit die Box nie abgeschnitten ist. */
+html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { padding: 0 0 56px !important; overflow: hidden; }
+html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-va { background: radial-gradient(70% 50% at 100% 12%, #6ff0dc 0, rgba(111,240,220,0) 100%), linear-gradient(168deg, #22aee0 0, #0c6dbb 46%, #0b3f8f 100%) !important; }
+html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vb { background: linear-gradient(160deg, #d3ecf9, #fdf0d9 62%, #ece6dd) !important; }
+html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vc { background: linear-gradient(#74cbf2 0, #d9f1fb 42vw, #dfe8f1 74vw) !important; }
+html body.tr-home.klar.klar.klar.klar .fp-karte { position: relative; z-index: 2; padding: 34px 26px 30px; border-radius: 34px; background: #fff; box-shadow: 0 40px 90px -30px rgba(10,40,90,.34), 0 4px 18px rgba(10,60,110,.06); }
 html body.tr-home.klar.klar.klar.klar .fp #freebie-h { margin: 0 0 16px !important; font-size: clamp(32px, 8.6vw, 40px) !important; line-height: 1.07 !important; letter-spacing: -.04em !important; text-wrap: balance; }
 html body.tr-home.klar.klar.klar.klar .fp-p { color: var(--k-text); font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 html body.tr-home.klar.klar.klar.klar .fp .fp-btn.fp-gold { margin: 28px 0 16px !important; }
-html body.tr-home.klar.klar.klar.klar .offen .fp-kiste { animation: fp-sprung .7s cubic-bezier(.3, .7, .4, 1); }
-html body.tr-home.klar.klar.klar.klar .fp .fp-box { --b: min(122vw, 640px); left: 0; width: var(--b); margin: 0 0 -10px calc(50% - var(--b) * .461); }
+html body.tr-home.klar.klar.klar.klar .fp .fp-box { left: 0; width: 100vw; margin: 0 0 -14px calc(50% - 50vw); }
+html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { width: 100%; max-width: none; height: 98vw; object-fit: cover; object-position: right bottom; }
+html body.tr-home.klar.klar.klar.klar .offen .fp-kiste { animation: none; }
+html body.tr-home.klar.klar.klar.klar .fp-box picture { display: block; height: 100%; }
+@media (max-width: 999px) { html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { -webkit-mask-image: linear-gradient(#000 90%, transparent 98%); mask-image: linear-gradient(#000 90%, transparent 98%); } }
+@media (min-width: 600px) and (max-width: 999px) { html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { height: 60vw; } }
 @media (min-width: 1000px) {
   html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { --h: clamp(600px, min(47vw, 100svh - 72px), 980px); padding: 0 !important; }
-  html body.tr-home.klar.klar.klar.klar .fp .fp-box { --b: calc(var(--h) * 1.15); left: auto; right: -1.5vw; top: calc(50% - var(--b) * .41 + 6px); bottom: auto; margin: 0; }
-  html body.tr-home.klar.klar.klar.klar .fp-karte { width: clamp(380px, 33vw, 560px); padding: clamp(34px, 3.3vw, 60px); border-radius: 40px; }
-  html body.tr-home.klar.klar.klar.klar .fp #freebie-h { font-size: clamp(34px, 3.05vw, 54px) !important; }
-  html body.tr-home.klar.klar.klar.klar .fp-p { font-size: clamp(18px, 1.35vw, 22px); }
+  html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-va { background: radial-gradient(34% 75% at 102% 62%, #6ff0dc 0, rgba(111,240,220,0) 100%), radial-gradient(42% 90% at 80% 30%, #3cc8f0 0, rgba(60,200,240,0) 100%), radial-gradient(60% 100% at 0 100%, #0a2f7a 0, rgba(10,47,122,0) 100%), linear-gradient(100deg, #0a4f9f 0, #0c6dbb 48%, #1fa3c8 100%) !important; }
+  html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vb { background: linear-gradient(100deg, #cdeaf8, #e9f3f6 45%, #ffecc9) !important; }
+  html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vc { background: linear-gradient(#6fc8f1, #e2f5fd 62%) !important; }
+  html body.tr-home.klar.klar.klar.klar .fp .fp-box { grid-area: auto; left: 0; right: auto; top: 0; width: 100%; height: 100%; margin: 0; }
+  html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { height: 100%; }
+  html body.tr-home.klar.klar.klar.klar .fp-karte { width: clamp(380px, 31vw, 540px); padding: clamp(34px, 3vw, 54px); border-radius: 40px; }
+  html body.tr-home.klar.klar.klar.klar .fp #freebie-h { font-size: clamp(34px, 2.85vw, 50px) !important; }
+  html body.tr-home.klar.klar.klar.klar .fp-p { font-size: clamp(18px, 1.3vw, 21px); }
 }
-@media (min-width: 1000px) and (max-width: 1239px) { html body.tr-home.klar.klar.klar.klar .fp .fp-box { right: -5vw; } html body.tr-home.klar.klar.klar.klar .fp-karte { width: 370px; padding: 34px 30px; } }
+@media (min-width: 1000px) and (max-width: 1239px) { html body.tr-home.klar.klar.klar.klar .fp-karte { width: 370px; padding: 34px 30px; } }
 
 /* ---------- Einstieg: ganzer Hero in Farbe, Tape in 3D läuft um Marc herum ----------
    klar-bunt: Verlauf Blau bis Türkis, goldenes Tape, weiße Schrift */
