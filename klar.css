@@ -156,8 +156,6 @@ html body.tr-home.klar.klar.klar.klar .faq-a { border-left: 0 !important; } html
 /* ---------- Fahrplan: Karte links, 3D-Szene mit Haltestelle und Box füllt den ganzen Abschnitt (Marc 31.12.) ----------
    Am PC richtet sich die Höhe auch nach dem Fenster, damit die Box nie abgeschnitten ist. */
 html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { padding: 0 0 56px !important; overflow: hidden; }
-html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-va { background: radial-gradient(70% 50% at 100% 12%, #6ff0dc 0, rgba(111,240,220,0) 100%), linear-gradient(168deg, #22aee0 0, #0c6dbb 46%, #0b3f8f 100%) !important; }
-html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vb { background: linear-gradient(160deg, #d3ecf9, #fdf0d9 62%, #ece6dd) !important; }
 html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vc { background: linear-gradient(#74cbf2 0, #d9f1fb 42vw, #dfe8f1 74vw) !important; }
 html body.tr-home.klar.klar.klar.klar .fp-karte { position: relative; z-index: 2; padding: 34px 26px 30px; border-radius: 34px; background: #fff; box-shadow: 0 40px 90px -30px rgba(10,40,90,.34), 0 4px 18px rgba(10,60,110,.06); }
 html body.tr-home.klar.klar.klar.klar .fp #freebie-h { margin: 0 0 16px !important; font-size: clamp(32px, 8.6vw, 40px) !important; line-height: 1.07 !important; letter-spacing: -.04em !important; text-wrap: balance; }
@@ -171,8 +169,6 @@ html body.tr-home.klar.klar.klar.klar .fp-box picture { display: block; height: 
 @media (min-width: 600px) and (max-width: 999px) { html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { height: 60vw; } }
 @media (min-width: 1000px) {
   html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp { --h: clamp(600px, min(47vw, 100svh - 72px), 980px); padding: 0 !important; }
-  html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-va { background: radial-gradient(34% 75% at 102% 62%, #6ff0dc 0, rgba(111,240,220,0) 100%), radial-gradient(42% 90% at 80% 30%, #3cc8f0 0, rgba(60,200,240,0) 100%), radial-gradient(60% 100% at 0 100%, #0a2f7a 0, rgba(10,47,122,0) 100%), linear-gradient(100deg, #0a4f9f 0, #0c6dbb 48%, #1fa3c8 100%) !important; }
-  html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vb { background: linear-gradient(100deg, #cdeaf8, #e9f3f6 45%, #ffecc9) !important; }
   html body.tr-home.klar.klar.klar.klar .sec.freebie-sec.fp.fp-vc { background: linear-gradient(#6fc8f1, #e2f5fd 62%) !important; }
   html body.tr-home.klar.klar.klar.klar .fp .fp-box { grid-area: auto; left: 0; right: auto; top: 0; width: 100%; height: 100%; margin: 0; }
   html body.tr-home.klar.klar.klar.klar .fp .fp-box .fp-kiste { height: 100%; }
