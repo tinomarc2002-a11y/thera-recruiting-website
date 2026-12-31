@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230d2b4e'/%3E%3Cg transform='translate(-14,10)'%3E%3Cg fill='%23f5aa1c'%3E%3Ccircle cx='30' cy='40' r='2.4'/%3E%3Ccircle cx='40' cy='28' r='2.8'/%3E%3Ccircle cx='54' cy='18' r='3.1'/%3E%3Ccircle cx='70' cy='13' r='3.4'/%3E%3Ccircle cx='87' cy='13' r='3.4'/%3E%3Ccircle cx='103' cy='18' r='3.1'/%3E%3Ccircle cx='117' cy='28' r='2.8'/%3E%3C/g%3E%3Ccircle cx='44' cy='58' r='13' fill='%23f5aa1c'/%3E%3Cpath d='M28 96 C 34 54, 78 50, 132 78 C 110 64, 70 70, 50 100 C 38 102, 26 100, 28 96 Z' fill='%230d6d8a'/%3E%3Cpath d='M38 98 C 44 62, 78 60, 122 86 C 104 72, 72 78, 58 100 C 48 102, 36 100, 38 98 Z' fill='%23168cb0'/%3E%3Cpath d='M14 106 C 42 90, 86 90, 130 104 L 142 108 C 104 100, 70 100, 26 110 Z' fill='%23f5aa1c'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="/klick.css" />
+<link rel="stylesheet" href="/klick.css?v=2" />
 </head>
 <body class="klick">
 
@@ -93,7 +93,7 @@ var FRAGEN = [
 var GRUENDE = [
   { i:'klick/siegel', b:'Bewerbergarantie',
     t:'Bekommen Sie keine Bewerbungen, erhalten Sie Ihre Zahlung an uns zurück. Das Werbebudget ist davon ausgenommen. Zu Beginn zahlen Sie einmalig die Einrichtung, danach ein Honorar je Einstellung.' },
-  { i:'klick/physio', b:'Von einem Physiotherapeuten geführt',
+  { i:'klick/marc-kopf', b:'Von einem Physiotherapeuten geführt', alt:'Marc Richter',
     t:'Marc Richter ist ausgebildeter Physiotherapeut. Wie eine Praxis tickt, müssen Sie ihm nicht erklären.' },
   { i:'klick/mehrere', b:'Nur Physio, Ergo und Logo',
     t:'Wir arbeiten für keine andere Branche. Jede Kampagne dreht sich um Therapieberufe.' }
@@ -121,8 +121,7 @@ function zurueck(){ schritt--; buehne.classList.add('zurueckwaerts'); zeichne();
 
 /* Bilder der nächsten Frage schon holen, damit nichts nachploppt. */
 function vorladen(f){
-  var namen = !f ? ['siegel','mehrere'] : f.karten ? f.karten.map(function(k){ return k.e; }) : f.bild ? [f.bild] : f.opts.map(function(o){ return o[1]; });
-  if (!f) new Image().src = '/img/marc.webp';
+  var namen = !f ? ['siegel','marc-kopf','mehrere'] : f.karten ? f.karten.map(function(k){ return k.e; }) : f.bild ? [f.bild] : f.opts.map(function(o){ return o[1]; });
   namen.forEach(function(n){ new Image().src = '/img/klick/' + n + '.webp'; });
 }
 
@@ -172,7 +171,6 @@ function zeichneAbschluss(){
   buehne.innerHTML =
     '<div class="schritt ende">' +
       '<h1 class="fin-h">Danke. Jetzt können wir Ihnen sagen, ob sich eine Kampagne für Sie rechnet.</h1>' +
-      '<div class="marc"><img src="/img/marc.webp" alt="Marc Richter" width="640" height="1332" /></div>' +
       '<form id="anmeldung" novalidate>' +
         '<p class="fin-p">Tragen Sie sich für das Erstgespräch ein:</p>' +
         '<p class="fin-k">kostenlos und unverbindlich</p>' +
@@ -185,7 +183,7 @@ function zeichneAbschluss(){
       '</form>' +
       '<h2 class="gruende-h">Was Sie von uns erwarten können</h2>' +
       '<ul class="gruende">' + GRUENDE.map(function(g){
-        return '<li><span><img src="/img/' + g.i + '.webp" alt="" width="76" height="76" /></span><div><b>' + esc(g.b) + '</b>' + esc(g.t) + '</div></li>';
+        return '<li><span><img src="/img/' + g.i + '.webp" alt="' + (g.alt || '') + '" width="88" height="88" /></span><div><b>' + esc(g.b) + '</b>' + esc(g.t) + '</div></li>';
       }).join('') + '</ul>' +
       '<button type="button" class="zurueck" id="zurueck">Zurück</button>' +
     '</div>';
