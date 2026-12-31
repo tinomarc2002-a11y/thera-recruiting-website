@@ -93,7 +93,7 @@ var FRAGEN = [
 var GRUENDE = [
   { i:'klick/siegel', b:'Bewerbergarantie',
     t:'Bekommen Sie keine Bewerbungen, erhalten Sie Ihre Zahlung an uns zurück. Das Werbebudget ist davon ausgenommen. Zu Beginn zahlen Sie einmalig die Einrichtung, danach ein Honorar je Einstellung.' },
-  { i:'founder-avatar', b:'Von einem Physiotherapeuten geführt',
+  { i:'klick/physio', b:'Von einem Physiotherapeuten geführt',
     t:'Marc Richter ist ausgebildeter Physiotherapeut. Wie eine Praxis tickt, müssen Sie ihm nicht erklären.' },
   { i:'klick/mehrere', b:'Nur Physio, Ergo und Logo',
     t:'Wir arbeiten für keine andere Branche. Jede Kampagne dreht sich um Therapieberufe.' }
@@ -122,6 +122,7 @@ function zurueck(){ schritt--; buehne.classList.add('zurueckwaerts'); zeichne();
 /* Bilder der nächsten Frage schon holen, damit nichts nachploppt. */
 function vorladen(f){
   var namen = !f ? ['siegel','mehrere'] : f.karten ? f.karten.map(function(k){ return k.e; }) : f.bild ? [f.bild] : f.opts.map(function(o){ return o[1]; });
+  if (!f) new Image().src = '/img/marc.webp';
   namen.forEach(function(n){ new Image().src = '/img/klick/' + n + '.webp'; });
 }
 
@@ -171,6 +172,7 @@ function zeichneAbschluss(){
   buehne.innerHTML =
     '<div class="schritt ende">' +
       '<h1 class="fin-h">Danke. Jetzt können wir Ihnen sagen, ob sich eine Kampagne für Sie rechnet.</h1>' +
+      '<div class="marc"><img src="/img/marc.webp" alt="Marc Richter" width="640" height="1332" /></div>' +
       '<form id="anmeldung" novalidate>' +
         '<p class="fin-p">Tragen Sie sich für das Erstgespräch ein:</p>' +
         '<p class="fin-k">kostenlos und unverbindlich</p>' +
@@ -213,7 +215,7 @@ function ruecken(){
   var fehlt = Math.ceil(kasten.getBoundingClientRect().bottom - frei);
   if (fehlt <= 2) return;
   // Nur so weit, dass die Frage oben stehen bleibt.
-  var spielraum = Math.max(0, Math.floor((document.querySelector('.frage') || kasten).getBoundingClientRect().top - 8));
+  var spielraum = Math.max(0, Math.floor((document.querySelector('.frage,.fin-h') || kasten).getBoundingClientRect().top - 8));
   var weg = Math.min(fehlt, spielraum);
   if (weg > 2) window.scrollTo(0, window.scrollY + weg);
 }
