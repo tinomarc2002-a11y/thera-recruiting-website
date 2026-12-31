@@ -1,4 +1,4 @@
-/* Clips auf die Bildschirme von Laptop und Handy legen. Der Laptop gibt den Takt vor, das Handy läuft mit.
+/* Clips auf die Bildschirme von Laptop und Handy legen. Der Laptop startet und hält beide an. Mit data-eigen läuft ein Clip danach in eigener Länge weiter.
    Geladen wird erst, wenn der Abschnitt in die Nähe kommt, gespielt nur, solange man ihn sieht. */
 (function () {
   var f = document.querySelector('.ger'); if (!f) return;
@@ -21,7 +21,7 @@
   function laden() { alle.forEach(function (v) { if (!v.src && v.offsetParent) v.src = v.getAttribute('data-v'); }); }
   function los(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   alle.forEach(function (v) { v.addEventListener('playing', function () { v.classList.add('da'); }); v.addEventListener('seeked', function () { v.classList.add('da'); }); });
-  function gleich(genau) { mit.forEach(function (v) { if (v.readyState && Math.abs(v.currentTime - takt.currentTime) > (genau ? .04 : .25)) v.currentTime = Math.min(takt.currentTime, v.duration - .05); }); }
+  function gleich(genau) { mit.forEach(function (v) { if (!v.hasAttribute('data-eigen') && v.readyState && Math.abs(v.currentTime - takt.currentTime) > (genau ? .04 : .25)) v.currentTime = Math.min(takt.currentTime, v.duration - .05); }); }
   takt.addEventListener('play', function () { laden(); mit.forEach(function (v) { if (v.src) los(v); }); });
   takt.addEventListener('pause', function () { mit.forEach(function (v) { v.pause(); }); });
   takt.addEventListener('seeked', function () { gleich(true); mit.forEach(function (v) { if (!takt.paused && v.src) los(v); }); });
