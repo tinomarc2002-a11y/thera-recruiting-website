@@ -70,8 +70,8 @@ a{color:inherit}
 
 /* Abschluss */
 .buehne:has(.ende){max-width:1280px;padding-top:clamp(24px,5vh,56px)}
-.ende{display:grid;grid-template-columns:minmax(0,1fr) 250px 410px;grid-template-rows:auto auto auto 1fr;gap:26px 0;align-items:start;margin:0 auto}
-.marc{grid-column:2;grid-row:1/span 4;align-self:end;position:relative;height:680px;margin:0 -46px -90px -30px;pointer-events:none}
+.ende{display:grid;grid-template-columns:minmax(0,1fr) 290px 400px;grid-template-rows:auto auto auto 1fr;gap:26px 28px;align-items:start;margin:0 auto}
+.marc{grid-column:2;grid-row:1/span 4;align-self:end;position:relative;height:606px;margin:0 0 -70px;pointer-events:none}
 .marc img{position:absolute;-webkit-mask:linear-gradient(#000 66%,transparent 84%);mask:linear-gradient(#000 66%,transparent 84%);bottom:0;left:50%;height:100%;width:auto;transform:translateX(-50%)}
 .fin-h{color:var(--auf);font-size:clamp(28px,3.5vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
 .ende>:is(.fin-h,.gruende-h,.zurueck){grid-column:1}.ende .zurueck{justify-self:start;margin:0 0 0 -20px}
@@ -108,7 +108,7 @@ html:has(body.hell){background:var(--grau)}
 .hell .wahl{box-shadow:0 0 0 1.5px #d5dee8}.hell .wahl:first-child{background:var(--blau);color:#fff;box-shadow:none}
 .hell form{box-shadow:0 30px 60px -28px rgba(10,37,64,.3)}
 
-@media(min-width:900px) and (max-width:1160px){.ende{grid-template-columns:minmax(0,1fr) 400px;column-gap:40px}.ende form{grid-column:2;grid-row:2/span 3;align-self:start}.marc{grid-column:2;grid-row:1;height:230px;margin:0 0 -26px;overflow:hidden}.marc img{height:auto;width:230px;top:0;bottom:auto}}
+@media(min-width:900px) and (max-width:1239px){.ende{grid-template-columns:minmax(0,1fr) 400px;column-gap:40px}.ende form{grid-column:2;grid-row:2/span 3;align-self:start}.marc{grid-column:2;grid-row:1;height:204px;margin:0 0 -26px;overflow:hidden}.marc img{height:auto;width:230px;top:0;bottom:auto}}
 @media(max-width:899px){
   .ende{display:flex;flex-direction:column;align-items:stretch;gap:24px;max-width:560px}
   .marc{order:0;align-self:center;width:210px;height:232px;margin:-6px 0 -24px;overflow:hidden}.marc img{width:210px;height:auto;top:0;bottom:auto}
